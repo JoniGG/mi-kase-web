@@ -1238,10 +1238,15 @@
           <div>• Verificador de precintos B2B: <code class="text-[#C4B5FD]">POST /v1beta/decisions</code> (<code class="text-[#C4B5FD]">gemini-decision-2</code>)</div>
         </div>
         <p id="msg-cfg-ia" class="hidden text-[11px] font-semibold"></p>
-        <div class="flex justify-between items-center pt-2 border-t border-[#22262C]">
-          <button onclick="limpiarConfigIA()" class="px-3 py-2 bg-[#450A0A]/50 hover:bg-[#7F1D1D]/50 text-[#FCA5A5] border border-[#EF4444]/30 rounded-xl font-bold">
-            Borrar clave
-          </button>
+        <div class="flex justify-between items-center pt-2 border-t border-[#22262C] gap-2 flex-wrap">
+          <div class="flex gap-2">
+            <button onclick="limpiarConfigIA()" class="px-3 py-2 bg-[#450A0A]/50 hover:bg-[#7F1D1D]/50 text-[#FCA5A5] border border-[#EF4444]/30 rounded-xl font-bold">
+              Borrar clave
+            </button>
+            <button id="btn-probar-ia" type="button" onclick="probarConexionIA()" class="px-3 py-2 bg-[#171A1F] hover:bg-[#1E2228] text-[#7DD3FC] border border-[#38BDF8]/40 rounded-xl font-bold">
+              Probar conexión
+            </button>
+          </div>
           <div class="flex gap-2">
             <button onclick="cerrarModalConfigIA()" class="px-4 py-2 bg-[#171A1F] border border-[#2A2F38] rounded-xl font-semibold text-[#E5E7EB]">Cerrar</button>
             <button onclick="guardarConfigIA()" class="px-5 py-2 bg-[#6D28D9] hover:bg-[#5B21B6] text-white rounded-xl font-bold">
@@ -3319,6 +3324,43 @@ NOTIFY pgrst, 'reload schema';</pre>
         : "Sin clave configurada (las funciones IA la pedirán al ejecutarse).";
       msg.className = "text-[11px] font-semibold text-[#10B981]";
       msg.classList.remove("hidden");
+    }
+
+    async function probarConexionIA() {
+      const btn = document.getElementById("btn-probar-ia");
+      const msg = document.getElementById("msg-cfg-ia");
+      const key = document.getElementById("inp-cfg-gemini-key").value.trim();
+      const proxy = document.getElementById("inp-cfg-gemini-proxy").value.trim();
+      if (key) localStorage.setItem("mikase_gemini_api_key", key);
+      if (proxy) localStorage.setItem("mikase_gemini_proxy_url", proxy);
+      actualizarIndicadorIA();
+
+      btn.disabled = true;
+      btn.textContent = "Probando...";
+      msg.textContent = "Enviando prueba a Gemini (gemini-helium)...";
+      msg.className = "text-[11px] font-semibold text-[#7DD3FC]";
+      msg.classList.remove("hidden");
+
+      try {
+        const resp = await llamarGeminiEndpoint({
+          apiVersion: "v1",
+          path: "interactions",
+          payload: {
+            model: "gemini-helium",
+            input: "Responde solo: OK",
+            store: false
+          }
+        });
+        const salida = extraerTextoInteraccionGemini(resp).trim();
+        msg.textContent = `Conexión Gemini OK${salida ? ` (respuesta: "${salida.slice(0, 40)}")` : ""}. Ya puedes usar el Escáner de Pizarras y el Verificador de Precintos.`;
+        msg.className = "text-[11px] font-semibold text-[#10B981]";
+      } catch (e) {
+        msg.textContent = `Error probando IA: ${e.message}`;
+        msg.className = "text-[11px] font-semibold text-[#F87171]";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Probar conexión";
+      }
     }
 
     function limpiarConfigIA() {

@@ -1,0 +1,43 @@
+MI KASE — DESPLEGAR PROXY SEGURO DE GEMINI (2 OPCIONES)
+Proyecto: mi-kase-core (tgasyubbehmktyhekbpj)
+
+=======================================================
+OPCION A (RECOMENDADA SI YA HICISTE "npx supabase login")
+Copia y pega una linea a la vez en PowerShell:
+=======================================================
+
+1) Ir a la carpeta del proyecto:
+cd "C:\Users\User\mi-kase-web"
+
+2) Guardar tu clave de Gemini en los secretos de Supabase
+(reemplaza TU_CLAVE_DE_AI_STUDIO por tu clave real de Google AI Studio):
+npx supabase secrets set GEMINI_API_KEY="TU_CLAVE_DE_AI_STUDIO" --project-ref tgasyubbehmktyhekbpj
+
+3) Desplegar la funcion proxy:
+npx supabase functions deploy gemini-proxy --no-verify-jwt --project-ref tgasyubbehmktyhekbpj
+
+4) Tu URL final del proxy sera:
+https://tgasyubbehmktyhekbpj.supabase.co/functions/v1/gemini-proxy
+
+=======================================================
+OPCION B (SIN TERMINAL, SOLO NAVEGADOR)
+=======================================================
+
+1) Entra a tu panel de Supabase (proyecto mi-kase-core).
+2) Menu izquierdo -> Edge Functions -> Secrets -> Add new secret:
+   - Name: GEMINI_API_KEY
+   - Value: tu clave real de Google AI Studio
+3) Menu izquierdo -> Edge Functions -> Deploy a new function -> Via Editor:
+   - Name: gemini-proxy
+   - Desactiva "Verify JWT" (o "Enforce JWT") si aparece.
+   - Copia todo el contenido del archivo:
+     C:\Users\User\mi-kase-web\supabase\functions\gemini-proxy\index.ts
+   - Pulsa Deploy function.
+
+=======================================================
+ULTIMO PASO EN TU TORRE DE CONTROL (admin.html)
+=======================================================
+Abre https://jonigg.github.io/mi-kase-web/admin.html
+-> Boton "IA Gemini" -> pega la URL del proxy:
+https://tgasyubbehmktyhekbpj.supabase.co/functions/v1/gemini-proxy
+y borra la clave directa del navegador si quieres maxima seguridad.
