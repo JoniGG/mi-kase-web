@@ -1,0 +1,12 @@
+Modelo,Horario,Corte_Pedidos,Tarifa_PEN,Regla_Adicional,Pago,Tope_Efectivo_PEN
+Model 1 - Multipuesto (1-2 puestos),09:00-11:00 / 11:00-13:00,08:40 / 10:40,3.00,Minimo compra S/ 20.00,Split Yape 0% / Efectivo,80.00
+Model 1 - Multipuesto (3-4 puestos),09:00-11:00 / 11:00-13:00,08:40 / 10:40,3.50,Minimo compra S/ 20.00,Split Yape 0% / Efectivo,80.00
+Model 1 - Puesto extra (5+),09:00-11:00 / 11:00-13:00,08:40 / 10:40,0.50,Se suma por cada puesto adicional,Split Yape 0% / Efectivo,80.00
+Model 2 - Acopio (0-1.5 km),09:00-13:00,En turno,2.50,Hasta 3 bolsas o 15 kg (+S/ 1 extra),Split Yape 0% / Efectivo,80.00
+Model 2 - Acopio (1.5-3 km),09:00-13:00,En turno,3.00,Hasta 3 bolsas o 15 kg (+S/ 1 extra),Split Yape 0% / Efectivo,80.00
+Model 3 - B2B SaaS GPS Marca Blanca,13:00-23:00,En vivo,89.00,Tarifa plana mensual (moto propia),Transferencia / Yape,0.00
+Model 4 - B2B Express Flota,13:00-23:00,En vivo,5.00,Radio 1-3 km + foto precinto obligatorio,Yape / Efectivo,80.00
+Fidelidad - Puntos Kase,Todo dia,Al entregar,0.00,10 pts/pedido >= S/ 20 | 100 pts = envio S/ 3.00,1 canje/sem / vence 90 dias,0.00
+Puesto - Marcha Blanca Mes 1,Mes 1,30 dias,0.00,Validar S/ 150-300/sem extra en ventas,Gratis,0.00
+Puesto - Socio Activo Mes 2+,Mensual,Semanal,15.00,Gratis (Cuota Cero) con 25+ pedidos propios/sem,Yape semanal,0.00
+Puesto - Sin Riesgo Mes 2+,Por pedido,Entregado,1.00,Solo pedidos > S/ 20.00,Liquidacion semanal,0.00

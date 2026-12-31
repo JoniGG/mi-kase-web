@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Kase — Hub Visual Interactivo 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { obsidian: '#1C1917', bone: '#F7F5F2', hairline: '#E7E2DC', terracota: '#E85D2A', teal: '#0F766E', amberk: '#D97706', plum: '#6D28D9' }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tnum { font-variant-numeric: tabular-nums; }
+    input[type=range] { accent-color: #E85D2A; }
+  </style>
+</head>
+<body class="bg-bone text-[#181615] font-sans min-h-screen">
+  <!-- Header -->
+  <header class="bg-obsidian text-[#FAF8F5] border-b-4 border-terracota sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-terracota flex items-center justify-center font-black text-white text-lg">MK</div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight leading-none">Mi Kase — Hub Visual Interactivo</h1>
+          <p class="text-xs text-stone-300 mt-1">Plan de Negocio • Playbook VMT • Google Docs & Sheets • Simulador Financiero</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <a href="./admin.html" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700">Torre de Control</a>
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700">Web Cliente</a>
+        <a href="./onboarding_puestos.html" class="px-3 py-1.5 rounded-lg bg-terracota hover:bg-[#C84718] text-white">Carteles QR</a>
+        <a href="./privacidad.html" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200">Privacidad</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-10">
+
+    <!-- Accesos directos Google Docs & Sheets -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-terracota">Tu carpeta en Google Drive</p>
+          <h2 class="text-2xl font-extrabold tracking-tight">Documentos y Hojas de Cálculo Listos</h2>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1qe6TFgoeLChoifVJlHh9I3laZidLPgER" target="_blank"
+          class="text-xs font-bold px-3.5 py-2 rounded-xl bg-obsidian text-white hover:bg-stone-800">
+          Abrir carpeta en Google Drive →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="https://docs.google.com/document/d/1rLF8rB3_kBe6x41k2JR6U8Nmwh3UK6EZ8l1Ua5TFyZM/edit" target="_blank"
+          class="bg-white border border-hairline hover:border-terracota rounded-2xl p-5 transition block">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#FDEEE7] text-terracota">Google Doc</span>
+          <h3 class="font-extrabold text-base mt-2">Plan de Negocio 2027</h3>
+          <p class="text-xs text-[#6B635B] mt-1">Con economía McDonald's, Puntos Kase, 3 diagramas embebidos y finanzas completas.</p>
+          <span class="inline-block text-xs font-bold text-terracota mt-3">Abrir Doc →</span>
+        </a>
+        <a href="https://docs.google.com/document/d/18RlPoJxPPU9OEUhnibX-c9LwY8i2RsvRVTG3s8b9O4o/edit" target="_blank"
+          class="bg-white border border-hairline hover:border-teal rounded-2xl p-5 transition block">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#E6F4F2] text-teal">Google Doc</span>
+          <h3 class="font-extrabold text-base mt-2">Playbook Piloto VMT</h3>
+          <p class="text-xs text-[#6B635B] mt-1">Guion 20 puestos (9:30–11:30), SOP del rider, 5 plantillas WhatsApp y despliegue.</p>
+          <span class="inline-block text-xs font-bold text-teal mt-3">Abrir Doc →</span>
+        </a>
+        <a href="https://docs.google.com/document/d/14o6C9XypZSi8sX4Pg-zrjdy6DGGimgdnnCjnLtnqKc0/edit" target="_blank"
+          class="bg-white border border-hairline hover:border-plum rounded-2xl p-5 transition block">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#F3E8FF] text-plum">Google Doc</span>
+          <h3 class="font-extrabold text-base mt-2">Supabase, Proxy IA y Lanzamiento</h3>
+          <p class="text-xs text-[#6B635B] mt-1">SQL de piloto/seguridad, Edge Function gemini-proxy y checklist técnico Q1 2027.</p>
+          <span class="inline-block text-xs font-bold text-plum mt-3">Abrir Doc →</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="https://docs.google.com/spreadsheets/d/1CQvNb2LZbQLGx5NP5EUEurAscbXNoY3UL8hk1b_7zr0/edit" target="_blank"
+          class="bg-white border border-hairline hover:border-teal rounded-2xl p-4 flex items-center justify-between transition">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-teal">Google Sheet</span>
+            <div class="font-bold text-sm">01 Finanzas y Proyección 2027</div>
+          </div>
+          <span class="text-teal font-bold text-sm">→</span>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1LAvihe17InwOpvMcwx94-lQKgaIkzSDGIZ3CPWRVdUA/edit" target="_blank"
+          class="bg-white border border-hairline hover:border-teal rounded-2xl p-4 flex items-center justify-between transition">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-teal">Google Sheet</span>
+            <div class="font-bold text-sm">02 Checklist 20 Puestos Laureles</div>
+          </div>
+          <span class="text-teal font-bold text-sm">→</span>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1umazZfjo0CBNObGB9qguepLUyl3TSk40tX-slffdfWM/edit" target="_blank"
+          class="bg-white border border-hairline hover:border-teal rounded-2xl p-4 flex items-center justify-between transition">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-teal">Google Sheet</span>
+            <div class="font-bold text-sm">03 Tarifas y Reglas Operativas</div>
+          </div>
+          <span class="text-teal font-bold text-sm">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Galería visual de diagramas -->
+    <section class="space-y-4">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-terracota">Diagramas visuales</p>
+        <h2 class="text-2xl font-extrabold tracking-tight">Así funciona todo Mi Kase de un vistazo</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <figure class="bg-white border border-hairline rounded-2xl overflow-hidden">
+          <img src="./diagramas/01_flujo_mi_kase.png" alt="Cómo funciona Mi Kase" class="w-full h-auto block" />
+          <figcaption class="px-5 py-3 text-xs text-[#6B635B] border-t border-hairline"><strong>1. Flujo operativo:</strong> 2 franjas (`9–11` corte `8:40`, `11–1` corte `10:40`), compra multipuesto, Acopio y +10 Puntos Kase.</figcaption>
+        </figure>
+        <figure class="bg-white border border-hairline rounded-2xl overflow-hidden">
+          <img src="./diagramas/02_arquitectura_ecosistema.png" alt="Ecosistema Tecnológico Mi Kase" class="w-full h-auto block" />
+          <figcaption class="px-5 py-3 text-xs text-[#6B635B] border-t border-hairline"><strong>2. Arquitectura tecnológica:</strong> 3 apps Android nativas + Web Cliente + Torre de Control + Supabase + Google Maps + Gemini API vía proxy.</figcaption>
+        </figure>
+        <figure class="bg-white border border-hairline rounded-2xl overflow-hidden">
+          <img src="./diagramas/03_economia_mcdonalds_puntos.png" alt="Economía Ecosistémica Mi Kase" class="w-full h-auto block" />
+          <figcaption class="px-5 py-3 text-xs text-[#6B635B] border-t border-hairline"><strong>3. Economía tipo McDonald's:</strong> escalera de valor (Acopio → Multipuesto → Express → Canon) y motor de retención Puntos Kase con vencimiento a 90 días.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Simulador Financiero Interactivo -->
+    <section class="bg-obsidian text-[#FAF8F5] rounded-3xl p-6 md:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-terracota">Simulador interactivo en vivo</p>
+          <h2 class="text-2xl font-extrabold tracking-tight">Proyección Mensual y Rentabilidad Puntos Kase</h2>
+        </div>
+        <select id="sim-vehiculo" onchange="calcularSimulacion()" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2 text-xs font-bold text-white">
+          <option value="1140">Mototaxi (OpEx S/ 1,140/mes)</option>
+          <option value="1320">Motofurgón 150cc (OpEx S/ 1,320/mes)</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Pedidos por día</span>
+              <span id="lbl-sim-ped" class="font-mono text-amber-400 tnum">16 ped/día</span>
+            </div>
+            <input id="rng-ped" type="range" min="1" max="35" value="16" oninput="calcularSimulacion()" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Tarifa delivery promedio</span>
+              <span id="lbl-sim-tar" class="font-mono text-amber-400 tnum">S/ 3.00</span>
+            </div>
+            <input id="rng-tar" type="range" min="2.5" max="4.5" step="0.25" value="3.0" oninput="calcularSimulacion()" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Puestos pagando Plan Socio (S/ 15/sem ≈ S/ 60/mes)</span>
+              <span id="lbl-sim-pue" class="font-mono text-amber-400 tnum">15 puestos</span>
+            </div>
+            <input id="rng-pue" type="range" min="0" max="25" value="15" oninput="calcularSimulacion()" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Costo efectivo Puntos Kase (% sobre delivery)</span>
+              <span id="lbl-sim-pts" class="font-mono text-amber-400 tnum">7%</span>
+            </div>
+            <input id="rng-pts" type="range" min="0" max="10" step="1" value="7" oninput="calcularSimulacion()" class="w-full" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-stone-900 border border-stone-800 rounded-2xl p-4">
+            <div class="text-[11px] text-stone-400 font-semibold">Ingreso delivery / mes</div>
+            <div id="out-deliv" class="text-xl font-extrabold text-white font-mono tnum mt-1">S/ 1,440</div>
+          </div>
+          <div class="bg-stone-900 border border-stone-800 rounded-2xl p-4">
+            <div class="text-[11px] text-stone-400 font-semibold">Canon puestos / mes</div>
+            <div id="out-puestos" class="text-xl font-extrabold text-amber-400 font-mono tnum mt-1">S/ 900</div>
+          </div>
+          <div class="bg-stone-900 border border-stone-800 rounded-2xl p-4">
+            <div class="text-[11px] text-stone-400 font-semibold">Costo Puntos Kase</div>
+            <div id="out-puntos" class="text-xl font-extrabold text-rose-400 font-mono tnum mt-1">-S/ 101</div>
+          </div>
+          <div class="bg-stone-900 border border-stone-800 rounded-2xl p-4">
+            <div class="text-[11px] text-stone-400 font-semibold">Punto de equilibrio</div>
+            <div id="out-eq" class="text-xl font-extrabold text-emerald-400 font-mono tnum mt-1">3 ped/día</div>
+          </div>
+          <div class="col-span-2 bg-stone-900 border-2 border-terracota rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-stone-300 font-bold uppercase">Utilidad Neta Mensual Estimada</div>
+              <div id="out-anual" class="text-xs text-stone-400 mt-0.5 tnum">Proyección anual: S/ 13,188</div>
+            </div>
+            <div id="out-neto" class="text-3xl font-black text-emerald-400 font-mono tnum">S/ 1,099</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explorador interactivo de pasos de la app -->
+    <section class="space-y-4">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-terracota">Guía interactiva</p>
+        <h2 class="text-2xl font-extrabold tracking-tight">Explora cada app del ecosistema</h2>
+      </div>
+      <div class="flex flex-wrap gap-2" id="tabs-apps">
+        <button onclick="verApp('cliente')" id="btn-app-cliente" class="px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-bold">1. Mi Kase Cliente</button>
+        <button onclick="verApp('comercio')" id="btn-app-comercio" class="px-4 py-2 rounded-xl bg-white border border-hairline text-xs font-bold">2. Mi Kase Comercio</button>
+        <button onclick="verApp('rider')" id="btn-app-rider" class="px-4 py-2 rounded-xl bg-white border border-hairline text-xs font-bold">3. Mi Kase Rider</button>
+        <button onclick="verApp('admin')" id="btn-app-admin" class="px-4 py-2 rounded-xl bg-white border border-hairline text-xs font-bold">4. Torre de Control</button>
+      </div>
+      <div id="panel-app-detalle" class="bg-white border border-hairline rounded-2xl p-6"></div>
+    </section>
+
+    <footer class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B635B]">
+      <span>Mi Kase • Mercado Los Laureles, Villa María del Triunfo</span>
+      <a href="./privacidad.html" class="font-bold text-terracota hover:underline">Política de Privacidad (Apps Android &amp; Web) →</a>
+    </footer>
+
+  </main>
+
+  <script>
+    const APPS_INFO = {
+      cliente: {
+        titulo: "Mi Kase Cliente (Android + Web index.html)",
+        color: "#E85D2A",
+        sub: "Diseño editorial Obsidiana, Hueso y Terracota",
+        bullets: [
+          "Elige Mercado Los Laureles en 2 franjas: 9–11 a. m. (corte 8:40) o 11–1 p. m. (corte 10:40).",
+          "Compra multipuesto en un solo carrito (precio de pizarra, mín. S/ 20) o modo Acopio 'Solo Bolsas' (S/ 2.50).",
+          "Split Yape con botón 'Copiar' en 1 toque (0% comisión en productos) o efectivo hasta S/ 80.00.",
+          "Lista rápida por voz y texto (es-PE) + rastreo GPS en vivo + tarjeta Puntos Kase (10 pts/pedido)."
+        ]
+      },
+      comercio: {
+        titulo: "Mi Kase Comercio (POS de Mostrador)",
+        color: "#D97706",
+        sub: "Pensado para caseros de todas las edades",
+        bullets: [
+          "Rieles de color por estado (Nuevo, Alistando, Listo) y contador en vivo 'Última actualización HH:mm:ss'.",
+          "Modo Casero Mayor: botones gigantes, diálogo de confirmación y lectura del pedido en voz alta en español.",
+          "3 plantillas WhatsApp en 1 toque (Recibido, Listo en mostrador, Consulta de peso/cambio).",
+          "POS '+ Registrar Pedido de Cliente' para ventas de WhatsApp/mostrador + historial 'Enviados hoy'."
+        ]
+      },
+      rider: {
+        titulo: "Mi Kase Rider (Cockpit Oscuro)",
+        color: "#1C1917",
+        sub: "Estilo Uber Driver Pro • Optimizado para Xiaomi POCO M5s",
+        bullets: [
+          "Pestaña Recojo (Batch Picking): agrupa bolsas por puesto y asigna Jaba numerada (#1–#10).",
+          "Pestaña Ruta: Maps, WhatsApp (3 plantillas incl. +10 Puntos Kase), Copiar dirección y foto de precinto B2B.",
+          "Pestaña Caja: resumen de entregas, Yape vs. efectivo, tarifas del turno y efectivo exacto a rendir.",
+          "GPS en segundo plano cada 5 s con guía integrada de batería para MIUI/HyperOS."
+        ]
+      },
+      admin: {
+        titulo: "Torre de Control (admin.html — Grafito Ops)",
+        color: "#0F766E",
+        sub: "Inspirada en Jelp Delivery, Revoolt Grocery y Linear",
+        bullets: [
+          "Arcos SVG de SLA, semáforo GPS en mapa operativo y matriz jerárquica con bloqueo automático por cupo.",
+          "Escáner IA de Pizarras (gemini-helium) y Verificador IA de Precinto B2B (gemini-decision-2).",
+          "Hoja de Ruta imprimible por Jaba, exportación CSV y panel de Punto de Equilibrio diario.",
+          "CRM de Destinatarios con Puntos Kase en vivo y 4 botones de aviso WhatsApp en el drawer."
+        ]
+      }
+    };
+
+    function verApp(id) {
+      ["cliente", "comercio", "rider", "admin"].forEach(k => {
+        const b = document.getElementById("btn-app-" + k);
+        b.className = k === id
+          ? "px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-bold"
+          : "px-4 py-2 rounded-xl bg-white border border-hairline text-xs font-bold hover:border-terracota";
+      });
+      const info = APPS_INFO[id];
+      document.getElementById("panel-app-detalle").innerHTML = `
+        <div class="border-l-4 pl-4 mb-4" style="border-color:${info.color}">
+          <h3 class="text-lg font-extrabold">${info.titulo}</h3>
+          <p class="text-xs text-[#6B635B]">${info.sub}</p>
+        </div>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          ${info.bullets.map(b => `<li class="bg-bone border border-hairline rounded-xl p-3.5 text-xs leading-relaxed">${b}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function calcularSimulacion() {
+      const opex = Number(document.getElementById("sim-vehiculo").value);
+      const pedDia = Number(document.getElementById("rng-ped").value);
+      const tarifa = Number(document.getElementById("rng-tar").value);
+      const puestos = Number(document.getElementById("rng-pue").value);
+      const pctPts = Number(document.getElementById("rng-pts").value) / 100;
+
+      const delivMes = pedDia * 30 * tarifa;
+      const puestosMes = puestos * 60; // S/ 15/sem ~ S/ 60/mes
+      const costoPts = delivMes * pctPts;
+      const neto = delivMes + puestosMes - costoPts - opex;
+      const faltanteFijoDiario = Math.max(0, (opex - puestosMes) / 30);
+      const ingresoNetoPorPed = Math.max(0.5, tarifa * (1 - pctPts));
+      const eq = Math.ceil(faltanteFijoDiario / ingresoNetoPorPed);
+
+      document.getElementById("lbl-sim-ped").textContent = `${pedDia} ped/día`;
+      document.getElementById("lbl-sim-tar").textContent = `S/ ${tarifa.toFixed(2)}`;
+      document.getElementById("lbl-sim-pue").textContent = `${puestos} puestos`;
+      document.getElementById("lbl-sim-pts").textContent = `${Math.round(pctPts * 100)}%`;
+
+      document.getElementById("out-deliv").textContent = `S/ ${Math.round(delivMes).toLocaleString("es-PE")}`;
+      document.getElementById("out-puestos").textContent = `S/ ${Math.round(puestosMes).toLocaleString("es-PE")}`;
+      document.getElementById("out-puntos").textContent = `-S/ ${Math.round(costoPts).toLocaleString("es-PE")}`;
+      document.getElementById("out-eq").textContent = `${eq} ped/día`;
+      const elNeto = document.getElementById("out-neto");
+      elNeto.textContent = `S/ ${Math.round(neto).toLocaleString("es-PE")}`;
+      elNeto.className = `text-3xl font-black font-mono tnum ${neto >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+      document.getElementById("out-anual").textContent = `Proyección anual: S/ ${Math.round(neto * 12).toLocaleString("es-PE")}`;
+    }
+
+    verApp("cliente");
+    calcularSimulacion();
+  </script>
+</body>
+</html>

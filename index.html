@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Kase — De tu kase de siempre, directo a tu puerta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            terracota: {
+              DEFAULT: '#E85D2A',
+              dark: '#C84718',
+              soft: '#FDEEE7'
+            },
+            obsidian: '#1C1917',
+            bone: '#F7F5F2',
+            hairline: '#E7E2DC',
+            ink: '#181615',
+            stonecopy: '#6B635B',
+            tealbrand: {
+              DEFAULT: '#0F766E',
+              soft: '#E6F4F2'
+            },
+            plum: {
+              DEFAULT: '#6D28D9',
+              soft: '#F3E8FF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --mk-bg: #F7F5F2;
+      --mk-surface: #FFFFFF;
+      --mk-border: #E7E2DC;
+      --mk-obsidian: #1C1917;
+      --mk-ink: #181615;
+      --mk-muted: #6B635B;
+      --mk-accent: #E85D2A;
+      --mk-accent-dark: #C84718;
+      --mk-accent-soft: #FDEEE7;
+      --mk-teal: #0F766E;
+      --mk-amber: #D97706;
+      --mk-plum: #6D28D9;
+    }
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--mk-bg);
+      color: var(--mk-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono, code, .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .mk-card {
+      background: var(--mk-surface);
+      border: 1px solid var(--mk-border);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.035);
+    }
+    .mk-input {
+      background: #FFFFFF;
+      border: 1px solid #DDD6CE;
+      color: #181615;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .mk-input:focus {
+      outline: none;
+      border-color: #E85D2A;
+      box-shadow: 0 0 0 3px rgba(232, 93, 42, 0.14);
+    }
+    .mk-input::placeholder {
+      color: #9C9389;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F5F2] text-[#181615] min-h-screen pb-24 antialiased">
+
+  <!-- Barra superior Editorial Espresso Obsidian -->
+  <header class="bg-[#1C1917] text-[#FAF8F5] sticky top-0 z-30 border-b border-[#2E2A27]">
+    <div class="max-w-lg mx-auto px-4 pt-3.5 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#E85D2A] text-white font-extrabold text-sm tracking-tight flex items-center justify-center shrink-0 shadow-[0_2px_10px_rgba(232,93,42,0.35)]">
+          MK
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold tracking-tight leading-tight text-[#FAF8F5]">Mi Kase</h1>
+          <p id="header-hub-sub" class="text-[11px] text-[#A8A29E] truncate">Mercado Los Laureles • Villa María del Triunfo</p>
+        </div>
+      </div>
+      <span id="badge-conn" class="text-[11px] bg-[#292524] border border-[#3B3531] text-[#E7E5E4] px-2.5 py-1 rounded-full font-semibold whitespace-nowrap shrink-0 tabular-nums">
+        Conectando...
+      </span>
+    </div>
+
+    <nav class="max-w-lg mx-auto px-4 grid grid-cols-2 border-t border-[#2B2724] text-[13px] font-semibold">
+      <button id="tab-pedir" onclick="cambiarVista('pedir')"
+        class="py-2.5 border-b-2 border-[#E85D2A] text-[#FAF8F5] transition-colors">
+        1. Hacer Pedido
+      </button>
+      <button id="tab-rastreo" onclick="cambiarVista('rastreo')"
+        class="py-2.5 border-b-2 border-transparent text-[#A8A29E] hover:text-[#FAF8F5] transition-colors">
+        2. Rastrear en Vivo
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-lg mx-auto px-4 pt-4">
+
+    <!-- ==================== VISTA 1: HACER PEDIDO ==================== -->
+    <section id="vista-pedir" class="space-y-4">
+
+      <!-- Modalidad -->
+      <div class="mk-card rounded-2xl p-4">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-2.5">Modalidad de compra</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-mod-1" onclick="seleccionarModalidad('mercado_bloque')"
+            class="p-3 rounded-xl border-2 border-[#E85D2A] bg-[#FDEEE7]/60 text-left transition-all">
+            <div class="font-bold text-[13px] text-[#181615] leading-snug">Compra por Puestos</div>
+            <div class="text-[11px] text-[#C84718] font-medium mt-1 tabular-nums">En tus puestos • Envío S/ 3.00–3.50</div>
+          </button>
+          <button id="btn-mod-2" onclick="seleccionarModalidad('acopio_mercado')"
+            class="p-3 rounded-xl border-2 border-[#E7E2DC] bg-white hover:border-[#D4CCC2] text-left transition-all">
+            <div class="font-bold text-[13px] text-[#181615] leading-snug">Solo Llevar Bolsas</div>
+            <div class="text-[11px] text-[#6B635B] mt-1 tabular-nums">Acopio mercado • Envío S/ 2.50</div>
+          </button>
+        </div>
+
+        <div id="box-recompra" class="hidden mt-3 pt-3 border-t border-[#EFEAE4]">
+          <button onclick="cargarUltimaCanasta()"
+            class="w-full py-2 px-3 bg-[#FEF3C7]/75 hover:bg-[#FEF3C7] border border-[#F59E0B]/30 text-[#92400E] rounded-xl text-xs font-bold flex items-center justify-between transition-colors">
+            <span>Repetir mi última canasta guardada</span>
+            <span class="font-mono text-[11px]">Cargar →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Puntos Kase (Programa de Fidelidad) -->
+      <div id="card-puntos-kase" class="rounded-2xl bg-[#1C1917] text-[#FAF8F5] border border-[#2E2A27] p-4 space-y-3 shadow-[0_2px_10px_rgba(28,25,23,0.12)]">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-[#E85D2A]/15 border border-[#E85D2A]/35 text-[#F4A261] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="text-[13px] font-extrabold tracking-tight text-[#FAF8F5]">Puntos Kase</h2>
+                <span id="pk-badge-nivel" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#292524] border border-[#3F3A36] text-[#FCD34D]">
+                  Bronce
+                </span>
+              </div>
+              <p class="text-[11px] text-[#A8A29E]">10 pts por pedido entregado • 100 pts = envío gratis (S/ 3.00)</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0 tabular-nums">
+            <div class="text-lg font-extrabold font-mono text-[#FAF8F5] leading-none">
+              <span id="pk-saldo">0</span><span class="text-[11px] text-[#A8A29E] font-medium"> pts</span>
+            </div>
+            <div id="pk-entregados" class="text-[10px] text-[#A8A29E] mt-1 font-mono">0 entregados</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="w-full h-2 rounded-full bg-[#292524] overflow-hidden border border-[#3B3531]">
+            <div id="pk-bar-progreso" class="h-full bg-[#E85D2A] rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] font-mono tabular-nums text-[#A8A29E]">
+            <span id="pk-progreso-lbl">0 / 100 pts</span>
+            <span id="pk-faltan-lbl">Te faltan 100 pts para envío gratis</span>
+          </div>
+        </div>
+
+        <div id="pk-banner-canje" class="hidden bg-[#0F766E]/25 border border-[#14B8A6]/40 text-[#99F6E4] rounded-xl px-3 py-2 text-[11px] font-semibold">
+          Usar 100 pts: tienes 1 delivery gratis disponible (S/ 3.00). Menciónalo por WhatsApp o en la referencia al confirmar.
+        </div>
+
+        <div class="flex items-center gap-1.5 pt-0.5">
+          <input id="inp-puntos-tel" type="tel" placeholder="Tu WhatsApp para ver tus puntos..."
+            class="flex-1 bg-[#292524] border border-[#3B3531] focus:border-[#E85D2A] focus:outline-none rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-[#FAF8F5] placeholder-[#78716C] tabular-nums" />
+          <button type="button" onclick="consultarPuntosKaseDesdeWidget()"
+            class="px-3 py-1.5 bg-[#E85D2A] hover:bg-[#C84718] text-white rounded-lg text-[11px] font-bold shrink-0 transition-colors">
+            Consultar
+          </button>
+        </div>
+        <p id="pk-msg-estado" class="hidden text-[10px] text-[#A8A29E]"></p>
+      </div>
+
+      <!-- Lista rápida (Voz o Texto) -->
+      <div id="bloque-lista-ia" class="mk-card rounded-2xl p-4 space-y-2.5 border-l-4 border-l-[#E85D2A]">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-[14px] text-[#181615] tracking-tight">Lista rápida</h2>
+            <p class="text-[11px] text-[#6B635B]">Escribe o dicta tu lista y la buscamos en puestos afiliados.</p>
+          </div>
+          <button type="button" onclick="configurarProxyIAWeb()"
+            class="text-[10px] font-semibold text-[#6B635B] hover:text-[#181615] bg-[#F7F5F2] border border-[#E7E2DC] px-2.5 py-1 rounded-lg shrink-0 transition-colors">
+            Config IA
+          </button>
+        </div>
+        <textarea id="inp-lista-ia" rows="2"
+          placeholder="Ej: 2 kilos de pollo, 1 plancha de huevos, papa amarilla y arroz..."
+          class="mk-input w-full rounded-xl px-3 py-2 text-xs leading-relaxed resize-none"></textarea>
+        <div class="flex gap-2">
+          <button id="btn-dictar-lista" type="button" onclick="dictarListaVoz()"
+            class="px-3.5 py-2 bg-[#F7F5F2] hover:bg-[#EFEAE4] border border-[#DDD6CE] text-[#181615] text-xs font-bold rounded-xl shrink-0 inline-flex items-center gap-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5 text-[#E85D2A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+            Dictar
+          </button>
+          <button id="btn-armar-canasta" type="button" onclick="armarCanastaInteligente()"
+            class="flex-1 py-2 bg-[#E85D2A] hover:bg-[#C84718] text-white text-xs font-bold rounded-xl transition-colors">
+            Armar canasta
+          </button>
+        </div>
+        <p id="msg-lista-ia" class="hidden text-[11px] font-semibold"></p>
+        <div id="preview-lista-ia" class="hidden bg-[#F7F5F2] rounded-xl border border-[#E7E2DC] p-2.5 space-y-2">
+          <div id="lista-ia-items" class="space-y-1 max-h-48 overflow-y-auto"></div>
+          <button type="button" onclick="agregarSugeridosAlCarrito()"
+            class="w-full py-2 bg-[#1C1917] hover:bg-[#292524] text-white font-bold rounded-lg text-xs transition-colors">
+            Agregar seleccionados a mi canasta
+          </button>
+        </div>
+      </div>
+
+      <!-- Catálogo Multi-Puesto -->
+      <div id="bloque-catalogo" class="space-y-3">
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <h2 class="font-extrabold text-[15px] text-[#181615] tracking-tight">Puestos Afiliados</h2>
+          <span class="text-[11px] font-semibold text-[#92400E] bg-[#FEF3C7] border border-[#F59E0B]/30 px-2.5 py-0.5 rounded-full tabular-nums">
+            Mínimo: S/ 20.00
+          </span>
+        </div>
+
+        <!-- Buscador rápido de puestos o productos -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-[#9C9389] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="inp-buscar-catalogo" type="text" oninput="renderizarPuestos()"
+            placeholder="Buscar puesto o producto (pollo, bistec, huevos, arroz...)"
+            class="mk-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-xs shadow-[0_1px_2px_rgba(28,25,23,0.03)]" />
+        </div>
+
+        <!-- Filtros rápidos por rubro -->
+        <div id="filtros-rubro" class="flex gap-1.5 overflow-x-auto pb-1">
+          <button type="button" onclick="filtrarRubro('')" data-rubro="" class="rubro-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#1C1917] text-white shrink-0 transition-colors">Todos</button>
+          <button type="button" onclick="filtrarRubro('pollo')" data-rubro="pollo" class="rubro-chip px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-[#E7E2DC] text-[#6B635B] hover:border-[#E85D2A] shrink-0 transition-colors">Carnes y Pollo</button>
+          <button type="button" onclick="filtrarRubro('abarrotes')" data-rubro="abarrotes" class="rubro-chip px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-[#E7E2DC] text-[#6B635B] hover:border-[#E85D2A] shrink-0 transition-colors">Abarrotes</button>
+          <button type="button" onclick="filtrarRubro('verduras')" data-rubro="verduras" class="rubro-chip px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-[#E7E2DC] text-[#6B635B] hover:border-[#E85D2A] shrink-0 transition-colors">Verduras</button>
+          <button type="button" onclick="filtrarRubro('frutas')" data-rubro="frutas" class="rubro-chip px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-[#E7E2DC] text-[#6B635B] hover:border-[#E85D2A] shrink-0 transition-colors">Frutas</button>
+          <button type="button" onclick="filtrarRubro('huevos')" data-rubro="huevos" class="rubro-chip px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-[#E7E2DC] text-[#6B635B] hover:border-[#E85D2A] shrink-0 transition-colors">Huevos</button>
+        </div>
+
+        <div id="lista-puestos" class="space-y-3">
+          <div class="mk-card p-6 rounded-2xl text-center text-xs text-[#6B635B]">
+            Cargando puestos del Mercado Los Laureles...
+          </div>
+        </div>
+      </div>
+
+      <!-- Solo acopio -->
+      <div id="bloque-acopio" class="hidden mk-card rounded-2xl p-4 space-y-3">
+        <h2 class="font-extrabold text-[15px] text-[#181615] tracking-tight">Punto de Acopio — Mercado Los Laureles</h2>
+        <p class="text-xs text-[#6B635B] leading-relaxed">
+          Entrega tus bolsas en nuestro módulo identificado (9:00 a. m. – 1:00 p. m.). Incluye hasta 3 bolsas o 15 kg por <strong class="text-[#181615] tabular-nums">S/ 2.50</strong>.
+        </p>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-1.5">Cantidad de bolsas / bultos</label>
+          <input id="acopio-detalle" type="text" value="3 bolsas de compras del mercado"
+            class="mk-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <!-- Resumen y Entrega con Google Maps Automático -->
+      <div id="sec-resumen-entrega" class="mk-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#EFEAE4] pb-2.5">
+          <h3 class="font-extrabold text-[15px] text-[#181615] tracking-tight">Resumen y Entrega</h3>
+          <span class="text-[11px] text-[#6B635B] font-medium">Precio de pizarra</span>
+        </div>
+
+        <div id="resumen-items" class="text-sm space-y-1.5 border-b border-[#EFEAE4] pb-3">
+          <p class="text-xs text-[#9C9389]">Aún no agregaste productos a tu canasta.</p>
+        </div>
+
+        <div class="text-[13px] space-y-1.5 tabular-nums">
+          <div class="flex justify-between text-[#6B635B]">
+            <span>Productos (directo al casero)</span>
+            <span id="lbl-subtotal" class="font-semibold text-[#181615]">S/ 0.00</span>
+          </div>
+          <div class="flex justify-between text-[#6B635B]">
+            <span>Servicio delivery Mi Kase</span>
+            <span id="lbl-delivery" class="font-semibold text-[#181615]">S/ 3.00</span>
+          </div>
+          <div class="flex justify-between items-baseline text-[16px] font-extrabold text-[#181615] pt-2 border-t border-[#EFEAE4]">
+            <span>Total estimado</span>
+            <span id="lbl-total" class="text-[#E85D2A] tabular-nums">S/ 3.00</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-1.5">Bloque horario de entrega</label>
+            <select id="inp-bloque" onchange="actualizarTotales()" class="mk-input w-full rounded-xl px-3 py-2.5 text-[13px] font-medium">
+              <option id="opt-b1" value="09:00-11:00">Bloque Mañana: 9:00 a. m. – 11:00 a. m. (Cierre 8:40 a. m.)</option>
+              <option id="opt-b2" value="11:00-13:00" selected>Bloque Mediodía: 11:00 a. m. – 1:00 p. m. (Cierre 10:40 a. m.)</option>
+              <option id="opt-b3" value="express">Express Inmediato (Locales B2B • S/ 5.00)</option>
+            </select>
+            <p id="lbl-capacidad-bloque" class="text-[11px] text-[#6B635B] mt-1.5"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-1">Tu nombre</label>
+              <input id="inp-nombre" type="text" placeholder="Ej. Sra. Rosa"
+                class="mk-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-1">Tu WhatsApp</label>
+              <input id="inp-telefono" type="tel" placeholder="987654321"
+                class="mk-input w-full rounded-xl px-3 py-2 text-sm font-mono tabular-nums" />
+            </div>
+          </div>
+
+          <!-- Dirección Oficial Google Places + Mapa Google Maps Automático -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B]">Dirección exacta</label>
+              <button type="button" onclick="usarUbicacionActual()" id="btn-gps-cliente"
+                class="text-[11px] font-bold text-[#0F766E] hover:text-[#0B5A54] bg-[#E6F4F2] px-2.5 py-1 rounded-lg border border-[#0F766E]/20 transition-colors">
+                Usar mi ubicación
+              </button>
+            </div>
+
+            <div class="flex gap-1.5">
+              <input id="inp-direccion" type="text"
+                placeholder="Av. 27 de Diciembre 432..."
+                class="mk-input flex-1 rounded-xl px-3 py-2 text-sm" />
+              <button type="button" onclick="geocodificarTextoManual()"
+                class="px-3.5 py-2 bg-[#1C1917] hover:bg-[#292524] text-[#FAF8F5] text-xs font-bold rounded-xl shrink-0 transition-colors">
+                Ubicar
+              </button>
+            </div>
+
+            <input id="inp-referencia" type="text"
+              placeholder="Referencia / Piso / Portón (Ej. Piso 4, frente a bodega)"
+              class="mk-input w-full rounded-xl px-3 py-2 text-xs bg-[#FAF9F7]" />
+
+            <!-- Mapa Google Maps Nativo -->
+            <div class="rounded-xl overflow-hidden border border-[#E7E2DC] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+              <div class="px-3 py-2 bg-[#1C1917] text-[#FAF8F5] text-[11px] flex items-center justify-between gap-2">
+                <span id="lbl-estado-mapa" class="font-medium truncate">Pin automático en dirección exacta</span>
+                <span id="lbl-coords-mini" class="font-mono text-[10px] text-[#5EEAD4] tabular-nums shrink-0">-12.18950, -76.92850</span>
+              </div>
+              <div id="google-map-cliente" class="w-full h-56 flex items-center justify-center bg-[#EFEAE4] text-xs text-[#6B635B] p-4 text-center">
+                Cargando Google Maps...
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-1.5">Método de pago</label>
+            <select id="inp-pago" onchange="actualizarTotales()"
+              class="mk-input w-full rounded-xl px-3 py-2.5 text-[13px] font-medium">
+              <option value="yape_split">Yape Único / Plin (1 solo pago • 0% comisión)</option>
+              <option value="efectivo">Efectivo contraentrega en puerta (máx. S/ 80.00)</option>
+            </select>
+          </div>
+
+          <div id="box-yape-split" class="bg-[#FAF5FF] border border-[#E9D5FF] border-l-4 border-l-[#6D28D9] rounded-xl p-3.5 text-xs text-[#4C1D95] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-[12px] tracking-tight text-[#5B21B6]">1 solo Yape por todo tu pedido</div>
+              <span class="px-2 py-0.5 rounded-full bg-[#6D28D9] text-white text-[10px] font-bold">Yape Único</span>
+            </div>
+            <p class="text-[11px] text-[#5B21B6]/90 leading-relaxed">
+              Transfiere el monto total una sola vez (productos + envío). Mi Kase liquida directamente a cada casero.
+            </p>
+            <div id="lista-yapes-caseros" class="space-y-1 text-[11px] text-[#5B21B6]/90"></div>
+            <div class="pt-2 border-t border-[#E9D5FF] flex items-center justify-between gap-2 font-semibold">
+              <div class="min-w-0">
+                <div class="text-[11px] text-[#5B21B6]">Yape / Plin Mi Kase: <span class="font-mono font-bold tabular-nums text-[#4C1D95]">936-517-736</span></div>
+                <div class="text-[12px] text-[#181615] font-extrabold font-mono tabular-nums mt-0.5">Total a yapear: <span id="yape-envio-monto">S/ 3.00</span></div>
+              </div>
+              <button type="button" data-yape="936517736" onclick="copiarYape(this.dataset.yape, this)"
+                class="px-3 py-1.5 bg-[#6D28D9] hover:bg-[#5B21B6] text-white rounded-lg text-[11px] font-bold shrink-0 transition-colors">
+                Copiar número
+              </button>
+            </div>
+          </div>
+
+          <p id="msg-validacion" class="text-xs text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-xl font-semibold hidden"></p>
+
+          <button id="btn-enviar-pedido" onclick="enviarPedido()"
+            class="w-full py-3.5 bg-[#E85D2A] hover:bg-[#C84718] text-white font-extrabold rounded-xl shadow-[0_2px_12px_rgba(232,93,42,0.28)] text-sm tracking-tight transition-colors">
+            Pagar y confirmar (S/ 3.00)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: RASTREO GPS EN VIVO ==================== -->
+    <section id="vista-rastreo" class="hidden space-y-4">
+
+      <div class="mk-card rounded-2xl p-4">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6B635B] mb-2">Código de tu pedido</label>
+        <div class="flex gap-2">
+          <input id="inp-codigo-buscar" type="text" placeholder="Ej. #MK-001 o #MK-089"
+            class="mk-input flex-1 rounded-xl px-3.5 py-2.5 text-sm uppercase font-mono font-bold tabular-nums tracking-wide" />
+          <button onclick="buscarPedidoPorCodigo()"
+            class="px-5 py-2.5 bg-[#E85D2A] hover:bg-[#C84718] text-white font-bold rounded-xl text-xs transition-colors shrink-0">
+            Rastrear
+          </button>
+        </div>
+        <div class="flex gap-2 mt-2.5 flex-wrap">
+          <button onclick="cargarOrdenRapida('#MK-001')"
+            class="text-[11px] bg-[#F7F5F2] hover:bg-[#EFEAE4] border border-[#E7E2DC] text-[#6B635B] hover:text-[#181615] px-2.5 py-1 rounded-lg font-mono font-semibold transition-colors">
+            Probar #MK-001
+          </button>
+          <button onclick="cargarOrdenRapida('#MK-089')"
+            class="text-[11px] bg-[#F7F5F2] hover:bg-[#EFEAE4] border border-[#E7E2DC] text-[#6B635B] hover:text-[#181615] px-2.5 py-1 rounded-lg font-mono font-semibold transition-colors">
+            Probar #MK-089 (B2B)
+          </button>
+        </div>
+      </div>
+
+      <div id="panel-tracking" class="hidden space-y-3">
+        <div class="mk-card rounded-2xl p-4 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="trk-codigo" class="text-xl font-extrabold font-mono text-[#181615] tracking-tight tabular-nums">#MK-001</span>
+              <p id="trk-cliente" class="text-xs text-[#6B635B] mt-0.5">Cliente • Bloque</p>
+            </div>
+            <span id="trk-badge-estado" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/30 shrink-0">
+              En Camino
+            </span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] font-bold tracking-tight">
+            <div id="step-1" class="py-2 px-1 rounded-lg bg-[#E85D2A] text-white transition-colors">1. Recibido</div>
+            <div id="step-2" class="py-2 px-1 rounded-lg bg-[#F0ECE7] text-[#6B635B] transition-colors">2. Alistando</div>
+            <div id="step-3" class="py-2 px-1 rounded-lg bg-[#F0ECE7] text-[#6B635B] transition-colors">3. En Ruta</div>
+            <div id="step-4" class="py-2 px-1 rounded-lg bg-[#F0ECE7] text-[#6B635B] transition-colors">4. Entregado</div>
+          </div>
+
+          <div class="text-xs text-[#6B635B] bg-[#F7F5F2] border border-[#E7E2DC] px-3 py-2.5 rounded-xl flex items-center justify-between gap-2">
+            <span id="trk-direccion" class="truncate">Dirección: -</span>
+            <span id="trk-jaba" class="font-mono font-bold text-[#0F766E] bg-[#E6F4F2] px-2 py-0.5 rounded-md shrink-0 tabular-nums">Jaba #1</span>
+          </div>
+        </div>
+
+        <div class="mk-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-2.5 bg-[#1C1917] text-[#FAF8F5] flex items-center justify-between text-[11px]">
+            <span class="font-bold">Ubicación del repartidor en vivo</span>
+            <span id="trk-gps-info" class="font-mono text-[#5EEAD4] tabular-nums">Actualizando cada 5s</span>
+          </div>
+          <div id="google-map-tracking" class="w-full h-64 bg-[#EFEAE4]"></div>
+        </div>
+
+        <div id="banner-legal-b2b" class="hidden bg-[#FFFBEB] border border-[#F59E0B]/40 border-l-4 border-l-[#D97706] rounded-2xl p-3.5 text-xs text-[#78350F] space-y-1">
+          <div class="font-extrabold uppercase tracking-wider text-[10px] text-[#92400E]">
+            Aviso de Servicio de Transporte y Rastreo
+          </div>
+          <p id="texto-legal-b2b" class="leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div id="msg-rastreo-vacio" class="mk-card rounded-2xl p-6 text-center text-xs text-[#6B635B]">
+        Ingresa tu código de pedido para ver el recorrido de tu entrega en Google Maps.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const GOOGLE_MAPS_API_KEY = "AIzaSyAvq757GDyuEsm7gScaAq5lBMllfxg8abc";
+    const SUPABASE_URL = "https://tgasyubbehmktyhekbpj.supabase.co/rest/v1";
+    const SUPABASE_KEY = "sb_publishable_Ml0ky5QjgAEKEhI9AjBkVQ_4kjO-Cds";
+    const HEADERS = {
+      "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json"
+    };
+
+    const CATALOGO_RESPALDO_POR_RUBRO = {
+      "Carnes y Pollo": [
+        { nombre: "1 kg Bistec de res suave", precio: 26.00, descripcion: "Corte fresco del día" },
+        { nombre: "1 kg Pechuga de pollo", precio: 16.50, descripcion: "Sin menudencia, limpia" },
+        { nombre: "1 kg Pollo entero eviscerado", precio: 11.50, descripcion: "Fresco de granja" },
+        { nombre: "1/2 kg Carne molida especial", precio: 12.00, descripcion: "Molida al momento" },
+        { nombre: "1 kg Chuleta de cerdo", precio: 18.00, descripcion: "Fresca seleccionada" },
+        { nombre: "1 kg Pierna con encuentro", precio: 12.50, descripcion: "Ideal para guisos" },
+        { nombre: "1 kg Alitas de pollo", precio: 13.00, descripcion: "Limpias y frescas" },
+        { nombre: "1 kg Hueso manzano / pecho", precio: 8.00, descripcion: "Para caldo o sopa" }
+      ],
+      "Huevos": [
+        { nombre: "1 kg Huevos pardos grandes", precio: 9.50, descripcion: "16 unid. aprox." },
+        { nombre: "1 java Huevos (30 unid.)", precio: 17.50, descripcion: "Bandeja completa" },
+        { nombre: "15 unid Media java", precio: 9.00, descripcion: "Huevo fresco del día" },
+        { nombre: "24 unid Huevos de codorniz", precio: 6.50, descripcion: "Estuche fresco" },
+        { nombre: "1 kg Huevos rosados de corral", precio: 11.50, descripcion: "Yema intensa" },
+        { nombre: "200 g Mantequilla con sal", precio: 8.80, descripcion: "Barra clásica" },
+        { nombre: "1/2 kg Queso fresco serrano", precio: 16.00, descripcion: "Bajo en sal" },
+        { nombre: "1 lata Leche evaporada Gloria", precio: 4.20, descripcion: "Lata azul grande" }
+      ],
+      "Abarrotes": [
+        { nombre: "1 kg Arroz extra costeño", precio: 4.80, descripcion: "Grano entero selecto" },
+        { nombre: "1 kg Azúcar rubia nacional", precio: 4.00, descripcion: "Empaque limpio" },
+        { nombre: "1 L Aceite vegetal Primor", precio: 8.50, descripcion: "Botella clásica" },
+        { nombre: "1 lata Leche evaporada Gloria", precio: 4.20, descripcion: "Lata azul grande" },
+        { nombre: "500 g Fideos tallarín / spaghetti", precio: 3.50, descripcion: "Paquete familiar" },
+        { nombre: "1 lata Atún en filete", precio: 6.00, descripcion: "Conserva en aceite" },
+        { nombre: "1 kg Lentejas / frejol canario", precio: 7.80, descripcion: "Menestra seleccionada" },
+        { nombre: "500 g Avena en hojuelas", precio: 4.50, descripcion: "Rendidora para desayuno" },
+        { nombre: "1 kg Sal marina yodada", precio: 2.00, descripcion: "Bolsa clásica" },
+        { nombre: "1 kg c/u Papa amarilla + cebolla", precio: 8.20, descripcion: "Combo base cocina" }
+      ],
+      "Verduras": [
+        { nombre: "1 kg Papa amarilla", precio: 4.50, descripcion: "Harinada fresca" },
+        { nombre: "1 kg Papa blanca Yungay", precio: 3.00, descripcion: "Para freír o sancochar" },
+        { nombre: "1 kg Cebolla roja", precio: 3.80, descripcion: "Firme de primera" },
+        { nombre: "1 kg Tomate italiano", precio: 4.00, descripcion: "Maduro para ensalada" },
+        { nombre: "1 kg Zanahoria fresca", precio: 3.20, descripcion: "Dulce seleccionada" },
+        { nombre: "1 kg Limón sutil", precio: 6.00, descripcion: "Jugoso del norte" },
+        { nombre: "1 atado Culantro + perejil", precio: 1.50, descripcion: "Atado fresco" },
+        { nombre: "1 unid Brócoli / coliflor", precio: 4.50, descripcion: "Pieza fresca" }
+      ],
+      "Frutas": [
+        { nombre: "1 mano Plátano de seda", precio: 4.50, descripcion: "Mano madura" },
+        { nombre: "1 kg Manzana delicia / Israel", precio: 6.00, descripcion: "Crujiente fresca" },
+        { nombre: "1 kg Mandarina sin pepa", precio: 5.50, descripcion: "Dulce de estación" },
+        { nombre: "1 kg Papaya madura", precio: 6.50, descripcion: "Ideal para jugo" },
+        { nombre: "1 kg Palta fuerte", precio: 11.00, descripcion: "Lista para mesa" },
+        { nombre: "1 kg Naranja de jugo", precio: 4.00, descripcion: "Dulce jugosa" },
+        { nombre: "1/2 kg Fresa seleccionada", precio: 7.50, descripcion: "Canastilla fresca" },
+        { nombre: "1 unid Piña golden", precio: 8.00, descripcion: "Dulce y jugosa" }
+      ],
+      "Quesos": [
+        { nombre: "1/2 kg Queso fresco serrano", precio: 16.00, descripcion: "Bajo en sal" },
+        { nombre: "250 g Queso edam en tajadas", precio: 11.50, descripcion: "Empacado al vacío" },
+        { nombre: "200 g Jamón del país / inglés", precio: 9.00, descripcion: "Rebanado del día" },
+        { nombre: "1 L Yogurt natural / fresa", precio: 8.50, descripcion: "Botella familiar" },
+        { nombre: "250 g Queso mozzarella", precio: 14.00, descripcion: "Ideal para derretir" },
+        { nombre: "200 g Mantequilla con sal", precio: 8.80, descripcion: "Barra clásica" },
+        { nombre: "1/2 kg Salchicha huachana", precio: 12.00, descripcion: "Receta tradicional" },
+        { nombre: "12 unid Hot dog de pollo", precio: 7.50, descripcion: "Paquete familiar" }
+      ],
+      "Pescadería": [
+        { nombre: "1 kg Bonito fresco", precio: 12.00, descripcion: "Entero o en filete" },
+        { nombre: "1 kg Jurel fresco", precio: 10.50, descripcion: "Ideal para sudado o frito" },
+        { nombre: "1 kg Perico en filete", precio: 26.00, descripcion: "Listo para ceviche" },
+        { nombre: "1 kg Tilapia fresca", precio: 15.00, descripcion: "Limpia eviscerada" },
+        { nombre: "1 kg Caballa fresca", precio: 11.00, descripcion: "Rica en Omega 3" },
+        { nombre: "1 docena Choros frescos", precio: 7.00, descripcion: "Limpios para parihuela" },
+        { nombre: "1 kg Pota limpia en tiras", precio: 13.50, descripcion: "Para chicharrón o ceviche" },
+        { nombre: "1/2 kg Langostinos limpios", precio: 18.00, descripcion: "Tamaño mediano" }
+      ],
+      "Pollería": [
+        { nombre: "1 Pollo a la brasa + papas + ensalada + cremas", precio: 64.00, descripcion: "Familiar completo" },
+        { nombre: "1/2 Pollo a la brasa + chaufa + cremas", precio: 38.00, descripcion: "Para 2 personas" },
+        { nombre: "1/4 Pollo a la brasa + papas + cremas", precio: 22.00, descripcion: "Personal clásico" },
+        { nombre: "1 plato Arroz chaufa de pollo", precio: 18.00, descripcion: "Porción generosa" },
+        { nombre: "1 porción Papas fritas nativas", precio: 10.00, descripcion: "Papas crocantes" },
+        { nombre: "6 unid Tequeños con guacamole", precio: 14.00, descripcion: "Crocantes del momento" },
+        { nombre: "1.5 L Inca Kola / Coca-Cola", precio: 11.00, descripcion: "Botella helada familiar" },
+        { nombre: "6 unid Alitas BBQ / broaster", precio: 20.00, descripcion: "Con papas fritas" }
+      ],
+      "DEFAULT": [
+        { nombre: "1 kg Arroz extra costeño", precio: 4.80, descripcion: "Grano entero selecto" },
+        { nombre: "1 kg Azúcar rubia nacional", precio: 4.00, descripcion: "Empaque limpio" },
+        { nombre: "1 L Aceite vegetal Primor", precio: 8.50, descripcion: "Botella clásica" },
+        { nombre: "1 lata Leche evaporada Gloria", precio: 4.20, descripcion: "Lata azul grande" },
+        { nombre: "500 g Fideos tallarín / spaghetti", precio: 3.50, descripcion: "Paquete familiar" },
+        { nombre: "Canasta básica del puesto", precio: 15.00, descripcion: "Selección fresca del casero" },
+        { nombre: "Pack fresco del día", precio: 20.00, descripcion: "Productos de temporada" },
+        { nombre: "Combo ahorro semanal", precio: 28.00, descripcion: "Ideal para el hogar" }
+      ]
+    };
+
+    let comerciosData = [];
+    let productosDbData = [];
+    let hubsData = [];
+    let carrito = [];
+    let modalidadActual = "mercado_bloque";
+    let latCliente = -12.1895;
+    let lngCliente = -76.9285;
+
+    let gMapCliente = null;
+    let gMarkerCliente = null;
+    let gGeocoder = null;
+    let gAutocomplete = null;
+    let gMapTracking = null;
+    let gMarkerRider = null;
+    let gMarkerDestino = null;
+    let intervaloTracking = null;
+
+    let cuposBloquesCache = { cB1: 0, cB2: 0, capMax: 10, cargado: false };
+
+    function escapeHtml(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function obtenerHoraLimaMinutos() {
+      try {
+        const partes = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "America/Lima",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date());
+        const h = Number(partes.find(p => p.type === "hour")?.value ?? 0) % 24;
+        const m = Number(partes.find(p => p.type === "minute")?.value ?? 0);
+        return { h, m, total: h * 60 + m };
+      } catch (_) {
+        const ahora = new Date();
+        const utcMin = ahora.getUTCHours() * 60 + ahora.getUTCMinutes();
+        const limaTotal = (utcMin - 5 * 60 + 1440) % 1440;
+        return { h: Math.floor(limaTotal / 60), m: limaTotal % 60, total: limaTotal };
+      }
+    }
+
+    function formatearHora12h(h, m) {
+      const sufijo = h >= 12 ? "p. m." : "a. m.";
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${String(m).padStart(2, "0")} ${sufijo}`;
+    }
+
+    function renderizarEstadoCortesYCapacidad() {
+      const el = document.getElementById("lbl-capacidad-bloque");
+      if (!el) return;
+      const lima = obtenerHoraLimaMinutos();
+      const cierreB1 = 8 * 60 + 40;  // 8:40 a. m.
+      const cierreB2 = 10 * 60 + 40; // 10:40 a. m.
+      const b1Abierto = lima.total < cierreB1;
+      const b2Abierto = lima.total < cierreB2;
+      const horaTxt = formatearHora12h(lima.h, lima.m);
+
+      const chipB1 = b1Abierto
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E6F4F2] text-[#0F766E] border border-[#0F766E]/20 font-bold tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span> 9:00–11:00 ABIERTO <span class="font-normal opacity-80">(cierra 8:40 a. m.)</span></span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] font-bold tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span> 9:00–11:00 CERRADO hoy <span class="font-normal opacity-80">(cerró 8:40 a. m.)</span></span>`;
+
+      const chipB2 = b2Abierto
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E6F4F2] text-[#0F766E] border border-[#0F766E]/20 font-bold tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span> 11:00–13:00 ABIERTO <span class="font-normal opacity-80">(cierra 10:40 a. m.)</span></span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] font-bold tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-[#DC2626]"></span> 11:00–13:00 CERRADO hoy <span class="font-normal opacity-80">(cerró 10:40 a. m.)</span></span>`;
+
+      const notaSiguiente = (!b1Abierto && !b2Abierto)
+        ? `<div class="text-[#92400E] font-semibold">Los bloques de hoy cerraron (hora Lima: <span class="font-mono tabular-nums">${escapeHtml(horaTxt)}</span>). Programa para mañana o elige Express B2B.</div>`
+        : `<div class="text-[#6B635B]">Hora actual en Lima (UTC-5): <strong class="font-mono tabular-nums text-[#181615]">${escapeHtml(horaTxt)}</strong></div>`;
+
+      el.className = "mt-2 space-y-1.5 text-[11px] bg-[#F7F5F2] border border-[#E7E2DC] rounded-xl p-2.5";
+      el.innerHTML = `<div class="flex flex-wrap gap-1.5">${chipB1}${chipB2}</div>${notaSiguiente}`;
+    }
+
+    async function copiarYape(numero, btnEl) {
+      const limpio = String(numero ?? "").replace(/\D/g, "") || String(numero ?? "").trim();
+      let copiado = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(limpio);
+          copiado = true;
+        }
+      } catch (_) {}
+
+      if (!copiado) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = limpio;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          copiado = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+
+      if (btnEl) {
+        const origText = btnEl.dataset.origText || btnEl.textContent.trim();
+        btnEl.dataset.origText = origText;
+        btnEl.textContent = copiado ? "✓ Copiado" : limpio;
+        btnEl.classList.remove("bg-[#6D28D9]", "hover:bg-[#5B21B6]");
+        btnEl.classList.add(copiado ? "bg-[#0F766E]" : "bg-[#D97706]");
+        clearTimeout(btnEl._copyTimer);
+        btnEl._copyTimer = setTimeout(() => {
+          btnEl.textContent = origText;
+          btnEl.classList.remove("bg-[#0F766E]", "bg-[#D97706]");
+          btnEl.classList.add("bg-[#6D28D9]", "hover:bg-[#5B21B6]");
+        }, 1800);
+      }
+    }
+
+    function cargarGoogleMapsScript() {
+      const script = document.createElement("script");
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places&language=es&region=PE&callback=inicializarGoogleMaps`;
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    window.gm_authFailure = function() {
+      document.getElementById("google-map-cliente").innerHTML =
+        `<div class="text-rose-700 font-bold">Google Maps rechazó la API Key. Verifica Maps JavaScript API, Places API y Geocoding API.</div>`;
+    };
+
+    window.inicializarGoogleMaps = function() {
+      const centroVMT = { lat: latCliente, lng: lngCliente };
+
+      gGeocoder = new google.maps.Geocoder();
+      gMapCliente = new google.maps.Map(document.getElementById("google-map-cliente"), {
+        center: centroVMT,
+        zoom: 16,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true
+      });
+
+      gMarkerCliente = new google.maps.Marker({
+        position: centroVMT,
+        map: gMapCliente,
+        draggable: true,
+        animation: google.maps.Animation.DROP,
+        title: "Punto exacto de entrega"
+      });
+
+      gMarkerCliente.addListener("dragend", () => {
+        const pos = gMarkerCliente.getPosition();
+        latCliente = pos.lat();
+        lngCliente = pos.lng();
+        document.getElementById("lbl-coords-mini").textContent = `${latCliente.toFixed(5)}, ${lngCliente.toFixed(5)}`;
+      });
+
+      const inputDir = document.getElementById("inp-direccion");
+      const limitesLimaSur = new google.maps.LatLngBounds(
+        new google.maps.LatLng(-12.2300, -76.9800),
+        new google.maps.LatLng(-12.1200, -76.8900)
+      );
+
+      gAutocomplete = new google.maps.places.Autocomplete(inputDir, {
+        bounds: limitesLimaSur,
+        componentRestrictions: { country: "pe" },
+        fields: ["formatted_address", "geometry", "name"]
+      });
+
+      gAutocomplete.addListener("place_changed", () => {
+        const place = gAutocomplete.getPlace();
+        if (!place.geometry || !place.geometry.location) {
+          geocodificarTextoManual();
+          return;
+        }
+        const lat = place.geometry.location.lat();
+        const lng = place.geometry.location.lng();
+        fijarPinExactoGoogle(lat, lng, place.formatted_address || inputDir.value);
+      });
+    };
+
+    function fijarPinExactoGoogle(lat, lng, direccionFormateada) {
+      latCliente = lat;
+      lngCliente = lng;
+      document.getElementById("lbl-coords-mini").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      document.getElementById("lbl-estado-mapa").textContent = "✓ Ubicación exacta fijada por Google Maps";
+
+      if (direccionFormateada) {
+        document.getElementById("inp-direccion").value = direccionFormateada;
+      }
+
+      if (gMapCliente && gMarkerCliente) {
+        const pos = { lat, lng };
+        gMapCliente.setCenter(pos);
+        gMapCliente.setZoom(18);
+        gMarkerCliente.setPosition(pos);
+      }
+    }
+
+    function geocodificarTextoManual() {
+      const texto = document.getElementById("inp-direccion").value.trim();
+      if (!texto || !gGeocoder) return;
+
+      const consulta = texto.toLowerCase().includes("lima") || texto.toLowerCase().includes("triunfo")
+        ? `${texto}, Peru`
+        : `${texto}, Villa María del Triunfo, Lima, Peru`;
+
+      gGeocoder.geocode({ address: consulta }, (results, status) => {
+        if (status === "OK" && results[0]) {
+          const loc = results[0].geometry.location;
+          fijarPinExactoGoogle(loc.lat(), loc.lng(), results[0].formatted_address);
+        } else {
+          alert("Google Maps no encontró esa numeración exacta. Selecciona una opción desplegable o usa tu GPS.");
+        }
+      });
+    }
+
+    function usarUbicacionActual() {
+      const btn = document.getElementById("btn-gps-cliente");
+      if (!navigator.geolocation) {
+        alert("Tu navegador no soporta geolocalización.");
+        return;
+      }
+      btn.textContent = "Obteniendo GPS...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          btn.textContent = "Ubicación exacta";
+
+          if (gGeocoder) {
+            gGeocoder.geocode({ location: { lat, lng } }, (results, status) => {
+              const dirExacta = (status === "OK" && results[0])
+                ? results[0].formatted_address
+                : `Ubicación GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+              fijarPinExactoGoogle(lat, lng, dirExacta);
+            });
+          } else {
+            fijarPinExactoGoogle(lat, lng, `Ubicación GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`);
+          }
+        },
+        () => {
+          btn.textContent = "Usar mi ubicación";
+          alert("Activa el permiso de ubicación en tu navegador para detectar tu dirección.");
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      cargarGoogleMapsScript();
+      renderizarEstadoCortesYCapacidad();
+      setInterval(renderizarEstadoCortesYCapacidad, 60000);
+      if (localStorage.getItem("mikase_ultima_canasta")) {
+        document.getElementById("box-recompra").classList.remove("hidden");
+      }
+      const telGuardado = localStorage.getItem("mikase_cliente_tel") || "";
+      if (telGuardado) {
+        const inpTel = document.getElementById("inp-telefono");
+        const inpPk = document.getElementById("inp-puntos-tel");
+        if (inpTel && !inpTel.value) inpTel.value = telGuardado;
+        if (inpPk && !inpPk.value) inpPk.value = telGuardado;
+      }
+      const inpTelSync = document.getElementById("inp-telefono");
+      if (inpTelSync) {
+        inpTelSync.addEventListener("blur", () => {
+          const val = inpTelSync.value.trim();
+          if (val.replace(/\D/g, "").length >= 9) {
+            localStorage.setItem("mikase_cliente_tel", val);
+            const inpPk = document.getElementById("inp-puntos-tel");
+            if (inpPk) inpPk.value = val;
+            cargarPuntosKase(val);
+          }
+        });
+      }
+      const codigoUrl = (new URLSearchParams(window.location.search).get("codigo") || "").trim();
+      if (codigoUrl) {
+        const inpCod = document.getElementById("inp-codigo-buscar");
+        if (inpCod) inpCod.value = codigoUrl.startsWith("#") ? codigoUrl.toUpperCase() : `#${codigoUrl.toUpperCase()}`;
+        cambiarVista("rastreo");
+      }
+      await Promise.all([cargarCatalogoCompleto(), verificarCapacidadBloques(), cargarPuntosKase(telGuardado)]);
+      actualizarTotales();
+      if (codigoUrl) {
+        buscarPedidoPorCodigo();
+      }
+    });
+
+    function cambiarVista(vista) {
+      const esPedir = vista === "pedir";
+      document.getElementById("vista-pedir").classList.toggle("hidden", !esPedir);
+      document.getElementById("vista-rastreo").classList.toggle("hidden", esPedir);
+
+      document.getElementById("tab-pedir").className = esPedir
+        ? "py-2.5 border-b-2 border-[#E85D2A] text-[#FAF8F5] transition-colors"
+        : "py-2.5 border-b-2 border-transparent text-[#A8A29E] hover:text-[#FAF8F5] transition-colors";
+      document.getElementById("tab-rastreo").className = !esPedir
+        ? "py-2.5 border-b-2 border-[#E85D2A] text-[#FAF8F5] transition-colors"
+        : "py-2.5 border-b-2 border-transparent text-[#A8A29E] hover:text-[#FAF8F5] transition-colors";
+
+      if (!esPedir) inicializarMapaTrackingGoogle();
+    }
+
+    function seleccionarModalidad(mod) {
+      modalidadActual = mod;
+      const esMod1 = mod === "mercado_bloque";
+      document.getElementById("btn-mod-1").className = esMod1
+        ? "p-3 rounded-xl border-2 border-[#E85D2A] bg-[#FDEEE7]/60 text-left transition-all"
+        : "p-3 rounded-xl border-2 border-[#E7E2DC] bg-white hover:border-[#D4CCC2] text-left transition-all";
+      document.getElementById("btn-mod-2").className = !esMod1
+        ? "p-3 rounded-xl border-2 border-[#E85D2A] bg-[#FDEEE7]/60 text-left transition-all"
+        : "p-3 rounded-xl border-2 border-[#E7E2DC] bg-white hover:border-[#D4CCC2] text-left transition-all";
+
+      document.getElementById("bloque-catalogo").classList.toggle("hidden", !esMod1);
+      document.getElementById("bloque-acopio").classList.toggle("hidden", esMod1);
+      actualizarTotales();
+    }
+
+    async function verificarCapacidadBloques() {
+      try {
+        const [resPed, resHubs] = await Promise.all([
+          fetch(`${SUPABASE_URL}/pedidos?select=bloque_horario,estado&estado=neq.entregado&estado=neq.cancelado`, { headers: HEADERS }),
+          fetch(`${SUPABASE_URL}/hubs?select=*&activo=eq.true`, { headers: HEADERS })
+        ]);
+        const activos = await resPed.json();
+        if (resHubs.ok) {
+          hubsData = await resHubs.json();
+          if (hubsData.length > 0) {
+            document.getElementById("header-hub-sub").textContent = `${hubsData[0].nombre} • Villa María del Triunfo`;
+          }
+        }
+        const capMax = hubsData[0]?.capacidad_bloque || 10;
+        const cB1 = activos.filter(p => p.bloque_horario === "09:00-11:00").length;
+        const cB2 = activos.filter(p => p.bloque_horario === "11:00-13:00").length;
+
+        const opt1 = document.getElementById("opt-b1");
+        const opt2 = document.getElementById("opt-b2");
+
+        if (cB1 >= capMax) {
+          opt1.disabled = true;
+          opt1.textContent = "Bloque Mañana: 9:00 – 11:00 (COMPLETO - Sin cupos)";
+        }
+        if (cB2 >= capMax) {
+          opt2.disabled = true;
+          opt2.textContent = "Bloque Mediodía: 11:00 – 13:00 (COMPLETO - Sin cupos)";
+        }
+        cuposBloquesCache = { cB1, cB2, capMax, cargado: true };
+        renderizarEstadoCortesYCapacidad();
+      } catch (_) {
+        renderizarEstadoCortesYCapacidad();
+      }
+    }
+
+    async function cargarCatalogoCompleto() {
+      try {
+        const [resCom, resProd] = await Promise.all([
+          fetch(`${SUPABASE_URL}/comercios?select=*&activo=eq.true&order=nombre.asc`, { headers: HEADERS }),
+          fetch(`${SUPABASE_URL}/productos?select=*&disponible=eq.true&order=nombre.asc`, { headers: HEADERS })
+        ]);
+        comerciosData = await resCom.json();
+        if (resProd.ok) productosDbData = await resProd.json();
+        document.getElementById("badge-conn").textContent = "En línea • VMT";
+        renderizarPuestos();
+      } catch (e) {
+        document.getElementById("badge-conn").textContent = "Sin conexión";
+        document.getElementById("lista-puestos").innerHTML =
+          `<div class="bg-red-50 text-red-700 p-4 rounded-xl text-xs">Error cargando puestos: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function normTxtProd(s) {
+      return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function obtenerProductosDeComercio(c) {
+      const reales = productosDbData.filter(p => p.comercio_id === c.id).map(r => ({
+        nombre: r.unidad ? `${r.unidad} ${r.nombre}` : r.nombre,
+        precio: Number(r.precio),
+        descripcion: r.descripcion || ""
+      }));
+      const rNorm = normTxtProd(c.rubro);
+      const clave = CATALOGO_RESPALDO_POR_RUBRO[c.rubro] ? c.rubro
+        : (rNorm.includes("abarrote") || rNorm.includes("bodega")) ? "Abarrotes"
+        : (rNorm.includes("carne") || (rNorm.includes("pollo") && c.tipo !== "local_b2b")) ? "Carnes y Pollo"
+        : (rNorm.includes("huevo") || rNorm.includes("avicola")) ? "Huevos"
+        : (rNorm.includes("verdura") || rNorm.includes("hortaliza")) ? "Verduras"
+        : rNorm.includes("fruta") ? "Frutas"
+        : (rNorm.includes("queso") || rNorm.includes("lacteo")) ? "Quesos"
+        : (rNorm.includes("pescad") || rNorm.includes("marisc")) ? "Pescadería"
+        : (rNorm.includes("poller") || c.tipo === "local_b2b") ? "Pollería"
+        : "DEFAULT";
+      const genericos = CATALOGO_RESPALDO_POR_RUBRO[clave] || CATALOGO_RESPALDO_POR_RUBRO["DEFAULT"];
+      if (reales.length === 0) return genericos;
+      if (reales.length >= 8) return reales;
+
+      const existentes = reales.map(r => normTxtProd(r.nombre));
+      const extras = genericos.filter(g => {
+        const gn = normTxtProd(g.nombre);
+        const tokens = gn.split(/\s+/).filter(t => t.length >= 4).slice(0, 2);
+        return !existentes.some(ex => ex === gn || ex.includes(gn) || gn.includes(ex) ||
+          (tokens.length > 0 && tokens.every(t => ex.includes(t))));
+      });
+      return reales.concat(extras);
+    }
+
+    function renderizarPuestos() {
+      const q = (document.getElementById("inp-buscar-catalogo")?.value || "").trim().toLowerCase();
+      const cont = document.getElementById("lista-puestos");
+      cont.innerHTML = "";
+
+      comerciosData.forEach(c => {
+        const todosProductos = obtenerProductosDeComercio(c);
+        const productosFiltrados = !q
+          ? todosProductos
+          : (c.nombre.toLowerCase().includes(q)
+              ? todosProductos
+              : todosProductos.filter(p => `${p.nombre} ${p.descripcion}`.toLowerCase().includes(q)));
+
+        if (productosFiltrados.length === 0) return;
+
+        const esB2B = c.tipo === "local_b2b";
+        const card = document.createElement("div");
+        card.className = "mk-card rounded-2xl p-4 hover:border-[#D4CCC2] transition-colors";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <div class="min-w-0">
+              <h3 class="font-bold text-[15px] text-[#181615] tracking-tight truncate">${escapeHtml(c.nombre)}</h3>
+              <p class="text-[11px] text-[#6B635B] mt-0.5 truncate">${escapeHtml(c.direccion || c.pasillo_referencia || "Mercado Los Laureles")}</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full shrink-0 border ${esB2B ? "bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/30" : "bg-[#E6F4F2] text-[#0F766E] border-[#0F766E]/20"}">
+              ${escapeHtml(esB2B ? "Local B2B" : c.rubro || "Puesto")}
+            </span>
+          </div>
+          <div class="divide-y divide-[#F0ECE7]">
+            ${productosFiltrados.map((p) => {
+              const idxReal = todosProductos.findIndex(x => x.nombre === p.nombre);
+              return `
+                <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-[13px] text-[#181615]">${escapeHtml(p.nombre)}</div>
+                    ${p.descripcion ? `<div class="text-[11px] text-[#857C72] mt-0.5">${escapeHtml(p.descripcion)}</div>` : ""}
+                    <div class="text-[12px] font-bold font-mono text-[#0F766E] mt-1 tabular-nums">S/ ${Number(p.precio).toFixed(2)}</div>
+                  </div>
+                  <button data-cid="${escapeHtml(c.id)}" onclick="agregarAlCarrito(this.dataset.cid, ${idxReal})"
+                    class="px-3 py-1.5 bg-[#FDEEE7] hover:bg-[#E85D2A] text-[#C84718] hover:text-white border border-[#E85D2A]/25 hover:border-[#E85D2A] text-xs font-bold rounded-xl shrink-0 transition-colors">
+                    + Agregar
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    function agregarAlCarrito(comercioId, prodIdx) {
+      const comercio = comerciosData.find(x => x.id === comercioId);
+      if (!comercio) return;
+      const productos = obtenerProductosDeComercio(comercio);
+      const prod = productos[prodIdx];
+      if (!prod) return;
+
+      const existente = carrito.find(i => i.comercioId === comercioId && i.producto === prod.nombre);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({
+          comercioId: comercio.id,
+          comercioNombre: comercio.nombre,
+          yapeNumero: comercio.yape_numero || "936517736",
+          producto: prod.nombre,
+          precio: prod.precio,
+          cantidad: 1
+        });
+      }
+      actualizarTotales();
+    }
+
+    function quitarDelCarrito(index) {
+      carrito.splice(index, 1);
+      actualizarTotales();
+    }
+
+    function actualizarTotales() {
+      const resumenEl = document.getElementById("resumen-items");
+      const yapesEl = document.getElementById("lista-yapes-caseros");
+      const pago = document.getElementById("inp-pago").value;
+      document.getElementById("box-yape-split").classList.toggle("hidden", pago !== "yape_split");
+
+      const btnEnv = document.getElementById("btn-enviar-pedido");
+      if (modalidadActual === "acopio_mercado") {
+        resumenEl.innerHTML = `<div class="text-xs font-semibold text-[#0F766E] bg-[#E6F4F2] border border-[#0F766E]/20 px-3 py-2 rounded-lg">Servicio de traslado de bolsas desde Punto de Acopio</div>`;
+        document.getElementById("lbl-subtotal").textContent = "S/ 0.00";
+        document.getElementById("lbl-delivery").textContent = "S/ 2.50";
+        document.getElementById("lbl-total").textContent = "S/ 2.50";
+        document.getElementById("yape-envio-monto").textContent = "S/ 2.50";
+        yapesEl.innerHTML = "Ya compraste tus productos directamente en el mercado (solo traslado).";
+        if (btnEnv && !btnEnv.disabled) btnEnv.textContent = pago === "yape_split" ? "Pagar y confirmar (S/ 2.50)" : "Confirmar pedido (S/ 2.50)";
+        return;
+      }
+
+      if (carrito.length === 0) {
+        resumenEl.innerHTML = `<p class="text-xs text-[#9C9389]">Aún no agregaste productos a tu canasta.</p>`;
+        document.getElementById("lbl-subtotal").textContent = "S/ 0.00";
+        document.getElementById("lbl-delivery").textContent = "S/ 3.00";
+        document.getElementById("lbl-total").textContent = "S/ 3.00";
+        document.getElementById("yape-envio-monto").textContent = "S/ 3.00";
+        yapesEl.innerHTML = "Agrega productos para calcular tu pago único.";
+        if (btnEnv && !btnEnv.disabled) btnEnv.textContent = pago === "yape_split" ? "Pagar y confirmar" : "Confirmar pedido";
+        return;
+      }
+
+      let subtotal = 0;
+      const puestosUnicos = new Map();
+
+      resumenEl.innerHTML = carrito.map((item, idx) => {
+        const sub = item.precio * item.cantidad;
+        subtotal += sub;
+        const prev = puestosUnicos.get(item.comercioId) || { nombre: item.comercioNombre, yape: item.yapeNumero, monto: 0 };
+        prev.monto += sub;
+        puestosUnicos.set(item.comercioId, prev);
+
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs py-1">
+            <span class="min-w-0 truncate"><strong class="font-mono text-[#E85D2A] tabular-nums">${Number(item.cantidad)}x</strong> ${escapeHtml(item.producto)} <span class="text-[#857C72]">(${escapeHtml(item.comercioNombre)})</span></span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold font-mono tabular-nums text-[#181615]">S/ ${sub.toFixed(2)}</span>
+              <button onclick="quitarDelCarrito(${idx})" class="text-[#9C9389] hover:text-[#DC2626] font-bold px-1 transition-colors" aria-label="Quitar">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const bloque = document.getElementById("inp-bloque").value;
+      const nPuestos = puestosUnicos.size;
+      const envio = bloque === "express" ? 5.00 : (nPuestos <= 2 ? 3.00 : (nPuestos <= 4 ? 3.50 : 3.50 + (nPuestos - 4) * 0.50));
+      const total = subtotal + envio;
+
+      document.getElementById("lbl-subtotal").textContent = `S/ ${subtotal.toFixed(2)}`;
+      document.getElementById("lbl-delivery").textContent = `S/ ${envio.toFixed(2)}`;
+      document.getElementById("lbl-total").textContent = `S/ ${total.toFixed(2)}`;
+      document.getElementById("yape-envio-monto").textContent = `S/ ${total.toFixed(2)}`;
+      if (btnEnv && !btnEnv.disabled) {
+        btnEnv.textContent = pago === "yape_split"
+          ? `Pagar y confirmar (S/ ${total.toFixed(2)})`
+          : `Confirmar pedido (S/ ${total.toFixed(2)})`;
+      }
+
+      const detallePuestos = Array.from(puestosUnicos.values())
+        .map(p => `<div class="flex justify-between gap-2"><span class="truncate">${escapeHtml(p.nombre)}</span><span class="font-mono tabular-nums font-semibold">S/ ${p.monto.toFixed(2)}</span></div>`)
+        .join("");
+      yapesEl.innerHTML = `
+        <div class="bg-white/90 border border-[#E9D5FF] rounded-lg px-2.5 py-2 space-y-1">
+          ${detallePuestos}
+          <div class="flex justify-between gap-2 pt-1 border-t border-[#E9D5FF] text-[#6D28D9]">
+            <span>Envío Mi Kase</span><span class="font-mono tabular-nums font-semibold">S/ ${envio.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function cargarUltimaCanasta() {
+      const guardada = localStorage.getItem("mikase_ultima_canasta");
+      if (!guardada) return;
+      carrito = JSON.parse(guardada);
+      seleccionarModalidad("mercado_bloque");
+      actualizarTotales();
+    }
+
+    async function enviarPedido() {
+      const msgErr = document.getElementById("msg-validacion");
+      msgErr.classList.add("hidden");
+
+      const nombre = document.getElementById("inp-nombre").value.trim();
+      const telefono = document.getElementById("inp-telefono").value.trim();
+      const direccion = document.getElementById("inp-direccion").value.trim();
+      const referencia = document.getElementById("inp-referencia").value.trim();
+      const direccionCompleta = referencia ? `${direccion} (Ref: ${referencia})` : direccion;
+      const bloque = document.getElementById("inp-bloque").value;
+      const metodoPago = document.getElementById("inp-pago").value;
+
+      if (!nombre || !telefono || !direccion) {
+        msgErr.textContent = "Completa tu nombre, WhatsApp y dirección para enviar el pedido.";
+        msgErr.classList.remove("hidden");
+        return;
+      }
+
+      const subtotal = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+      if (modalidadActual === "mercado_bloque" && subtotal < 20.00) {
+        msgErr.textContent = "El pedido mínimo de compra por puestos es de S/ 20.00.";
+        msgErr.classList.remove("hidden");
+        return;
+      }
+
+      const puestosUnicos = new Set(carrito.map(i => i.comercioId));
+      const nPuestosEnv = puestosUnicos.size;
+      const envio = modalidadActual === "acopio_mercado" ? 2.50 : (bloque === "express" ? 5.00 : (nPuestosEnv <= 2 ? 3.00 : (nPuestosEnv <= 4 ? 3.50 : 3.50 + (nPuestosEnv - 4) * 0.50)));
+      const total = subtotal + envio;
+      if (metodoPago === "efectivo" && total > 80.00) {
+        msgErr.textContent = "El pago en efectivo contraentrega tiene un máximo de S/ 80.00 (incluyendo envío). Elige Yape Único.";
+        msgErr.classList.remove("hidden");
+        return;
+      }
+      const telDigits = telefono.replace(/\D/g, "");
+      if (!telDigits) {
+        msgErr.textContent = "Ingresa un número de WhatsApp válido.";
+        msgErr.classList.remove("hidden");
+        return;
+      }
+      const efectivoCobrar = metodoPago === "efectivo" ? total : 0.00;
+      const codigoCorto = `#MK-${Math.floor(100 + Math.random() * 900)}`;
+
+      const btn = document.getElementById("btn-enviar-pedido");
+      btn.disabled = true;
+      btn.textContent = "Registrando pedido...";
+
+      try {
+        const resPed = await fetch(`${SUPABASE_URL}/pedidos`, {
+          method: "POST",
+          headers: { ...HEADERS, "Prefer": "return=representation" },
+          body: JSON.stringify({
+            codigo_corto: codigoCorto,
+            modalidad: bloque === "express" ? "b2b_express" : modalidadActual,
+            bloque_horario: bloque,
+            cliente_nombre: nombre,
+            cliente_telefono: telDigits.startsWith("51") ? telDigits : `51${telDigits}`,
+            direccion_entrega: direccionCompleta,
+            lat_entrega: latCliente,
+            lng_entrega: lngCliente,
+            metodo_pago: metodoPago,
+            monto_delivery: envio,
+            monto_cobrar_efectivo: efectivoCobrar,
+            numero_jaba: Math.floor(1 + Math.random() * 8),
+            estado: "pendiente"
+          })
+        });
+
+        if (!resPed.ok) {
+          const errTxt = await resPed.text().catch(() => "");
+          throw new Error(`Error HTTP ${resPed.status} creando pedido: ${errTxt || "Verifica permisos RLS"}`);
+        }
+        const pedArray = await resPed.json();
+        const pedCreado = pedArray && pedArray[0];
+        if (!pedCreado || !pedCreado.id) {
+          throw new Error("Supabase no devolvió el pedido creado.");
+        }
+
+        if (modalidadActual === "mercado_bloque") {
+          const itemsPayload = carrito.map(i => ({
+            pedido_id: pedCreado.id,
+            comercio_id: i.comercioId,
+            descripcion_producto: `${i.cantidad}x ${i.producto}`,
+            subtotal: i.precio * i.cantidad,
+            recogido_por_rider: false
+          }));
+          const resItems = await fetch(`${SUPABASE_URL}/pedido_items`, {
+            method: "POST",
+            headers: HEADERS,
+            body: JSON.stringify(itemsPayload)
+          });
+          if (!resItems.ok) {
+            const errItems = await resItems.text().catch(() => "");
+            throw new Error(`Pedido creado (${codigoCorto}), pero falló guardar items: HTTP ${resItems.status} ${errItems}`);
+          }
+          localStorage.setItem("mikase_ultima_canasta", JSON.stringify(carrito));
+        } else if (comerciosData.length > 0) {
+          const detalleAcopio = document.getElementById("acopio-detalle").value || "Bolsas Acopio Mercado";
+          const resAcopio = await fetch(`${SUPABASE_URL}/pedido_items`, {
+            method: "POST",
+            headers: HEADERS,
+            body: JSON.stringify([{
+              pedido_id: pedCreado.id,
+              comercio_id: comerciosData[0].id,
+              descripcion_producto: `Acopio: ${detalleAcopio}`,
+              subtotal: 0,
+              recogido_por_rider: false
+            }])
+          });
+          if (!resAcopio.ok) {
+            const errAc = await resAcopio.text().catch(() => "");
+            throw new Error(`Pedido creado (${codigoCorto}), pero falló acopio: HTTP ${resAcopio.status} ${errAc}`);
+          }
+        }
+
+        carrito = [];
+        localStorage.setItem("mikase_cliente_tel", telDigits.startsWith("51") ? telDigits.slice(2) : telDigits);
+        actualizarTotales();
+        cambiarVista("rastreo");
+        cargarOrdenRapida(codigoCorto);
+
+      } catch (e) {
+        msgErr.textContent = "No se pudo registrar el pedido: " + e.message;
+        msgErr.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmar Pedido y Ver Mapa en Vivo";
+      }
+    }
+
+    // ==================== RASTREO GPS EN GOOGLE MAPS ====================
+    function inicializarMapaTrackingGoogle() {
+      if (!window.google || !window.google.maps) return;
+      if (gMapTracking) {
+        google.maps.event.trigger(gMapTracking, "resize");
+        return;
+      }
+      const centro = { lat: -12.1895, lng: -76.9285 };
+      gMapTracking = new google.maps.Map(document.getElementById("google-map-tracking"), {
+        center: centro,
+        zoom: 16,
+        mapTypeControl: false,
+        streetViewControl: false
+      });
+
+      gMarkerRider = new google.maps.Marker({
+        position: centro,
+        map: gMapTracking,
+        title: "Repartidor Mi Kase",
+        label: { text: "R", color: "white", fontWeight: "bold" }
+      });
+
+      gMarkerDestino = new google.maps.Marker({
+        position: centro,
+        map: gMapTracking,
+        title: "Casa del Cliente"
+      });
+    }
+
+    function cargarOrdenRapida(codigo) {
+      document.getElementById("inp-codigo-buscar").value = codigo;
+      buscarPedidoPorCodigo();
+    }
+
+    async function buscarPedidoPorCodigo() {
+      const rawCode = document.getElementById("inp-codigo-buscar").value.trim().toUpperCase();
+      if (!rawCode) return;
+      const codigo = rawCode.startsWith("#") ? rawCode : `#${rawCode}`;
+
+      inicializarMapaTrackingGoogle();
+      if (intervaloTracking) clearInterval(intervaloTracking);
+
+      await refrescarTracking(codigo);
+      intervaloTracking = setInterval(() => refrescarTracking(codigo), 5000);
+    }
+
+    async function refrescarTracking(codigo) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/pedidos?select=*&codigo_corto=eq.${encodeURIComponent(codigo)}`, { headers: HEADERS });
+        const lista = await res.json();
+
+        if (!lista || lista.length === 0) {
+          document.getElementById("panel-tracking").classList.add("hidden");
+          document.getElementById("msg-rastreo-vacio").textContent = `No se encontró el pedido ${codigo}.`;
+          document.getElementById("msg-rastreo-vacio").classList.remove("hidden");
+          return;
+        }
+
+        const ped = lista[0];
+        document.getElementById("msg-rastreo-vacio").classList.add("hidden");
+        document.getElementById("panel-tracking").classList.remove("hidden");
+
+        document.getElementById("trk-codigo").textContent = ped.codigo_corto;
+        document.getElementById("trk-cliente").textContent = `${ped.cliente_nombre} • Bloque ${ped.bloque_horario || "Express"}`;
+        document.getElementById("trk-direccion").textContent = `Destino: ${ped.direccion_entrega}`;
+        document.getElementById("trk-jaba").textContent = `Jaba #${ped.numero_jaba || 1}`;
+
+        const mapEstados = {
+          "pendiente": { paso: 1, texto: "Recibido" },
+          "preparando": { paso: 2, texto: "Alistando" },
+          "listo_recojo": { paso: 2, texto: "Listo para recoger" },
+          "en_ruta": { paso: 3, texto: "En Camino" },
+          "entregado": { paso: 4, texto: "Entregado" },
+          "cancelado": { paso: 0, texto: "Cancelado" }
+        };
+        const info = mapEstados[ped.estado] || { paso: 1, texto: ped.estado };
+        const badgeEstado = document.getElementById("trk-badge-estado");
+        badgeEstado.textContent = info.texto;
+        badgeEstado.className = ped.estado === "entregado"
+          ? "px-3 py-1 rounded-full text-[11px] font-bold bg-[#E6F4F2] text-[#0F766E] border border-[#0F766E]/25 shrink-0"
+          : (ped.estado === "cancelado"
+              ? "px-3 py-1 rounded-full text-[11px] font-bold bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] shrink-0"
+              : "px-3 py-1 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/30 shrink-0");
+
+        for (let s = 1; s <= 4; s++) {
+          const el = document.getElementById(`step-${s}`);
+          const completado = s <= info.paso;
+          const esActual = s === info.paso;
+          el.className = esActual
+            ? "py-2 px-1 rounded-lg bg-[#E85D2A] text-white transition-colors"
+            : (completado
+                ? "py-2 px-1 rounded-lg bg-[#0F766E] text-white transition-colors"
+                : "py-2 px-1 rounded-lg bg-[#F0ECE7] text-[#6B635B] transition-colors");
+        }
+
+        const esB2B = ped.modalidad === "b2b_express" || ped.modalidad === "b2b_saas";
+        const bannerLegal = document.getElementById("banner-legal-b2b");
+        bannerLegal.classList.toggle("hidden", !esB2B);
+        if (esB2B) {
+          document.getElementById("texto-legal-b2b").textContent =
+            "Servicio de rastreo y traslado de paquete cerrado operado por Mi Kase por encargo del local afiliado. Mi Kase no interviene en la preparación ni empaque. Para consultas sobre contenido, cremas o temperatura de su orden, contacte directamente al local comercial.";
+        }
+
+        if (ped.lat_entrega && ped.lng_entrega && gMarkerDestino) {
+          gMarkerDestino.setPosition({ lat: ped.lat_entrega, lng: ped.lng_entrega });
+        }
+
+        const resGps = await fetch(`${SUPABASE_URL}/rider_ubicaciones?select=*&order=actualizado_at.desc&limit=1`, { headers: HEADERS });
+        const gpsList = await resGps.json();
+        if (gpsList && gpsList.length > 0 && gMarkerRider && gMapTracking) {
+          const u = gpsList[0];
+          const posRider = { lat: u.lat, lng: u.lng };
+          gMarkerRider.setPosition(posRider);
+          gMapTracking.panTo(posRider);
+          const vel = u.velocidad_kmh ? `${Math.round(u.velocidad_kmh)} km/h` : "En movimiento";
+          document.getElementById("trk-gps-info").textContent = `GPS vivo • ${vel}`;
+        }
+      } catch (e) {
+        document.getElementById("trk-gps-info").textContent = "Reconectando GPS...";
+      }
+    }
+
+    // ==================== LISTA RÁPIDA CON IA (VOZ / TEXTO → CANASTA) ====================
+    let sugerenciasListaIA = [];
+
+    function configurarProxyIAWeb() {
+      const actualProxy = localStorage.getItem("mikase_gemini_proxy_url") || "";
+      const nuevoProxy = prompt(
+        "Opcional: URL del proxy Gemini (Supabase Edge Function).\nDéjalo vacío para usar búsqueda local inteligente o la clave del piloto local.",
+        actualProxy
+      );
+      if (nuevoProxy === null) return;
+      if (nuevoProxy.trim()) localStorage.setItem("mikase_gemini_proxy_url", nuevoProxy.trim());
+      else localStorage.removeItem("mikase_gemini_proxy_url");
+
+      const msg = document.getElementById("msg-lista-ia");
+      msg.textContent = nuevoProxy.trim()
+        ? "Proxy Gemini configurado."
+        : "Usando modo local (o clave piloto si existe en este navegador).";
+      msg.className = "text-[11px] font-semibold text-indigo-700";
+      msg.classList.remove("hidden");
+    }
+
+    function dictarListaVoz() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const msg = document.getElementById("msg-lista-ia");
+      if (!SR) {
+        msg.textContent = "Tu navegador no soporta dictado por voz. Escribe tu lista arriba.";
+        msg.className = "text-[11px] font-semibold text-amber-700";
+        msg.classList.remove("hidden");
+        return;
+      }
+      const btn = document.getElementById("btn-dictar-lista");
+      const rec = new SR();
+      rec.lang = "es-PE";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      btn.textContent = "Escuchando...";
+      btn.disabled = true;
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        const inp = document.getElementById("inp-lista-ia");
+        inp.value = inp.value.trim() ? `${inp.value.trim()}, ${transcript}` : transcript;
+        msg.textContent = `Entendido: "${transcript}"`;
+        msg.className = "text-[11px] font-semibold text-[#0F766E]";
+        msg.classList.remove("hidden");
+      };
+      rec.onerror = (ev) => {
+        msg.textContent = `No se pudo usar el micrófono (${ev.error}).`;
+        msg.className = "text-[11px] font-semibold text-rose-700";
+        msg.classList.remove("hidden");
+      };
+      rec.onend = () => {
+        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-[#E85D2A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg> Dictar`;
+        btn.disabled = false;
+      };
+      rec.start();
+    }
+
+    function construirCatalogoPlano() {
+      const plano = [];
+      comerciosData.forEach(c => {
+        const prods = obtenerProductosDeComercio(c);
+        prods.forEach((p, idx) => {
+          plano.push({
+            key: `${c.id}::${idx}`,
+            comercioId: c.id,
+            comercioNombre: c.nombre,
+            yapeNumero: c.yape_numero || "936517736",
+            producto: p.nombre,
+            descripcion: p.descripcion || "",
+            precio: Number(p.precio)
+          });
+        });
+      });
+      return plano;
+    }
+
+    function normalizarTexto(s) {
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function extraerTextoGemini(data) {
+      if (data && typeof data.output_text === "string" && data.output_text.trim()) return data.output_text.trim();
+      if (data && Array.isArray(data.steps)) {
+        for (let i = data.steps.length - 1; i >= 0; i--) {
+          const st = data.steps[i];
+          if (st && st.type === "model_output" && Array.isArray(st.content)) {
+            const txts = st.content.filter(c => c && c.type === "text").map(c => c.text || "");
+            if (txts.length) return txts.join("");
+          }
+        }
+      }
+      return "";
+    }
+
+    function coincidirListaLocal(texto, catalogo) {
+      const segmentos = texto.split(/[,;\n]+|\sy\s/gi).map(x => x.trim()).filter(Boolean);
+      const encontrados = [];
+      const usados = new Set();
+
+      for (const seg of segmentos) {
+        const segNorm = normalizarTexto(seg);
+        const qtyMatch = segNorm.match(/\b(\d+)\s*(x|kilo|kilos|kg|unid|unidad|unidades|plancha|planchas|docena|atado|atados|bolsa|bolsas|litro|litros)?\b/);
+        const cantidad = qtyMatch ? Math.max(1, Math.min(20, parseInt(qtyMatch[1], 10))) : 1;
+        const palabras = segNorm.split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !["kilo", "kilos", "para", "donde", "dona", "don", "quiero", "dame", "unas", "unos", "medio", "media", "bolsa", "paquete"].includes(w));
+
+        let mejor = null;
+        let mejorScore = 0;
+        for (const item of catalogo) {
+          const hay = normalizarTexto(`${item.producto} ${item.descripcion} ${item.comercioNombre}`);
+          let score = 0;
+          for (const w of palabras) {
+            if (hay.includes(w)) score += 1;
+          }
+          if (score > mejorScore) {
+            mejorScore = score;
+            mejor = item;
+          }
+        }
+        if (mejor && mejorScore > 0 && !usados.has(mejor.key)) {
+          usados.add(mejor.key);
+          encontrados.push({ ...mejor, cantidad });
+        }
+      }
+      return encontrados;
+    }
+
+    function renderizarPreviewListaIA() {
+      const box = document.getElementById("preview-lista-ia");
+      const list = document.getElementById("lista-ia-items");
+      if (!sugerenciasListaIA.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      list.innerHTML = sugerenciasListaIA.map((it, idx) => `
+        <label class="flex items-center justify-between gap-2 text-xs py-1.5 px-2 rounded-lg hover:bg-white border border-transparent hover:border-[#E7E2DC] cursor-pointer transition-colors">
+          <span class="flex items-center gap-2 min-w-0">
+            <input type="checkbox" class="cli-ia-check accent-[#E85D2A]" data-idx="${idx}" checked />
+            <span class="truncate">
+              <strong class="font-mono text-[#E85D2A] tabular-nums">${Number(it.cantidad)}x</strong> ${escapeHtml(it.producto)}
+              <span class="text-[10px] text-[#857C72]">(${escapeHtml(it.comercioNombre)})</span>
+            </span>
+          </span>
+          <span class="font-bold font-mono text-[#0F766E] tabular-nums shrink-0">S/ ${(it.precio * it.cantidad).toFixed(2)}</span>
+        </label>
+      `).join("");
+    }
+
+    async function armarCanastaInteligente() {
+      const texto = document.getElementById("inp-lista-ia").value.trim();
+      const msg = document.getElementById("msg-lista-ia");
+      const btn = document.getElementById("btn-armar-canasta");
+      const setMsg = (t, cls) => {
+        msg.textContent = t;
+        msg.className = `text-[11px] font-semibold ${cls}`;
+        msg.classList.remove("hidden");
+      };
+
+      if (!texto) {
+        setMsg("Escribe o dicta al menos un producto.", "text-amber-700");
+        return;
+      }
+      const catalogo = construirCatalogoPlano();
+      if (!catalogo.length) {
+        setMsg("Aún no cargaron los puestos del mercado. Espera un segundo.", "text-amber-700");
+        return;
+      }
+
+      const proxyUrl = (localStorage.getItem("mikase_gemini_proxy_url") || "").trim();
+      const apiKey = (localStorage.getItem("mikase_gemini_api_key") || "").trim();
+
+      btn.disabled = true;
+      btn.textContent = "Buscando...";
+
+      try {
+        if (proxyUrl || apiKey) {
+          const url = proxyUrl
+            ? `${proxyUrl.replace(/\/$/, "")}/v1/interactions`
+            : "https://generativelanguage.googleapis.com/v1/interactions";
+          const headers = { "Content-Type": "application/json" };
+          if (!proxyUrl) headers["x-goog-api-key"] = apiKey;
+
+          const catalogoCompacto = catalogo.slice(0, 120).map(i => ({
+            key: i.key,
+            puesto: i.comercioNombre,
+            producto: i.producto,
+            precio: i.precio
+          }));
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              model: "gemini-helium",
+              store: false,
+              input: `Eres el asistente de compras de Mi Kase (Villa María del Triunfo, Lima). Convierte la lista del cliente en items exactos del catálogo disponible usando el campo "key". Si pide un puesto específico, priorízalo. Lista del cliente: "${texto}". Catálogo JSON: ${JSON.stringify(catalogoCompacto)}`,
+              response_format: {
+                type: "text",
+                mime_type: "application/json",
+                schema: {
+                  type: "object",
+                  properties: {
+                    items: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        properties: {
+                          key: { type: "string" },
+                          cantidad: { type: "integer", minimum: 1 }
+                        },
+                        required: ["key", "cantidad"]
+                      }
+                    }
+                  },
+                  required: ["items"]
+                }
+              }
+            })
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const parsed = JSON.parse(extraerTextoGemini(data) || "{}");
+          const mapCat = new Map(catalogo.map(c => [c.key, c]));
+          sugerenciasListaIA = (parsed.items || [])
+            .map(it => {
+              const base = mapCat.get(it.key);
+              if (!base) return null;
+              return { ...base, cantidad: Math.max(1, Number(it.cantidad) || 1) };
+            })
+            .filter(Boolean);
+
+          if (sugerenciasListaIA.length) {
+            renderizarPreviewListaIA();
+            setMsg(`${sugerenciasListaIA.length} productos encontrados con gemini-helium.`, "text-[#0F766E]");
+            return;
+          }
+        }
+
+        // Respaldo local inteligente cuando no hay API key o proxy configurado
+        sugerenciasListaIA = coincidirListaLocal(texto, catalogo);
+        if (!sugerenciasListaIA.length) {
+          document.getElementById("preview-lista-ia").classList.add("hidden");
+          setMsg("No encontré coincidencias exactas. Prueba con nombres simples (ej. pollo, huevos, arroz).", "text-[#92400E]");
+          return;
+        }
+        renderizarPreviewListaIA();
+        setMsg(`${sugerenciasListaIA.length} coincidencias listas (modo local).`, "text-[#0F766E]");
+      } catch (e) {
+        sugerenciasListaIA = coincidirListaLocal(texto, catalogo);
+        if (sugerenciasListaIA.length) {
+          renderizarPreviewListaIA();
+          setMsg(`Mostrando coincidencias locales (IA no disponible: ${e.message}).`, "text-amber-700");
+        } else {
+          setMsg(`No se pudo consultar IA: ${e.message}`, "text-rose-700");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Armar canasta";
+      }
+    }
+
+    function agregarSugeridosAlCarrito() {
+      const checks = Array.from(document.querySelectorAll(".cli-ia-check:checked"));
+      const sel = checks.map(c => sugerenciasListaIA[Number(c.dataset.idx)]).filter(Boolean);
+      if (!sel.length) return;
+
+      seleccionarModalidad("mercado_bloque");
+      sel.forEach(item => {
+        const existente = carrito.find(i => i.comercioId === item.comercioId && i.producto === item.producto);
+        if (existente) existente.cantidad += item.cantidad;
+        else {
+          carrito.push({
+            comercioId: item.comercioId,
+            comercioNombre: item.comercioNombre,
+            yapeNumero: item.yapeNumero,
+            producto: item.producto,
+            precio: item.precio,
+            cantidad: item.cantidad
+          });
+        }
+      });
+      actualizarTotales();
+      document.getElementById("preview-lista-ia").classList.add("hidden");
+      document.getElementById("inp-lista-ia").value = "";
+      const msg = document.getElementById("msg-lista-ia");
+      msg.textContent = `Agregados ${sel.length} productos a tu canasta. Revisa tu total abajo.`;
+      msg.className = "text-[11px] font-semibold text-[#0F766E]";
+      msg.classList.remove("hidden");
+    }
+
+    // ==================== PUNTOS KASE (PROGRAMA DE FIDELIDAD) ====================
+    function normalizarTelefonoPeru(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return { local: "", full: "" };
+      if (digits.startsWith("51") && digits.length >= 11) {
+        return { local: digits.slice(-9), full: `51${digits.slice(-9)}` };
+      }
+      if (digits.length >= 9) {
+        const last9 = digits.slice(-9);
+        return { local: last9, full: `51${last9}` };
+      }
+      return { local: digits, full: digits };
+    }
+
+    function obtenerNivelPuntosKase(puntos) {
+      if (puntos >= 100) return { nombre: "Oro Kase", cls: "bg-[#F59E0B]/20 border-[#F59E0B]/45 text-[#FCD34D]" };
+      if (puntos >= 50) return { nombre: "Plata", cls: "bg-[#E2E8F0]/15 border-[#CBD5E1]/35 text-[#E2E8F0]" };
+      return { nombre: "Bronce", cls: "bg-[#292524] border-[#3F3A36] text-[#FDBA74]" };
+    }
+
+    function renderizarPuntosKase(entregadosCount, nota = "") {
+      const pts = Math.max(0, Number(entregadosCount) || 0) * 10;
+      const pct = Math.min(100, pts);
+      const faltan = Math.max(0, 100 - pts);
+      const nivel = obtenerNivelPuntosKase(pts);
+
+      const elSaldo = document.getElementById("pk-saldo");
+      const elEnt = document.getElementById("pk-entregados");
+      const elBadge = document.getElementById("pk-badge-nivel");
+      const elBar = document.getElementById("pk-bar-progreso");
+      const elProgLbl = document.getElementById("pk-progreso-lbl");
+      const elFaltan = document.getElementById("pk-faltan-lbl");
+      const elBanner = document.getElementById("pk-banner-canje");
+      const elMsg = document.getElementById("pk-msg-estado");
+
+      if (elSaldo) elSaldo.textContent = String(pts);
+      if (elEnt) elEnt.textContent = `${entregadosCount} entregado${entregadosCount === 1 ? "" : "s"}`;
+      if (elBadge) {
+        elBadge.textContent = nivel.nombre;
+        elBadge.className = `text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${nivel.cls}`;
+      }
+      if (elBar) {
+        elBar.style.width = `${pct}%`;
+        elBar.className = pts >= 100
+          ? "h-full bg-[#10B981] rounded-full transition-all duration-300"
+          : "h-full bg-[#E85D2A] rounded-full transition-all duration-300";
+      }
+      if (elProgLbl) elProgLbl.textContent = `${Math.min(pts, 100)} / 100 pts`;
+      if (elFaltan) {
+        elFaltan.textContent = pts >= 100
+          ? "Delivery gratis listo"
+          : `Te faltan ${faltan} pts para envío gratis`;
+      }
+      if (elBanner) elBanner.classList.toggle("hidden", pts < 100);
+      if (elMsg) {
+        elMsg.textContent = nota;
+        elMsg.classList.toggle("hidden", !nota);
+      }
+    }
+
+    async function cargarPuntosKase(telefonoRaw) {
+      const { local, full } = normalizarTelefonoPeru(telefonoRaw);
+      if (!local || local.length < 9) {
+        renderizarPuntosKase(0, "");
+        return;
+      }
+
+      const cacheKey = `mikase_puntos_cache_${local}`;
+      try {
+        const filtroOr = encodeURIComponent(`(cliente_telefono.eq.${full},cliente_telefono.eq.${local})`);
+        const url = `${SUPABASE_URL}/pedidos?select=id,estado,cliente_telefono&estado=eq.entregado&or=${filtroOr}`;
+        const res = await fetch(url, { headers: HEADERS });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const lista = await res.json();
+        const count = Array.isArray(lista) ? lista.length : 0;
+        localStorage.setItem(cacheKey, String(count));
+        renderizarPuntosKase(count, `Saldo actualizado para +51 ${local}`);
+      } catch (_) {
+        const cached = Number(localStorage.getItem(cacheKey) || 0);
+        renderizarPuntosKase(cached, cached > 0 ? "Mostrando último saldo guardado (sin conexión)." : "");
+      }
+    }
+
+    function consultarPuntosKaseDesdeWidget() {
+      const inpPk = document.getElementById("inp-puntos-tel");
+      const inpTel = document.getElementById("inp-telefono");
+      const raw = (inpPk?.value || inpTel?.value || "").trim();
+      const { local } = normalizarTelefonoPeru(raw);
+      if (!local || local.length < 9) {
+        renderizarPuntosKase(0, "Ingresa un número de WhatsApp de 9 dígitos.");
+        return;
+      }
+      localStorage.setItem("mikase_cliente_tel", local);
+      if (inpTel && !inpTel.value.trim()) inpTel.value = local;
+      cargarPuntosKase(local);
+    }
+
+    // ==================== NIVEL PRO: FILTRO RUBRO + BARRA FLOTANTE CARRITO ====================
+    function filtrarRubro(q) {
+      const inp = document.getElementById("inp-buscar-catalogo");
+      if (inp) inp.value = q;
+      document.querySelectorAll(".rubro-chip").forEach(btn => {
+        const activo = (btn.dataset.rubro || "") === q;
+        btn.className = activo
+          ? "rubro-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#1C1917] text-white shrink-0 transition-colors"
+          : "rubro-chip px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-[#E7E2DC] text-[#6B635B] hover:border-[#E85D2A] shrink-0 transition-colors";
+      });
+      renderizarPuestos();
+    }
+
+    function actualizarBarraFlotanteCarrito() {
+      const bar = document.getElementById("floating-cart-bar");
+      if (!bar) return;
+      const totalItems = carrito.reduce((s, i) => s + Number(i.cantidad || 1), 0);
+      if (totalItems === 0 || modalidadActual === "acopio_mercado") {
+        bar.classList.add("hidden");
+        return;
+      }
+      const sub = carrito.reduce((s, i) => s + Number(i.precio) * Number(i.cantidad || 1), 0);
+      const falta = Math.max(0, 20 - sub);
+      document.getElementById("fcb-count").textContent = String(totalItems);
+      document.getElementById("fcb-sub").textContent = `S/ ${sub.toFixed(2)}`;
+      const msgEl = document.getElementById("fcb-meta");
+      msgEl.textContent = falta > 0
+        ? `Falta S/ ${falta.toFixed(2)} para mínimo`
+        : "Listo para confirmar";
+      msgEl.className = `text-[10px] font-semibold ${falta > 0 ? "text-[#FCD34D]" : "text-[#6EE7B7]"}`;
+      bar.classList.remove("hidden");
+    }
+
+    function irAResumenEntrega() {
+      cambiarVista("pedir");
+      const el = document.getElementById("sec-resumen-entrega");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const _origActualizarTotales = actualizarTotales;
+    actualizarTotales = function () {
+      _origActualizarTotales();
+      actualizarBarraFlotanteCarrito();
+    };
+  </script>
+
+  <!-- Barra Flotante de Canasta (estilo Rappi / Uber Eats Pro) -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-4 left-4 right-4 max-w-lg mx-auto z-40">
+    <button type="button" onclick="irAResumenEntrega()"
+      class="w-full bg-[#1C1917] hover:bg-[#292524] text-[#FAF8F5] border border-[#E85D2A]/50 rounded-2xl px-4 py-3 shadow-[0_12px_30px_rgba(28,25,23,0.35)] flex items-center justify-between gap-3 transition-all">
+      <div class="flex items-center gap-3">
+        <span id="fcb-count" class="w-7 h-7 rounded-lg bg-[#E85D2A] text-white text-xs font-extrabold flex items-center justify-center tabular-nums">0</span>
+        <div class="text-left leading-tight">
+          <div class="text-xs font-extrabold">Ver mi canasta</div>
+          <div id="fcb-meta" class="text-[10px] font-semibold text-[#6EE7B7]">Listo para confirmar</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-sm font-bold tabular-nums text-[#F4A261]">
+        <span id="fcb-sub">S/ 0.00</span>
+        <span class="text-white">→</span>
+      </div>
+    </button>
+  </div>
+
+  <footer class="max-w-lg mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-[#6B635B] space-y-1">
+    <div>Mi Kase • Mercado Los Laureles (VMT) • Precio de pizarra</div>
+    <div>
+      Soporte WhatsApp:
+      <a href="https://wa.me/51936517736?text=Hola%20Mi%20Kase%2C%20necesito%20ayuda%20con%20mi%20pedido." target="_blank"
+        class="font-bold text-[#E85D2A] hover:underline font-mono tabular-nums">936-517-736</a>
+    </div>
+  </footer>
+</body>
+</html>

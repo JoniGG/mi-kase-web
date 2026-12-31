@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F57A42"/>
+      <stop offset="55%" stop-color="#E85D2A"/>
+      <stop offset="100%" stop-color="#C43D10"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgC)"/>
+  <g transform="translate(256, 266)">
+    <!-- Soft shadow -->
+    <path d="M-112,-46 H112 C126,-46 136,-34 134,-20 L116,108 C113,128 96,142 76,142 H-76 C-96,142 -113,128 -116,108 L-134,-20 C-136,-34 -126,-46 -112,-46 Z" fill="rgba(0,0,0,0.16)"/>
+    <!-- Handle -->
+    <path d="M-56,-56 C-56,-126 56,-126 56,-56" fill="none" stroke="#FFF9F5" stroke-width="28" stroke-linecap="round"/>
+    <!-- White Bag Body -->
+    <path d="M-112,-58 H112 C126,-58 136,-46 134,-32 L116,96 C113,116 96,130 76,130 H-76 C-96,130 -113,116 -116,96 L-134,-32 C-136,-46 -126,-58 -112,-58 Z" fill="#FFF9F5"/>
+    <!-- Role Mark: Crisp Teardrop Map Pin (Cliente) -->
+    <path d="M0,-28 C-23,-28 -40,-11 -40,12 C-40,38 0,68 0,68 C0,68 40,38 40,12 C40,-11 23,-28 0,-28 Z" fill="#E85D2A"/>
+    <circle cx="0" cy="11" r="14" fill="#FFF9F5"/>
+    <!-- Shared Signature Smile (Terracota #E85D2A) -->
+    <path d="M-46,82 Q0,110 46,82" fill="none" stroke="#E85D2A" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

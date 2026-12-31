@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#F7F5F2"/>
+  <rect width="1600" height="128" fill="#1C1917"/>
+  <rect y="124" width="1600" height="4" fill="#D97706"/>
+  <rect x="64" y="34" width="60" height="60" rx="14" fill="#E85D2A"/>
+  <text x="94" y="75" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">MK</text>
+  <text x="148" y="64" font-size="34" font-weight="800" fill="#FAF8F5">ECONOMÍA ECOSISTÉMICA MI KASE</text>
+  <text x="148" y="96" font-size="18" fill="#D6D3D1">Modelo inspirado en McDonald's: Value Menu + Combos + Dayparting + Puntos Kase + Canon Fijo</text>
+
+  <!-- Left: Value Ladder -->
+  <text x="94" y="190" font-size="15" font-weight="800" fill="#6B635B">ESCALERA DE VALOR (DEL GANCHO AL INGRESO RECURRENTE)</text>
+
+  <!-- Stair 4 (Top - SaaS) -->
+  <rect x="94" y="220" width="630" height="106" rx="16" fill="#1C1917"/>
+  <rect x="94" y="220" width="10" height="106" rx="5" fill="#D97706"/>
+  <text x="128" y="262" font-size="13" font-weight="800" fill="#FBBF24">NIVEL 4 • CANON DE PLATAFORMA (ASSET-LIGHT)</text>
+  <text x="128" y="298" font-size="22" font-weight="800" fill="#FAF8F5">S/ 15/sem Puesto • S/ 89/mes SaaS</text>
+  <text x="702" y="262" text-anchor="end" font-size="13" font-weight="700" fill="#10B981">Flujo fijo predecible</text>
+
+  <!-- Stair 3 (Express) -->
+  <rect x="94" y="346" width="540" height="106" rx="16" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="94" y="346" width="10" height="106" rx="5" fill="#E85D2A"/>
+  <text x="128" y="388" font-size="13" font-weight="800" fill="#E85D2A">NIVEL 3 • DAYPARTING TARDE/NOCHE (13:00–23:00)</text>
+  <text x="128" y="424" font-size="24" font-weight="800" fill="#181615">Express B2B — S/ 5.00 / entrega</text>
+
+  <!-- Stair 2 (Multipuesto) -->
+  <rect x="94" y="472" width="450" height="106" rx="16" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="94" y="472" width="10" height="106" rx="5" fill="#6D28D9"/>
+  <text x="128" y="514" font-size="13" font-weight="800" fill="#6D28D9">NIVEL 2 • NÚCLEO Y COMBOS (CANASTAS)</text>
+  <text x="128" y="550" font-size="24" font-weight="800" fill="#181615">Multipuesto — S/ 3.00 a S/ 3.50</text>
+
+  <!-- Stair 1 (Acopio) -->
+  <rect x="94" y="598" width="360" height="106" rx="16" fill="#E6F4F2" stroke="#0F766E" stroke-width="2"/>
+  <text x="128" y="640" font-size="13" font-weight="800" fill="#0F766E">NIVEL 1 • VALUE MENU (GANCHO)</text>
+  <text x="128" y="676" font-size="24" font-weight="800" fill="#134E4A">Acopio — S/ 2.50</text>
+
+  <!-- Right: Flywheel Puntos Kase -->
+  <text x="1150" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#6B635B">MOTOR DE RETENCIÓN: PUNTOS KASE</text>
+  <circle cx="1150" cy="462" r="196" fill="none" stroke="#E7E2DC" stroke-width="24"/>
+  <circle cx="1150" cy="462" r="196" fill="none" stroke="#E85D2A" stroke-width="6" stroke-dasharray="90 36"/>
+  <circle cx="1150" cy="462" r="96" fill="#1C1917"/>
+  <text x="1150" y="452" text-anchor="middle" font-size="22" font-weight="900" fill="#FBBF24">PUNTOS</text>
+  <text x="1150" y="482" text-anchor="middle" font-size="22" font-weight="900" fill="#FAF8F5">KASE</text>
+  <text x="1150" y="508" text-anchor="middle" font-size="12" fill="#D6D3D1">Rentabilidad protegida</text>
+
+  <!-- Top node -->
+  <rect x="1010" y="218" width="280" height="74" rx="16" fill="#FFFFFF" stroke="#E85D2A" stroke-width="2.5"/>
+  <text x="1150" y="250" text-anchor="middle" font-size="16" font-weight="800" fill="#181615">1. Pedido ≥ S/ 20.00</text>
+  <text x="1150" y="274" text-anchor="middle" font-size="13" fill="#6B635B">Entregado y validado por celular</text>
+
+  <!-- Right node -->
+  <rect x="1296" y="424" width="240" height="76" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="1416" y="456" text-anchor="middle" font-size="16" font-weight="800" fill="#92400E">2. +10 Puntos Kase</text>
+  <text x="1416" y="480" text-anchor="middle" font-size="13" fill="#78350F">Bronce → Plata → Oro</text>
+
+  <!-- Bottom node -->
+  <rect x="985" y="630" width="330" height="76" rx="16" fill="#E6F4F2" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="1150" y="662" text-anchor="middle" font-size="16" font-weight="800" fill="#0F766E">3. 100 pts = Envío Gratis S/ 3.00</text>
+  <text x="1150" y="686" text-anchor="middle" font-size="13" fill="#134E4A">Solo tarifa base • 1 canje/semana</text>
+
+  <!-- Left node -->
+  <rect x="760" y="424" width="246" height="76" rx="16" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2.5"/>
+  <text x="883" y="456" text-anchor="middle" font-size="16" font-weight="800" fill="#5B21B6">4. +Recompra Semanal</text>
+  <text x="883" y="480" text-anchor="middle" font-size="13" fill="#4C1D95">Llena jabas ociosas (costo ≈ S/ 0)</text>
+
+  <!-- Bottom KPI strip -->
+  <rect x="94" y="742" width="335" height="94" rx="14" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <text x="122" y="776" font-size="13" font-weight="700" fill="#6B635B">COSTO MÁXIMO POR PEDIDO</text>
+  <text x="122" y="814" font-size="30" font-weight="900" fill="#E85D2A">S/ 0.30 (10%)</text>
+
+  <rect x="451" y="742" width="340" height="94" rx="14" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <text x="479" y="776" font-size="13" font-weight="700" fill="#6B635B">COSTO REAL CON VENC. 90 DÍAS</text>
+  <text x="479" y="814" font-size="30" font-weight="900" fill="#0F766E">6% – 7% delivery</text>
+
+  <rect x="813" y="742" width="350" height="94" rx="14" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <text x="841" y="776" font-size="13" font-weight="700" fill="#6B635B">PUNTO EQUILIBRIO (15 PUESTOS)</text>
+  <text x="841" y="814" font-size="30" font-weight="900" fill="#181615">3 pedidos / día</text>
+
+  <rect x="1185" y="742" width="351" height="94" rx="14" fill="#1C1917"/>
+  <text x="1213" y="776" font-size="13" font-weight="700" fill="#D6D3D1">UTILIDAD 2027 (FASE 1 NETA)</text>
+  <text x="1213" y="814" font-size="30" font-weight="900" fill="#10B981">S/ 19,841.50</text>
+
+  <text x="800" y="874" text-anchor="middle" font-size="14" fill="#6B635B">Regla de oro: nunca se canjean puntos por efectivo ni productos • Autofinanciado con +1 pedido adicional/día</text>
+</svg>

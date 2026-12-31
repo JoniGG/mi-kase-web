@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Mi Kase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            obsidian: '#1C1917',
+            bone: '#F7F5F2',
+            hairline: '#E7E2DC',
+            terracota: '#E85D2A',
+            terracotadark: '#C84718',
+            tealbrand: '#0F766E',
+            plum: '#6D28D9'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F7F5F2;
+      color: #181615;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tnum { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-bone text-[#181615] min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-obsidian text-[#FAF8F5] border-b-2 border-terracota sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-terracota flex items-center justify-center font-extrabold text-white text-sm tracking-tight shrink-0">MK</div>
+        <div class="leading-tight">
+          <h1 class="text-base font-extrabold tracking-tight">Política de Privacidad</h1>
+          <p class="text-[11px] text-stone-400">Mi Kase • Suite Web &amp; Apps Android</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-[#FAF8F5] transition-colors">
+          Web Cliente
+        </a>
+        <a href="./hub_documentos.html" class="px-3 py-1.5 rounded-lg bg-terracota hover:bg-terracotadark text-white transition-colors">
+          Hub Docs
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-5 py-8 space-y-5">
+
+    <!-- Resumen -->
+    <section class="bg-white border border-hairline rounded-2xl p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FDEEE7] text-terracota">
+          Vigente desde Diciembre 2026
+        </span>
+        <span class="text-[11px] font-mono text-[#6B635B] tnum">Lima, Perú</span>
+      </div>
+      <h2 class="text-2xl font-extrabold tracking-tight text-[#181615]">Tu privacidad en Mi Kase</h2>
+      <p class="text-sm text-[#4A443E] leading-relaxed">
+        Esta Política de Privacidad describe cómo <strong>Mi Kase</strong> recopila, utiliza, protege y elimina los datos personales en su plataforma web y en sus aplicaciones móviles oficiales publicadas en Google Play Console:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+        <div class="bg-bone border border-hairline rounded-xl px-3 py-2.5">
+          <div class="font-bold text-[#181615]">Mi Kase Cliente</div>
+          <div class="font-mono text-[11px] text-[#6B635B] mt-0.5">com.mikase.cliente</div>
+        </div>
+        <div class="bg-bone border border-hairline rounded-xl px-3 py-2.5">
+          <div class="font-bold text-[#181615]">Mi Kase Comercio</div>
+          <div class="font-mono text-[11px] text-[#6B635B] mt-0.5">com.mikase.comercio</div>
+        </div>
+        <div class="bg-bone border border-hairline rounded-xl px-3 py-2.5">
+          <div class="font-bold text-[#181615]">Mi Kase Rider</div>
+          <div class="font-mono text-[11px] text-[#6B635B] mt-0.5">com.mikase.rider</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Datos recolectados -->
+    <section class="bg-white border border-hairline rounded-2xl p-6 space-y-3">
+      <h3 class="text-base font-extrabold tracking-tight text-[#181615]">1. Datos que recolectamos</h3>
+      <ul class="space-y-2.5 text-sm text-[#4A443E] leading-relaxed list-disc pl-5">
+        <li>
+          <strong>Clientes (<span class="font-mono text-xs">com.mikase.cliente</span> y Web Cliente):</strong>
+          nombre, número de teléfono WhatsApp, dirección exacta de entrega, referencia del domicilio, coordenadas del pin seleccionado en el mapa, detalle del pedido y saldo del programa <em>Puntos Kase</em> (calculado a partir de pedidos entregados asociados al número de WhatsApp).
+        </li>
+        <li>
+          <strong>Comercios / Puestos afiliados (<span class="font-mono text-xs">com.mikase.comercio</span>):</strong>
+          nombre del puesto o local, rubro, pasillo o dirección, número WhatsApp, número Yape/Plin para pagos directos, credenciales operativas (usuario y PIN) y catálogo de productos.
+        </li>
+        <li>
+          <strong>Repartidores (<span class="font-mono text-xs">com.mikase.rider</span>):</strong>
+          nombre completo, teléfono WhatsApp, tipo de vehículo, placa, credenciales operativas (usuario y PIN), estado en turno y <strong>ubicación GPS</strong>.
+        </li>
+        <li>
+          <strong>Uso de ubicación GPS en primer y segundo plano (solo Riders activos):</strong>
+          la app <em>Mi Kase Rider</em> solicita permiso de ubicación precisa en primer plano y segundo plano (mediante un servicio persistente con notificación visible) <strong>únicamente mientras el repartidor activa su turno "Online / GPS"</strong> para mostrar el recorrido de la entrega en tiempo real al cliente y a la Torre de Control. Al desactivar el turno, el envío de coordenadas se detiene inmediatamente.
+        </li>
+        <li>
+          <strong>Uso de cámara (solo precinto de seguridad B2B):</strong>
+          la app <em>Mi Kase Rider</em> solicita acceso a la cámara <strong>exclusivamente para tomar la fotografía del precinto o bolsa sellada</strong> en pedidos B2B (pollerías, chifas y locales independientes) como constancia de integridad antes del despacho. No accedemos a tu galería ni a fotos personales.
+        </li>
+        <li>
+          <strong>Micrófono / dictado por voz (opcional):</strong>
+          en <em>Mi Kase Cliente</em>, el dictado de lista rápida usa el reconocimiento de voz del sistema operativo/navegador en español (<span class="font-mono text-xs">es-PE</span>) solo cuando pulsas el botón <em>Dictar</em>. No almacenamos grabaciones de audio.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. Finalidad y pagos -->
+    <section class="bg-white border border-hairline rounded-2xl p-6 space-y-3 border-l-4 border-l-plum">
+      <h3 class="text-base font-extrabold tracking-tight text-[#181615]">2. Finalidad del tratamiento y pagos Split Yape</h3>
+      <p class="text-sm text-[#4A443E] leading-relaxed">
+        Usamos los datos estrictamente para coordinar compras multipuesto, asignar rutas de entrega, brindar rastreo GPS en vivo, notificar estados del pedido vía WhatsApp, gestionar soporte al cliente y acreditar beneficios del programa <em>Puntos Kase</em>.
+      </p>
+      <div class="bg-[#FAF5FF] border border-[#E9D5FF] rounded-xl p-4 text-xs text-[#4C1D95] leading-relaxed space-y-1">
+        <div class="font-extrabold">Pagos directos sin custodia bancaria (Split Yape):</div>
+        <p>
+          Mi Kase <strong>no procesa tarjetas ni almacena credenciales bancarias o claves de Yape/Plin</strong>. En la modalidad <em>Split Yape</em>, el cliente transfiere el monto de los productos directamente al número del casero afiliado y paga únicamente la tarifa de delivery a Mi Kase (Yape <span class="font-mono font-bold tnum">936-517-736</span>), o abona en efectivo contraentrega hasta el límite operativo de <span class="font-mono font-bold tnum">S/ 80.00</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Terceros -->
+    <section class="bg-white border border-hairline rounded-2xl p-6 space-y-3">
+      <h3 class="text-base font-extrabold tracking-tight text-[#181615]">3. Servicios de terceros e infraestructura</h3>
+      <p class="text-sm text-[#4A443E] leading-relaxed">
+        Para operar el servicio de manera confiable, Mi Kase emplea los siguientes proveedores tecnológicos bajo sus propias políticas de seguridad y privacidad:
+      </p>
+      <div class="grid grid-cols-1 gap-2.5 text-xs">
+        <div class="bg-bone border border-hairline rounded-xl p-3.5">
+          <div class="font-bold text-[#181615]">Supabase (Base de datos y almacenamiento en la nube)</div>
+          <p class="text-[#6B635B] mt-1 leading-relaxed">Almacena pedidos, catálogos, coordenadas de entregas en curso y fotografías de precintos B2B en el bucket operativo.</p>
+        </div>
+        <div class="bg-bone border border-hairline rounded-xl p-3.5">
+          <div class="font-bold text-[#181615]">Google Maps Platform (Maps, Places y Geocoding)</div>
+          <p class="text-[#6B635B] mt-1 leading-relaxed">Permite el autocompletado de direcciones en Villa María del Triunfo, geocodificación del punto exacto y visualización del mapa de rastreo en vivo.</p>
+        </div>
+        <div class="bg-bone border border-hairline rounded-xl p-3.5">
+          <div class="font-bold text-[#181615]">Google Gemini API (<span class="font-mono">store: false</span>)</div>
+          <p class="text-[#6B635B] mt-1 leading-relaxed">Utilizada de forma opcional para el escaneo de pizarras de precios, interpretación de listas rápidas de compras y verificación visual de precintos B2B. Las solicitudes se envían con la configuración <span class="font-mono font-semibold text-[#181615]">store: false</span> para que los datos no queden retenidos como historial persistente.</p>
+        </div>
+      </div>
+      <p class="text-xs text-[#6B635B]">
+        No vendemos, alquilamos ni compartimos tu información personal con anunciantes ni terceros ajenos a la operación del pedido.
+      </p>
+    </section>
+
+    <!-- 4. Retención y eliminación -->
+    <section class="bg-white border border-hairline rounded-2xl p-6 space-y-3 border-l-4 border-l-tealbrand">
+      <h3 class="text-base font-extrabold tracking-tight text-[#181615]">4. Retención, derechos ARCO y eliminación de datos</h3>
+      <ul class="space-y-2 text-sm text-[#4A443E] leading-relaxed list-disc pl-5">
+        <li>Las coordenadas GPS del repartidor se sobrescriben periódicamente para el rastreo activo de entregas y no se usan con fines de perfilado personal.</li>
+        <li>Los datos de pedidos y teléfonos se conservan únicamente mientras sean necesarios para la atención del servicio, garantías operativas, historial de Puntos Kase y obligaciones contables aplicables.</li>
+        <li>En conformidad con la <strong>Ley N.° 29733 (Ley de Protección de Datos Personales del Perú)</strong>, puedes solicitar en cualquier momento el acceso, rectificación, cancelación o eliminación total de tus datos enviando un mensaje por WhatsApp o correo electrónico indicando tu nombre y número registrado.</li>
+        <li>Los pedidos de eliminación se atienden en un plazo máximo de <strong>5 días hábiles</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Contacto -->
+    <section class="bg-obsidian text-[#FAF8F5] rounded-2xl p-6 space-y-3">
+      <h3 class="text-base font-extrabold tracking-tight">5. Contacto oficial y soporte</h3>
+      <p class="text-xs text-stone-300 leading-relaxed">
+        Si tienes consultas sobre esta Política de Privacidad o deseas ejercer tus derechos de acceso o eliminación de datos en cualquiera de nuestras apps (<span class="font-mono">com.mikase.cliente</span>, <span class="font-mono">com.mikase.comercio</span>, <span class="font-mono">com.mikase.rider</span>), contáctanos directamente:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+        <a href="https://wa.me/51936517736?text=Hola%20Mi%20Kase%2C%20tengo%20una%20consulta%20sobre%20privacidad%20de%20datos." target="_blank" rel="noopener noreferrer"
+          class="bg-stone-800 hover:bg-stone-700 border border-stone-700 rounded-xl p-3.5 transition-colors block">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400">WhatsApp Oficial</div>
+          <div class="text-sm font-extrabold font-mono text-terracota tnum mt-0.5">+51 936-517-736</div>
+        </a>
+        <a href="mailto:zevallosjhonatan7@gmail.com?subject=Privacidad%20de%20Datos%20-%20Mi%20Kase"
+          class="bg-stone-800 hover:bg-stone-700 border border-stone-700 rounded-xl p-3.5 transition-colors block">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Correo Electrónico</div>
+          <div class="text-sm font-bold text-[#FAF8F5] break-all mt-0.5">zevallosjhonatan7@gmail.com</div>
+        </a>
+      </div>
+      <p class="text-[11px] text-stone-400 pt-1">
+        Mercado Los Laureles • Villa María del Triunfo, Lima, Perú.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-hairline bg-white py-4 px-5 text-center text-[11px] text-[#6B635B]">
+    © 2026 Mi Kase — Todos los derechos reservados. Última actualización: 30 de diciembre de 2026.
+  </footer>
+
+</body>
+</html>

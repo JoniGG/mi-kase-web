@@ -1,0 +1,23 @@
+Bloque,Concepto,Detalle,Monto_PEN,Frecuencia,Notas
+CapEx Inicial,Vehiculo (deposito + mes 1),"Mototaxi en alquiler VMT/SJM + branding removible",650.00,Unico,Mayor 18 anos y B-IIc
+CapEx Inicial,Jabas y cajas termicas,"8 jabas apilables 60x40 cm + 2 cajas termicas con divisores",220.00,Unico,Orden cadena de frio
+CapEx Inicial,Visibilidad y punto Acopio,"2 chalecos, 1 banner Acopio, 500 volantes QR y etiquetas",280.00,Unico,Material reutilizable
+CapEx Inicial,MVP digital y soporte,"Dominio opcional, soporte impermeable, WhatsApp Business",200.00,Unico,Apps ya compiladas
+CapEx Inicial,Caja chica operativa,"Sencillo para vueltos y contingencias",350.00,Unico,Capital de trabajo
+CapEx Inicial,TOTAL CAPEX,"Inversion inicial total",1700.00,Unico,Recuperable al cierre Q1 2027
+OpEx Fase 1 (Mototaxi),Conductor 4 horas,"Turno manana 09:00-13:00",25.00,Diario,S/ 750.00/mes
+OpEx Fase 1 (Mototaxi),Combustible,"Ruta circular 1-3 km VMT",4.50,Diario,S/ 135.00/mes
+OpEx Fase 1 (Mototaxi),Mantenimiento y SOAT,"Reserva operativa diaria",4.50,Diario,S/ 135.00/mes
+OpEx Fase 1 (Mototaxi),Fijos y consumibles,"Etiquetas, precintos, bolsas",4.00,Diario,S/ 120.00/mes
+OpEx Fase 1 (Mototaxi),TOTAL OPEX DIARIO,"Base 30 dias/mes = S/ 1,140.00",38.00,Diario,Equilibrio: 13 ped/dia (0 puestos)
+OpEx Fase 1 (Motofurgon Q3+),TOTAL OPEX DIARIO,"Escala 14-18 ped/bloque = S/ 1,320.00",44.00,Diario,Desde Q3 2027
+Proyeccion Q1 2027,Ingresos Brutos,"Mototaxi - Fase 1",5161.50,Trimestral,OpEx: 3420.00 | Utilidad: 1741.50
+Proyeccion Q2 2027,Ingresos Brutos,"Mototaxi - Fase 1",8100.00,Trimestral,OpEx: 3420.00 | Utilidad: 4680.00
+Proyeccion Q3 2027,Ingresos Brutos,"Motofurgon - Fase 1",10620.00,Trimestral,OpEx: 3960.00 | Utilidad: 6660.00
+Proyeccion Q4 2027,Ingresos Brutos,"Motofurgon - Fase 1",12420.00,Trimestral,OpEx: 3960.00 | Utilidad: 8460.00
+TOTAL 2027 FASE 1,Utilidad Neta tras CapEx,"Ingresos 36301.50 - OpEx 14760.00 - CapEx 1700.00",19841.50,Anual,No incluye Fase 2 B2B
+Fase 2 B2B (H2 2027),Modelo 3 SaaS GPS,"10 locales x S/ 89/mes (utilidad neta est. 800)",890.00,Mensual,13:00-23:00
+Fase 2 B2B (H2 2027),Modelo 4 Flota Express,"18 envios/dia x 30 x S/ 5 (utilidad neta est. 600)",2700.00,Mensual,13:00-23:00
+Sensibilidad Puntos Kase,Sin fidelidad (16 ped/dia),"Ingresos 2340 - OpEx 1140",1200.00,Mensual,Base 15 puestos pagando
+Sensibilidad Puntos Kase,Con Puntos 7% (16 ped/dia),"Ingresos 2340 - Canje 101 - OpEx 1140",1099.00,Mensual,Se paga con +1 ped/dia
+Sensibilidad Puntos Kase,Con Puntos +25% (20 ped/dia),"Ingresos 2700 - Canje 126 - OpEx 1140",1434.00,Mensual,+19.5% utilidad neta

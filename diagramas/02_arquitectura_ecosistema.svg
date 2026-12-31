@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#F7F5F2"/>
+  <rect width="1600" height="128" fill="#1C1917"/>
+  <rect y="124" width="1600" height="4" fill="#E85D2A"/>
+  <rect x="64" y="34" width="60" height="60" rx="14" fill="#E85D2A"/>
+  <text x="94" y="75" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">MK</text>
+  <text x="148" y="64" font-size="34" font-weight="800" fill="#FAF8F5">ECOSISTEMA TECNOLÓGICO MI KASE</text>
+  <text x="148" y="96" font-size="18" fill="#D6D3D1">3 Apps Android Nativas + Suite Web + Supabase Realtime + Google Maps + IA Gemini</text>
+
+  <!-- Column labels -->
+  <text x="210" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#6B635B">CAPA CLIENTE</text>
+  <text x="645" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#6B635B">OPERACIÓN Y TORRE DE CONTROL</text>
+  <text x="1195" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#6B635B">IA GEMINI SEGURA (PROXY)</text>
+
+  <!-- Clientes column -->
+  <rect x="64" y="210" width="292" height="160" rx="18" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="64" y="210" width="8" height="160" rx="4" fill="#E85D2A"/>
+  <text x="94" y="252" font-size="20" font-weight="800" fill="#181615">Mi Kase Cliente</text>
+  <text x="94" y="280" font-size="14" font-weight="700" fill="#E85D2A">Android Nativo (Kotlin / Compose)</text>
+  <text x="94" y="310" font-size="14" fill="#6B635B">• Catálogo multipuesto + Acopio</text>
+  <text x="94" y="334" font-size="14" fill="#6B635B">• Split Yape + Puntos Kase</text>
+  <text x="94" y="358" font-size="14" fill="#6B635B">• Lista rápida por voz (es-PE)</text>
+
+  <rect x="64" y="396" width="292" height="160" rx="18" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="64" y="396" width="8" height="160" rx="4" fill="#6D28D9"/>
+  <text x="94" y="438" font-size="20" font-weight="800" fill="#181615">Web Cliente</text>
+  <text x="94" y="466" font-size="14" font-weight="700" fill="#6D28D9">index.html (GitHub Pages)</text>
+  <text x="94" y="496" font-size="14" fill="#6B635B">• Sin instalar app (vía QR)</text>
+  <text x="94" y="520" font-size="14" fill="#6B635B">• Rastreo GPS en Google Maps</text>
+  <text x="94" y="544" font-size="14" fill="#6B635B">• Puntos Kase + Lista IA</text>
+
+  <!-- Operacion column -->
+  <rect x="444" y="210" width="402" height="106" rx="18" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="444" y="210" width="8" height="106" rx="4" fill="#D97706"/>
+  <text x="476" y="250" font-size="20" font-weight="800" fill="#181615">Mi Kase Comercio (POS)</text>
+  <text x="476" y="276" font-size="14" fill="#6B635B">Modo Casero Mayor • Voz española offline •</text>
+  <text x="476" y="298" font-size="14" fill="#6B635B">Registro mostrador • Plantillas WhatsApp</text>
+
+  <rect x="444" y="336" width="402" height="106" rx="18" fill="#111315"/>
+  <rect x="444" y="336" width="8" height="106" rx="4" fill="#E85D2A"/>
+  <text x="476" y="376" font-size="20" font-weight="800" fill="#FAF8F5">Mi Kase Rider (Cockpit Oscuro)</text>
+  <text x="476" y="402" font-size="14" fill="#D6D3D1">Batch Picking • GPS 2.° plano • Foto precinto B2B •</text>
+  <text x="476" y="424" font-size="14" fill="#D6D3D1">Conciliación Caja • Guía batería Xiaomi/POCO</text>
+
+  <rect x="444" y="462" width="402" height="106" rx="18" fill="#0B0C0E" stroke="#22262C" stroke-width="2"/>
+  <rect x="444" y="462" width="8" height="106" rx="4" fill="#0F766E"/>
+  <text x="476" y="502" font-size="20" font-weight="800" fill="#FAF8F5">Torre de Control (admin.html)</text>
+  <text x="476" y="528" font-size="14" fill="#D6D3D1">SLA estilo Jelp/Revoolt • Semáforo GPS • CRM Puntos</text>
+  <text x="476" y="550" font-size="14" fill="#D6D3D1">Hoja de Ruta imprimible • CSV • Punto de equilibrio</text>
+
+  <!-- Cloud & Data Bar -->
+  <rect x="64" y="638" width="782" height="186" rx="20" fill="#1C1917"/>
+  <rect x="64" y="638" width="782" height="6" rx="3" fill="#0F766E"/>
+  <text x="100" y="684" font-size="22" font-weight="800" fill="#FAF8F5">SUPABASE CORE (mi-kase-core • São Paulo) + GOOGLE MAPS</text>
+  <rect x="100" y="706" width="160" height="44" rx="10" fill="#292524"/>
+  <text x="180" y="734" text-anchor="middle" font-size="14" font-weight="700" fill="#FDEEE7">hubs / comercios</text>
+  <rect x="276" y="706" width="160" height="44" rx="10" fill="#292524"/>
+  <text x="356" y="734" text-anchor="middle" font-size="14" font-weight="700" fill="#FDEEE7">productos</text>
+  <rect x="452" y="706" width="180" height="44" rx="10" fill="#292524"/>
+  <text x="542" y="734" text-anchor="middle" font-size="14" font-weight="700" fill="#FDEEE7">pedidos / items</text>
+  <rect x="648" y="706" width="162" height="44" rx="10" fill="#292524"/>
+  <text x="729" y="734" text-anchor="middle" font-size="14" font-weight="700" fill="#FDEEE7">riders / GPS</text>
+  <rect x="100" y="764" width="336" height="40" rx="10" fill="#0F766E"/>
+  <text x="268" y="790" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Storage público: bucket "precintos"</text>
+  <rect x="452" y="764" width="358" height="40" rx="10" fill="#374151"/>
+  <text x="631" y="790" text-anchor="middle" font-size="14" font-weight="700" fill="#FAF8F5">Google Maps Platform (Places + Geocoding)</text>
+
+  <!-- Gemini AI column -->
+  <rect x="936" y="210" width="600" height="114" rx="18" fill="#1C1917"/>
+  <text x="970" y="256" font-size="20" font-weight="800" fill="#FAF8F5">Edge Function: gemini-proxy</text>
+  <text x="970" y="286" font-size="14" fill="#D6D3D1">Guarda GEMINI_API_KEY en el servidor (nunca en HTML)</text>
+  <text x="970" y="308" font-size="13" fill="#10B981">CORS restringido • Manejo HTTP 502 • Solo POST permitido</text>
+
+  <rect x="936" y="366" width="600" height="196" rx="18" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="936" y="366" width="8" height="196" rx="4" fill="#6D28D9"/>
+  <text x="970" y="410" font-size="21" font-weight="800" fill="#181615">gemini-helium</text>
+  <text x="970" y="436" font-size="13" font-weight="700" fill="#6D28D9">POST /v1/interactions • JSON Schema estructurado</text>
+  <text x="970" y="472" font-size="15" fill="#181615">• Escáner IA de Pizarras (onboarding 20 puestos)</text>
+  <text x="970" y="502" font-size="15" fill="#181615">• Lista rápida cliente → carrito multipuesto automático</text>
+  <text x="970" y="532" font-size="14" fill="#6B635B">store: false (privacidad del usuario)</text>
+
+  <rect x="936" y="596" width="600" height="170" rx="18" fill="#FFFFFF" stroke="#E7E2DC" stroke-width="2"/>
+  <rect x="936" y="596" width="8" height="170" rx="4" fill="#E85D2A"/>
+  <text x="970" y="640" font-size="21" font-weight="800" fill="#181615">gemini-decision-2</text>
+  <text x="970" y="666" font-size="13" font-weight="700" fill="#E85D2A">POST /v1beta/decisions • Decisiones calibradas (noul)</text>
+  <text x="970" y="702" font-size="15" fill="#181615">• Verifica foto del precinto B2B antes de ruta</text>
+  <text x="970" y="732" font-size="15" fill="#181615">• Evalúa precinto visible y bolsa cerrada (Ley N.° 29571)</text>
+
+  <!-- Security ribbon -->
+  <rect x="936" y="788" width="600" height="36" rx="10" fill="#FEF3C7"/>
+  <text x="1236" y="812" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Blindaje web: 110 escapeHtml • Tope S/ 80 efectivo • Sin claves IA en cliente</text>
+
+  <!-- Connectors -->
+  <line x1="356" y1="290" x2="444" y2="290" stroke="#E85D2A" stroke-width="3.5"/>
+  <line x1="356" y1="476" x2="444" y2="515" stroke="#6D28D9" stroke-width="3.5"/>
+  <line x1="210" y1="556" x2="210" y2="638" stroke="#0F766E" stroke-width="3.5"/>
+  <line x1="645" y1="568" x2="645" y2="638" stroke="#0F766E" stroke-width="3.5"/>
+  <line x1="846" y1="515" x2="936" y2="268" stroke="#6D28D9" stroke-width="3.5" stroke-dasharray="8 6"/>
+  <line x1="1236" y1="324" x2="1236" y2="366" stroke="#6D28D9" stroke-width="3.5"/>
+  <line x1="1236" y1="562" x2="1236" y2="596" stroke="#E85D2A" stroke-width="3.5"/>
+
+  <text x="800" y="874" text-anchor="middle" font-size="14" fill="#6B635B">Arquitectura verificada • 3 APKs compilados sin advertencias • HTML validado con node --check</text>
+</svg>

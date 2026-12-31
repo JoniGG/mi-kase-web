@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Kase — Kit de Onboarding y Carteles QR (Mercado Los Laureles)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono, code, .tabular-nums {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .poster-a4 {
+        width: 100% !important;
+        min-height: 255mm !important;
+        border: 3px solid #047857 !important;
+        border-radius: 16px !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 14mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .poster-a4:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .poster-a5 {
+        width: 100% !important;
+        max-width: 148mm !important;
+        min-height: 190mm !important;
+        margin: 0 auto !important;
+        border: 3px solid #047857 !important;
+        border-radius: 14px !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        padding: 10mm !important;
+      }
+      .poster-batch-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6mm !important;
+      }
+      .poster-batch-item {
+        border: 2px solid #047857 !important;
+        border-radius: 12px !important;
+        padding: 6mm !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .poster-batch-item:nth-child(4n) {
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#0B0C0E] text-[#F4F5F7] min-h-screen antialiased">
+
+  <!-- Barra superior (no se imprime) -->
+  <header class="no-print bg-[#0E1013]/95 backdrop-blur-md border-b border-[#22262C] px-5 py-3 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-[#E85D2A] flex items-center justify-center font-extrabold text-[13px] text-white shadow-[0_2px_10px_rgba(232,93,42,0.3)]">MK</div>
+        <div>
+          <h1 class="text-[15px] font-extrabold tracking-tight text-[#F4F5F7]">Kit de Onboarding y Carteles QR</h1>
+          <p class="text-[11px] text-[#9BA1A6]">Mercado Los Laureles • Villa María del Triunfo • Piloto 20 Puestos</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <a href="./admin.html" class="px-3 py-1.5 bg-[#171A1F] hover:bg-[#1E2228] text-[#E5E7EB] border border-[#2A2F38] rounded-lg transition-colors">
+          ← Torre de Control
+        </a>
+        <a href="./index.html" class="px-3 py-1.5 bg-[#E85D2A] hover:bg-[#C84718] text-white rounded-lg font-bold transition-colors">
+          Web Cliente
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-5 space-y-6">
+
+    <!-- Tabs -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3">
+      <div class="flex bg-[#121417] border border-[#22262C] p-1 rounded-xl text-xs font-semibold gap-1">
+        <button id="tab-cartel" onclick="cambiarTab('cartel')"
+          class="px-4 py-2 rounded-lg bg-[#E85D2A] text-white transition-colors">
+          Generador de Cartel QR
+        </button>
+        <button id="tab-checklist" onclick="cambiarTab('checklist')"
+          class="px-4 py-2 rounded-lg text-[#9BA1A6] hover:text-[#F4F5F7] transition-colors">
+          Tracker Piloto 20 Puestos (<span id="badge-progreso-top" class="font-mono tabular-nums">0/20</span>)
+        </button>
+        <button id="tab-lote" onclick="cambiarTab('lote')"
+          class="px-4 py-2 rounded-lg text-[#9BA1A6] hover:text-[#F4F5F7] transition-colors">
+          Imprimir Lote (<span id="badge-lote-top" class="font-mono tabular-nums">0</span>)
+        </button>
+      </div>
+
+      <div class="text-xs text-[#9BA1A6] bg-[#121417] border border-[#22262C] px-3 py-2 rounded-xl">
+        Horario sugerido de onboarding: <strong class="text-[#FCD34D] font-mono tabular-nums">9:30 – 11:30 a. m.</strong> (Mercado Los Laureles)
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: GENERADOR DE CARTEL QR ==================== -->
+    <section id="sec-cartel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Formulario (no se imprime) -->
+      <div class="no-print lg:col-span-5 bg-[#121417] border border-[#22262C] rounded-2xl p-5 space-y-4">
+        <div class="border-b border-[#22262C] pb-3">
+          <h2 class="text-base font-extrabold tracking-tight text-[#F4F5F7]">Datos del Puesto Afiliado</h2>
+          <p class="text-xs text-[#9BA1A6]">Genera un cartel A4 o A5 listo para laminar y colgar en el puesto.</p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Nombre del puesto / casero</label>
+            <input id="inp-nombre" type="text" value="Pollería y Carnes Doña Rosa" oninput="renderizarPoster()"
+              placeholder="Ej. Abarrotes Don Lucho"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Rubro</label>
+              <select id="inp-rubro" onchange="renderizarPoster()"
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                <option value="Pollerías / Carnicerías">Pollerías / Carnicerías</option>
+                <option value="Abarrotes">Abarrotes</option>
+                <option value="Verduras">Verduras</option>
+                <option value="Frutas">Frutas</option>
+                <option value="Huevos">Huevos</option>
+                <option value="Quesos / Lácteos">Quesos / Lácteos</option>
+                <option value="Pescadería">Pescadería</option>
+                <option value="Local B2B">Otro / Local B2B</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">N° Yape del casero</label>
+              <input id="inp-yape" type="text" value="987 654 321" oninput="renderizarPoster()"
+                placeholder="987 654 321"
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Pasillo / Referencia dentro del mercado</label>
+            <input id="inp-pasillo" type="text" value="Pasillo Central • Puesto 14" oninput="renderizarPoster()"
+              placeholder="Ej. Pasillo B, Puesto 08 (frente a la salida)"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">Plan Piloto mostrado en ficha</label>
+            <select id="inp-plan" onchange="renderizarPoster()"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <option value="marcha_blanca">Marcha Blanca — S/ 0 primer mes (30 días gratis)</option>
+              <option value="socio_activo">Socio Activo — S/ 15/semana (tras mes 1)</option>
+              <option value="sin_riesgo">Sin Riesgo — S/ 1.00 por pedido &gt; S/ 20</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-semibold mb-1">URL base Web Cliente (para QR)</label>
+            <input id="inp-url-base" type="url" value="https://jonigg.github.io/mi-kase-web/index.html" oninput="renderizarPoster()"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-[11px]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-slate-300 font-semibold mb-1">Formato de impresión</label>
+              <select id="inp-formato" onchange="renderizarPoster()"
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                <option value="a4">A4 (Cartel grande de puesto)</option>
+                <option value="a5">A5 (Volante / mostrador)</option>
+              </select>
+            </div>
+            <label class="flex items-end gap-2 pb-2 cursor-pointer text-slate-300">
+              <input id="chk-qr-online" type="checkbox" checked onchange="renderizarPoster()" class="accent-emerald-500 w-4 h-4" />
+              <span class="font-semibold">QR online (api.qrserver)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button onclick="imprimirActual()"
+            class="col-span-2 py-3 bg-[#E85D2A] hover:bg-[#C84718] text-white font-extrabold rounded-xl text-sm transition-colors">
+            Imprimir / Guardar PDF
+          </button>
+          <button onclick="agregarPosterALote()"
+            class="py-2 bg-[#171A1F] hover:bg-[#1E2228] text-[#C4B5FD] border border-[#2A2F38] rounded-xl text-xs font-semibold transition-colors">
+            + Añadir al Lote
+          </button>
+          <button onclick="guardarEnChecklist()"
+            class="py-2 bg-[#171A1F] hover:bg-[#1E2228] text-[#7DD3FC] border border-[#2A2F38] rounded-xl text-xs font-semibold transition-colors">
+            Registrar en Tracker
+          </button>
+        </div>
+
+        <div id="msg-kit" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
+      </div>
+
+      <!-- Vista previa imprimible -->
+      <div id="print-area" class="lg:col-span-7">
+        <div id="poster-preview" class="bg-white text-slate-900 rounded-2xl shadow-2xl border-4 border-emerald-700 p-7 space-y-5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHECKLIST PILOTO 20 PUESTOS ==================== -->
+    <section id="sec-checklist" class="no-print hidden space-y-5">
+      <div class="bg-[#121417] border border-[#22262C] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-extrabold tracking-tight text-[#F4F5F7]">Tracker Piloto — 20 Puestos (Mercado Los Laureles)</h2>
+            <p class="text-xs text-[#9BA1A6]">Meta del piloto: 4 pollerías/carnicerías, 4 abarrotes, 4 verduras, 3 frutas, 2 huevos, 2 quesos/lácteos y 1 pescadería. Guardado en este navegador.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <button onclick="exportarChecklistCsv()"
+              class="px-3 py-2 bg-[#171A1F] hover:bg-[#1E2228] text-[#6EE7B7] border border-[#2A2F38] rounded-lg transition-colors">
+              Exportar CSV
+            </button>
+            <button onclick="reiniciarChecklist()"
+              class="px-3 py-2 bg-[#450A0A]/50 hover:bg-[#7F1D1D]/50 text-[#FCA5A5] border border-[#EF4444]/30 rounded-lg transition-colors">
+              Reiniciar 20 cupos
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso global -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-semibold">
+            <span class="text-[#9BA1A6]">Progreso de afiliación (Afiliado + Pizarra + Cartel QR)</span>
+            <span id="lbl-progreso-pct" class="text-[#10B981] font-mono tabular-nums">0 / 20 completos (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#0B0C0E] rounded-full overflow-hidden border border-[#22262C]">
+            <div id="bar-progreso" class="h-full bg-[#E85D2A] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Cuotas por rubro -->
+        <div id="grid-cuotas-rubros" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+
+        <!-- Filtro -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <select id="flt-check-rubro" onchange="renderizarChecklist()"
+            class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+            <option value="todos">Todos los rubros (20)</option>
+            <option value="Pollerías / Carnicerías">Pollerías / Carnicerías (4)</option>
+            <option value="Abarrotes">Abarrotes (4)</option>
+            <option value="Verduras">Verduras (4)</option>
+            <option value="Frutas">Frutas (3)</option>
+            <option value="Huevos">Huevos (2)</option>
+            <option value="Quesos / Lácteos">Quesos / Lácteos (2)</option>
+            <option value="Pescadería">Pescadería (1)</option>
+          </select>
+          <select id="flt-check-estado" onchange="renderizarChecklist()"
+            class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+            <option value="todos">Todos los estados</option>
+            <option value="completo">Listos (3/3)</option>
+            <option value="pendiente">Pendientes</option>
+          </select>
+        </div>
+
+        <!-- Tabla -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950 text-slate-400 uppercase border-b border-slate-800">
+              <tr>
+                <th class="px-2 py-2.5">#</th>
+                <th class="px-2 py-2.5">Rubro</th>
+                <th class="px-2 py-2.5">Nombre del Puesto</th>
+                <th class="px-2 py-2.5">Pasillo / Ref.</th>
+                <th class="px-2 py-2.5">N° Yape</th>
+                <th class="px-2 py-2.5 text-center">Afiliado</th>
+                <th class="px-2 py-2.5 text-center">Catálogo</th>
+                <th class="px-2 py-2.5 text-center">QR Impreso</th>
+                <th class="px-2 py-2.5 text-right">Cartel</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-checklist" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: IMPRIMIR LOTE ==================== -->
+    <section id="sec-lote" class="hidden space-y-4">
+      <div class="no-print bg-[#121417] border border-[#22262C] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold tracking-tight text-[#F4F5F7]">Cola de Impresión por Lote (4 carteles compactos por hoja A4)</h2>
+          <p class="text-xs text-[#9BA1A6]">Añade puestos desde el generador o carga todos los puestos con nombre desde el tracker.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <button onclick="cargarLoteDesdeChecklist()"
+            class="px-3 py-2 bg-[#171A1F] hover:bg-[#1E2228] text-[#7DD3FC] border border-[#2A2F38] rounded-lg transition-colors">
+            Importar puestos del Tracker
+          </button>
+          <button onclick="imprimirLote()"
+            class="px-4 py-2 bg-[#E85D2A] hover:bg-[#C84718] text-white rounded-lg font-bold transition-colors">
+            Imprimir Lote
+          </button>
+          <button onclick="limpiarLote()"
+            class="px-3 py-2 bg-[#171A1F] hover:bg-[#1E2228] text-[#FCA5A5] border border-[#2A2F38] rounded-lg transition-colors">
+            Vaciar
+          </button>
+        </div>
+      </div>
+
+      <div id="lote-grid" class="poster-batch-grid grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY_CHECKLIST = "mikase_onboarding_20_puestos";
+    const STORAGE_KEY_LOTE = "mikase_onboarding_lote_qr";
+
+    const CUOTAS_PILOTO = [
+      { rubro: "Pollerías / Carnicerías", meta: 4 },
+      { rubro: "Abarrotes", meta: 4 },
+      { rubro: "Verduras", meta: 4 },
+      { rubro: "Frutas", meta: 3 },
+      { rubro: "Huevos", meta: 2 },
+      { rubro: "Quesos / Lácteos", meta: 2 },
+      { rubro: "Pescadería", meta: 1 }
+    ];
+
+    const PLANES_TEXTO = {
+      marcha_blanca: {
+        titulo: "MARCHA BLANCA • S/ 0 PRIMER MES",
+        detalle: "30 días sin costo fijo ni comisiones. Luego el casero elige: Socio Activo (S/ 15/sem) o Sin Riesgo (S/ 1.00/pedido > S/ 20). El dinero de la compra va 100% directo a su Yape."
+      },
+      socio_activo: {
+        titulo: "PLAN SOCIO ACTIVO • S/ 15 / SEMANA",
+        detalle: "Incluye presencia destacada en Mi Kase, pedidos consolidados en 2 bloques diarios y cobro directo sin comisiones por Split Yape. Primer mes Marcha Blanca: S/ 0."
+      },
+      sin_riesgo: {
+        titulo: "PLAN SIN RIESGO • S/ 1.00 POR PEDIDO > S/ 20",
+        detalle: "Sin cuota fija semanal: solo aporta S/ 1.00 por cada pedido concretado mayor a S/ 20. Cobro directo al Yape del puesto. Primer mes Marcha Blanca: S/ 0."
+      }
+    };
+
+    function escapeHtml(valor) {
+      return String(valor ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function crearPlantilla20Puestos() {
+      const lista = [];
+      let n = 1;
+      CUOTAS_PILOTO.forEach(({ rubro, meta }) => {
+        for (let i = 1; i <= meta; i++) {
+          lista.push({
+            id: `puesto-${n}`,
+            numero: n,
+            rubro,
+            nombre: "",
+            pasillo: "",
+            yape: "",
+            afiliado: false,
+            catalogo: false,
+            qrImpreso: false
+          });
+          n++;
+        }
+      });
+      return lista;
+    }
+
+    let checklistData = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length === 20) return parsed;
+      } catch (_) {}
+      return crearPlantilla20Puestos();
+    })();
+
+    let loteData = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOTE);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) return parsed;
+      } catch (_) {}
+      return [];
+    })();
+
+    function guardarStorageChecklist() {
+      localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(checklistData));
+    }
+
+    function guardarStorageLote() {
+      localStorage.setItem(STORAGE_KEY_LOTE, JSON.stringify(loteData));
+    }
+
+    function mostrarMensajeKit(txt, tipo = "ok") {
+      const el = document.getElementById("msg-kit");
+      if (!el) return;
+      el.className = tipo === "err"
+        ? "text-xs font-bold px-3 py-2 rounded-xl bg-rose-950 border border-rose-700 text-rose-200"
+        : "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-700 text-emerald-200";
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function cambiarTab(tab) {
+      ["cartel", "checklist", "lote"].forEach(t => {
+        document.getElementById(`sec-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-${t}`).className = t === tab
+          ? "px-4 py-2 rounded-lg bg-[#E85D2A] text-white transition-colors"
+          : "px-4 py-2 rounded-lg text-[#9BA1A6] hover:text-[#F4F5F7] transition-colors";
+      });
+      if (tab === "checklist") renderizarChecklist();
+      if (tab === "lote") renderizarLote();
+    }
+
+    function svgQrPlaceholderHtml(size = 132) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
+          class="mx-auto rounded-lg border-2 border-slate-900 bg-white p-1" aria-label="Placeholder QR Mi Kase">
+          <rect x="6" y="6" width="32" height="32" rx="3" fill="#0f172a"/>
+          <rect x="11" y="11" width="22" height="22" rx="2" fill="#ffffff"/>
+          <rect x="16" y="16" width="12" height="12" fill="#047857"/>
+          <rect x="82" y="6" width="32" height="32" rx="3" fill="#0f172a"/>
+          <rect x="87" y="11" width="22" height="22" rx="2" fill="#ffffff"/>
+          <rect x="92" y="16" width="12" height="12" fill="#047857"/>
+          <rect x="6" y="82" width="32" height="32" rx="3" fill="#0f172a"/>
+          <rect x="11" y="87" width="22" height="22" rx="2" fill="#ffffff"/>
+          <rect x="16" y="92" width="12" height="12" fill="#047857"/>
+          <rect x="46" y="10" width="8" height="8" fill="#0f172a"/>
+          <rect x="62" y="10" width="8" height="8" fill="#0f172a"/>
+          <rect x="54" y="22" width="8" height="8" fill="#0f172a"/>
+          <rect x="46" y="34" width="10" height="8" fill="#0f172a"/>
+          <rect x="64" y="34" width="8" height="10" fill="#0f172a"/>
+          <rect x="10" y="48" width="8" height="8" fill="#0f172a"/>
+          <rect x="26" y="50" width="8" height="12" fill="#0f172a"/>
+          <rect x="44" y="48" width="32" height="24" rx="4" fill="#047857"/>
+          <text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900" font-family="Arial, sans-serif">MK</text>
+          <rect x="86" y="48" width="8" height="10" fill="#0f172a"/>
+          <rect x="102" y="50" width="10" height="8" fill="#0f172a"/>
+          <rect x="86" y="66" width="12" height="8" fill="#0f172a"/>
+          <rect x="102" y="66" width="8" height="12" fill="#0f172a"/>
+          <rect x="48" y="82" width="10" height="8" fill="#0f172a"/>
+          <rect x="66" y="82" width="8" height="10" fill="#0f172a"/>
+          <rect x="82" y="86" width="12" height="8" fill="#0f172a"/>
+          <rect x="100" y="86" width="12" height="12" fill="#0f172a"/>
+          <rect x="48" y="98" width="8" height="12" fill="#0f172a"/>
+          <rect x="64" y="98" width="14" height="10" fill="#0f172a"/>
+          <rect x="86" y="102" width="10" height="10" fill="#0f172a"/>
+        </svg>
+      `;
+    }
+
+    function construirDatosFormulario() {
+      const nombre = document.getElementById("inp-nombre").value.trim() || "Nombre del Puesto";
+      const rubro = document.getElementById("inp-rubro").value;
+      const yape = document.getElementById("inp-yape").value.trim() || "999 000 111";
+      const pasillo = document.getElementById("inp-pasillo").value.trim() || "Mercado Los Laureles";
+      const plan = document.getElementById("inp-plan").value;
+      const urlBase = document.getElementById("inp-url-base").value.trim() || "https://jonigg.github.io/mi-kase-web/index.html";
+      const formato = document.getElementById("inp-formato").value;
+      const usarQrOnline = document.getElementById("chk-qr-online").checked;
+      const urlDestino = `${urlBase}${urlBase.includes("?") ? "&" : "?"}puesto=${encodeURIComponent(nombre)}`;
+      return { nombre, rubro, yape, pasillo, plan, urlBase, urlDestino, formato, usarQrOnline };
+    }
+
+    function renderizarQrBloque(urlDestino, usarQrOnline, size = 148) {
+      if (!usarQrOnline) {
+        return `
+          <div class="text-center space-y-1">
+            ${svgQrPlaceholderHtml(size)}
+            <div class="text-[9px] text-slate-500 font-semibold">QR offline • Escanea o ingresa al enlace:</div>
+          </div>
+        `;
+      }
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=${size * 2}x${size * 2}&margin=6&data=${encodeURIComponent(urlDestino)}`;
+      return `
+        <div class="text-center space-y-1">
+          <div class="relative inline-block">
+            <img src="${escapeHtml(qrApi)}" alt="QR de pedido Mi Kase" width="${size}" height="${size}"
+              class="mx-auto rounded-lg border-2 border-slate-900 bg-white"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none">${svgQrPlaceholderHtml(size)}</div>
+          </div>
+          <div class="text-[9px] text-slate-500 font-semibold">Escanea con la cámara de tu celular</div>
+        </div>
+      `;
+    }
+
+    function renderizarPoster() {
+      const d = construirDatosFormulario();
+      const planInfo = PLANES_TEXTO[d.plan] || PLANES_TEXTO.marcha_blanca;
+      const cont = document.getElementById("poster-preview");
+      const esA4 = d.formato === "a4";
+
+      cont.className = esA4
+        ? "poster-a4 bg-white text-slate-900 rounded-2xl shadow-2xl border-4 border-emerald-700 p-7 space-y-5"
+        : "poster-a5 bg-white text-slate-900 rounded-2xl shadow-2xl border-4 border-emerald-700 p-5 max-w-md mx-auto space-y-4";
+
+      const qrSize = esA4 ? 156 : 120;
+
+      cont.innerHTML = `
+        <div class="flex items-center justify-between gap-3 border-b-2 border-emerald-700 pb-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white font-black text-xl flex items-center justify-center shrink-0">MK</div>
+            <div>
+              <div class="${esA4 ? "text-2xl" : "text-xl"} font-black tracking-tight text-emerald-900 leading-none">Mi Kase</div>
+              <div class="text-[11px] font-bold text-slate-600 mt-0.5">Mercado Los Laureles • Villa María del Triunfo</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wide shrink-0">
+            Puesto Afiliado
+          </span>
+        </div>
+
+        <div class="text-center space-y-2 py-2">
+          <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wide">
+            ${escapeHtml(d.rubro)}
+          </div>
+          <h2 class="${esA4 ? "text-4xl" : "text-2xl"} font-black text-slate-900 leading-tight break-words">
+            ${escapeHtml(d.nombre)}
+          </h2>
+          <p class="text-sm font-bold text-slate-600">📍 ${escapeHtml(d.pasillo)}</p>
+        </div>
+
+        <div class="bg-emerald-700 text-white rounded-2xl px-4 py-3 text-center shadow-sm">
+          <div class="${esA4 ? "text-xl" : "text-base"} font-black tracking-wide uppercase">
+            Precio de Pizarra — Sin Recargos
+          </div>
+          <div class="text-[11px] text-emerald-100 font-semibold mt-0.5">
+            El mismo precio que en el puesto • Pago directo al casero (0% comisión)
+          </div>
+        </div>
+
+        <div class="grid ${esA4 ? "grid-cols-2" : "grid-cols-1"} gap-4 items-center bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+          <div class="text-center space-y-2">
+            <div class="text-xs font-extrabold uppercase text-purple-900 tracking-wide">Paga directo por Yape</div>
+            <div class="${esA4 ? "text-3xl" : "text-2xl"} font-black font-mono text-purple-800 tracking-tight">
+              ${escapeHtml(d.yape)}
+            </div>
+            <div class="text-[11px] text-slate-600 font-semibold">
+              Entregas en 2 bloques diarios:<br/>
+              <strong>9:00–11:00 a. m.</strong> (cierre 8:40 a. m.)<br/>
+              <strong>11:00–1:00 p. m.</strong> (cierre 10:40 a. m.)
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-center border-slate-200 ${esA4 ? "border-l-2 pl-4" : "border-t-2 pt-3"}">
+            <div class="text-xs font-extrabold uppercase text-emerald-900">Pide desde casa</div>
+            ${renderizarQrBloque(d.urlDestino, d.usarQrOnline, qrSize)}
+            <div class="text-[9px] font-mono text-slate-600 break-all px-1 bg-white border border-slate-200 rounded py-1">
+              ${escapeHtml(d.urlDestino)}
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-left space-y-1">
+          <div class="text-[11px] font-black text-amber-950 uppercase tracking-wide">
+            ★ ${escapeHtml(planInfo.titulo)}
+          </div>
+          <p class="text-[11px] text-amber-900 leading-snug">
+            ${escapeHtml(planInfo.detalle)}
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between text-[10px] text-slate-500 font-semibold pt-2 border-t border-slate-200">
+          <span>Mi Kase • De tu kase de siempre, directo a tu puerta</span>
+          <span>Envío delivery: desde S/ 3.00</span>
+        </div>
+      `;
+    }
+
+    function imprimirActual() {
+      cambiarTab("cartel");
+      setTimeout(() => window.print(), 100);
+    }
+
+    function imprimirLote() {
+      cambiarTab("lote");
+      setTimeout(() => window.print(), 100);
+    }
+
+    function agregarPosterALote() {
+      const d = construirDatosFormulario();
+      loteData.push({
+        id: `lote-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        nombre: d.nombre,
+        rubro: d.rubro,
+        pasillo: d.pasillo,
+        yape: d.yape,
+        urlDestino: d.urlDestino,
+        usarQrOnline: d.usarQrOnline
+      });
+      guardarStorageLote();
+      actualizarBadges();
+      mostrarMensajeKit(`Cartel de "${d.nombre}" añadido al lote (${loteData.length}).`);
+    }
+
+    function quitarDeLote(id) {
+      loteData = loteData.filter(x => x.id !== id);
+      guardarStorageLote();
+      renderizarLote();
+    }
+
+    function limpiarLote() {
+      if (!loteData.length) return;
+      if (!confirm("¿Vaciar toda la cola de impresión por lote?")) return;
+      loteData = [];
+      guardarStorageLote();
+      renderizarLote();
+    }
+
+    function cargarLoteDesdeChecklist() {
+      const urlBase = document.getElementById("inp-url-base").value.trim() || "https://jonigg.github.io/mi-kase-web/index.html";
+      const usarQrOnline = document.getElementById("chk-qr-online").checked;
+      const activos = checklistData.filter(p => p.nombre.trim().length > 0);
+      if (!activos.length) {
+        alert("Primero escribe el nombre de al menos un puesto en el Tracker de 20 puestos.");
+        return;
+      }
+      loteData = activos.map(p => ({
+        id: `lote-${p.id}`,
+        nombre: p.nombre.trim(),
+        rubro: p.rubro,
+        pasillo: p.pasillo.trim() || "Mercado Los Laureles",
+        yape: p.yape.trim() || "Consultar",
+        urlDestino: `${urlBase}${urlBase.includes("?") ? "&" : "?"}puesto=${encodeURIComponent(p.nombre.trim())}`,
+        usarQrOnline
+      }));
+      guardarStorageLote();
+      renderizarLote();
+    }
+
+    function renderizarLote() {
+      actualizarBadges();
+      const grid = document.getElementById("lote-grid");
+      if (!loteData.length) {
+        grid.innerHTML = `<div class="no-print col-span-full bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-400">
+          No hay carteles en el lote todavía. Usa <strong>"+ Añadir al Lote"</strong> o <strong>"Importar puestos del Tracker"</strong>.
+        </div>`;
+        return;
+      }
+      grid.innerHTML = loteData.map(item => `
+        <div class="poster-batch-item bg-white text-slate-900 rounded-2xl border-2 border-emerald-700 p-4 space-y-2.5 relative">
+          <button onclick="quitarDeLote('${escapeHtml(item.id)}')"
+            class="no-print absolute top-2 right-2 w-6 h-6 rounded-full bg-rose-100 text-rose-700 font-bold text-xs hover:bg-rose-200">✕</button>
+          <div class="flex items-center justify-between border-b border-emerald-700 pb-1.5">
+            <div class="font-black text-emerald-900 text-sm">Mi Kase • Los Laureles</div>
+            <span class="text-[9px] font-black uppercase bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full">${escapeHtml(item.rubro)}</span>
+          </div>
+          <div class="text-center">
+            <div class="font-black text-lg text-slate-900 leading-tight">${escapeHtml(item.nombre)}</div>
+            <div class="text-[11px] text-slate-600 font-semibold">📍 ${escapeHtml(item.pasillo)}</div>
+          </div>
+          <div class="bg-emerald-700 text-white text-center text-[10px] font-black uppercase py-1 rounded-lg">
+            Precio de Pizarra — Sin Recargos
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="space-y-1">
+              <div class="text-[10px] font-bold text-purple-900 uppercase">Yape directo:</div>
+              <div class="text-lg font-black font-mono text-purple-800">${escapeHtml(item.yape)}</div>
+              <div class="text-[9px] text-slate-600 font-semibold">Marcha Blanca: S/ 0 mes 1<br/>9–11 a.m. | 11–1 p.m.</div>
+            </div>
+            <div class="shrink-0">
+              ${renderizarQrBloque(item.urlDestino, item.usarQrOnline, 92)}
+            </div>
+          </div>
+          <div class="text-[8px] font-mono text-slate-500 break-all bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5">
+            ${escapeHtml(item.urlDestino)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function guardarEnChecklist() {
+      const d = construirDatosFormulario();
+      const yaExiste = checklistData.find(p => p.nombre.trim().toLowerCase() === d.nombre.toLowerCase());
+      const slot = yaExiste || checklistData.find(p => p.rubro === d.rubro && !p.nombre.trim()) || checklistData.find(p => !p.nombre.trim());
+      if (!slot) {
+        mostrarMensajeKit("Los 20 cupos del piloto ya están llenos. Edítalos en el Tracker.", "err");
+        return;
+      }
+      slot.nombre = d.nombre;
+      slot.pasillo = d.pasillo;
+      slot.yape = d.yape;
+      slot.afiliado = true;
+      guardarStorageChecklist();
+      actualizarBadges();
+      mostrarMensajeKit(`Registrado en cupo #${slot.numero} (${slot.rubro}) del Tracker.`);
+    }
+
+    function actualizarCampoChecklist(id, campo, valor) {
+      const item = checklistData.find(x => x.id === id);
+      if (!item) return;
+      item[campo] = valor;
+      guardarStorageChecklist();
+      actualizarBadges();
+      if (campo === "afiliado" || campo === "catalogo" || campo === "qrImpreso") {
+        renderizarResumenChecklist();
+      }
+    }
+
+    function cargarPuestoEnCartel(id) {
+      const item = checklistData.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("inp-nombre").value = item.nombre || `${item.rubro} #${item.numero}`;
+      document.getElementById("inp-rubro").value = item.rubro;
+      document.getElementById("inp-pasillo").value = item.pasillo || "Mercado Los Laureles";
+      document.getElementById("inp-yape").value = item.yape || "999 000 111";
+      renderizarPoster();
+      cambiarTab("cartel");
+    }
+
+    function esPuestoCompleto(p) {
+      return Boolean(p.afiliado && p.catalogo && p.qrImpreso);
+    }
+
+    function actualizarBadges() {
+      const completos = checklistData.filter(esPuestoCompleto).length;
+      document.getElementById("badge-progreso-top").textContent = `${completos}/20`;
+      document.getElementById("badge-lote-top").textContent = String(loteData.length);
+    }
+
+    function renderizarResumenChecklist() {
+      const completos = checklistData.filter(esPuestoCompleto).length;
+      const pct = Math.round((completos / 20) * 100);
+      document.getElementById("lbl-progreso-pct").textContent = `${completos} / 20 completos (${pct}%)`;
+      document.getElementById("bar-progreso").style.width = `${pct}%`;
+      actualizarBadges();
+
+      const grid = document.getElementById("grid-cuotas-rubros");
+      grid.innerHTML = CUOTAS_PILOTO.map(({ rubro, meta }) => {
+        const subset = checklistData.filter(p => p.rubro === rubro);
+        const afiliados = subset.filter(p => p.afiliado).length;
+        const ok = subset.filter(esPuestoCompleto).length;
+        const lleno = ok >= meta;
+        return `
+          <div class="rounded-xl p-2.5 border text-center ${lleno ? "bg-[#064E3B]/35 border-[#10B981]/50" : "bg-[#0B0C0E] border-[#22262C]"}">
+            <div class="text-[10px] font-semibold text-[#9BA1A6] truncate" title="${escapeHtml(rubro)}">${escapeHtml(rubro)}</div>
+            <div class="text-base font-extrabold font-mono tabular-nums ${lleno ? "text-[#10B981]" : "text-[#F4F5F7]"} mt-0.5">${ok}/${meta}</div>
+            <div class="text-[9px] text-[#6C727A]">${afiliados} afil.</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderizarChecklist() {
+      renderizarResumenChecklist();
+      const fltRubro = document.getElementById("flt-check-rubro").value;
+      const fltEstado = document.getElementById("flt-check-estado").value;
+
+      const filtrados = checklistData.filter(p => {
+        if (fltRubro !== "todos" && p.rubro !== fltRubro) return false;
+        if (fltEstado === "completo" && !esPuestoCompleto(p)) return false;
+        if (fltEstado === "pendiente" && esPuestoCompleto(p)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("tbody-checklist");
+      tbody.innerHTML = filtrados.map(p => {
+        const comp = esPuestoCompleto(p);
+        return `
+          <tr class="${comp ? "bg-emerald-950/20" : "hover:bg-slate-800/40"}">
+            <td class="px-2 py-2 font-mono font-bold text-slate-400">${p.numero}</td>
+            <td class="px-2 py-2">
+              <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 font-bold text-[10px] whitespace-nowrap">${escapeHtml(p.rubro)}</span>
+            </td>
+            <td class="px-2 py-2">
+              <input type="text" value="${escapeHtml(p.nombre)}" placeholder="Nombre del puesto..."
+                oninput="actualizarCampoChecklist('${escapeHtml(p.id)}', 'nombre', this.value)"
+                class="w-full min-w-[160px] bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white" />
+            </td>
+            <td class="px-2 py-2">
+              <input type="text" value="${escapeHtml(p.pasillo)}" placeholder="Pasillo / Puesto"
+                oninput="actualizarCampoChecklist('${escapeHtml(p.id)}', 'pasillo', this.value)"
+                class="w-full min-w-[130px] bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white" />
+            </td>
+            <td class="px-2 py-2">
+              <input type="text" value="${escapeHtml(p.yape)}" placeholder="987654321"
+                oninput="actualizarCampoChecklist('${escapeHtml(p.id)}', 'yape', this.value)"
+                class="w-28 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white font-mono" />
+            </td>
+            <td class="px-2 py-2 text-center">
+              <input type="checkbox" ${p.afiliado ? "checked" : ""}
+                onchange="actualizarCampoChecklist('${escapeHtml(p.id)}', 'afiliado', this.checked)"
+                class="accent-emerald-500 w-4 h-4 cursor-pointer" />
+            </td>
+            <td class="px-2 py-2 text-center">
+              <input type="checkbox" ${p.catalogo ? "checked" : ""}
+                onchange="actualizarCampoChecklist('${escapeHtml(p.id)}', 'catalogo', this.checked)"
+                class="accent-emerald-500 w-4 h-4 cursor-pointer" />
+            </td>
+            <td class="px-2 py-2 text-center">
+              <input type="checkbox" ${p.qrImpreso ? "checked" : ""}
+                onchange="actualizarCampoChecklist('${escapeHtml(p.id)}', 'qrImpreso', this.checked)"
+                class="accent-emerald-500 w-4 h-4 cursor-pointer" />
+            </td>
+            <td class="px-2 py-2 text-right">
+              <button onclick="cargarPuestoEnCartel('${escapeHtml(p.id)}')"
+                class="px-2.5 py-1 bg-amber-600/20 hover:bg-amber-600/30 text-amber-200 border border-amber-500/40 rounded-lg text-[10px] font-bold whitespace-nowrap">
+                Cartel →
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function reiniciarChecklist() {
+      if (!confirm("¿Reiniciar los 20 cupos del piloto a la plantilla inicial? Se perderán los datos guardados en este navegador.")) return;
+      checklistData = crearPlantilla20Puestos();
+      guardarStorageChecklist();
+      renderizarChecklist();
+    }
+
+    function exportarChecklistCsv() {
+      const headers = ["#", "Rubro", "Nombre Puesto", "Pasillo / Ref", "Yape", "Afiliado", "Catalogo", "QR Impreso", "Completo"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const filas = checklistData.map(p => [
+        p.numero,
+        p.rubro,
+        p.nombre,
+        p.pasillo,
+        p.yape,
+        p.afiliado ? "SI" : "NO",
+        p.catalogo ? "SI" : "NO",
+        p.qrImpreso ? "SI" : "NO",
+        esPuestoCompleto(p) ? "SI" : "NO"
+      ].map(esc).join(","));
+      const csv = [headers.map(esc).join(","), ...filas].join("\r\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mikase_onboarding_20_puestos.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderizarPoster();
+      actualizarBadges();
+    });
+  </script>
+</body>
+</html>
