@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mi Kase — De tu kase de siempre, directo a tu puerta</title>
+  <meta name="theme-color" content="#E85D2A" />
+  <link rel="icon" type="image/svg+xml" href="./iconos/cliente.svg" />
+  <link rel="apple-touch-icon" href="./iconos/cliente.svg" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1866,13 +1870,22 @@
     </button>
   </div>
 
-  <footer class="max-w-lg mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-[#6B635B] space-y-1">
+  <footer class="max-w-lg mx-auto px-4 pb-8 pt-2 text-center text-[11px] text-[#6B635B] space-y-2">
     <div>Mi Kase • Mercado Los Laureles (VMT) • Precio de pizarra</div>
     <div>
       Soporte WhatsApp:
       <a href="https://wa.me/51936517736?text=Hola%20Mi%20Kase%2C%20necesito%20ayuda%20con%20mi%20pedido." target="_blank"
         class="font-bold text-[#E85D2A] hover:underline font-mono tabular-nums">936-517-736</a>
     </div>
+    <nav class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-2 border-t border-[#E7E2DC] text-[10px] font-semibold text-[#857C72]" aria-label="Accesos del ecosistema">
+      <a href="./admin.html" class="hover:text-[#E85D2A] transition-colors">Torre de Control</a>
+      <span aria-hidden="true">·</span>
+      <a href="./onboarding_puestos.html" class="hover:text-[#E85D2A] transition-colors">Kit Puestos QR</a>
+      <span aria-hidden="true">·</span>
+      <a href="./hub_documentos.html" class="hover:text-[#E85D2A] transition-colors">Hub Documentos</a>
+      <span aria-hidden="true">·</span>
+      <a href="./privacidad.html" class="hover:text-[#E85D2A] transition-colors">Privacidad</a>
+    </nav>
   </footer>
 </body>
 </html>
