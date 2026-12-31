@@ -288,3 +288,12 @@ flowchart LR
 
 ---
 *Documentos complementarios del repositorio:* [PLAYBOOK_PILOTO_VMT.md](file:///C:/Users/User/mi-kase-web/PLAYBOOK_PILOTO_VMT.md) • [SUPABASE_Y_LANZAMIENTO.md](file:///C:/Users/User/mi-kase-web/SUPABASE_Y_LANZAMIENTO.md) • [BUILD_INFO.txt](file:///C:/Users/User/mi-kase-apks/BUILD_INFO.txt)
+
+---
+
+## Actualización Operativa y Financiera v2.0 (Implementado)
+- **Infraestructura en vivo:** Web publicada en GitHub Pages (`https://jonigg.github.io/mi-kase-web/`), PWA manifests + iconos unificados v3 en las 3 apps Android y la web, 34 productos reales sembrados en Supabase (`Abarrotes María: 9`, `Carnes Don Pepe: 8`, `Huevos La Granja: 9`, `Pollería El Sabroso: 8`), y Edge Function `gemini-proxy` desplegada en Supabase.
+- **Cobro y Cierre de Caja:** **Yape Único (`936-517-736`)**, **Liquidación diaria por puesto** y **Liquidación diaria de Riders** en `admin.html` (con cierres por WhatsApp).
+- **Motor Económico y Fidelidad:** canje real de **Puntos Kase (`−S/ 3.00`)** en checkout, tarifas transparentes por distancia real (**Haversine**: `≤1.5 km` base, `1.5–2.5 km` `+S/0.50`, `>2.5 km` `+S/1.00`), **Stock 1-toque** + **Reposición inteligente**, **Alertas SLA con audio opcional**, y **GPS offline (cola de 20 pts)** en `MiKaseRider`.
+- **Crecimiento Orgánico Anti-Fraude:** calificación post-entrega **1–5 ★**, plantillas **WA Sábado / Reseña**, y referidos **"Trae a tu vecina"** blindados contra auto-referidos (teléfono distinto, doble compra entregada `≥ S/ 20`, GPS `≥ 30 m`, tope `5 referidos/mes`).
+- **Simulación de rentabilidad completa (costos de turno tarde B2B incluidos):** ver `REPORTE_FINANCIERO_RENTABILIDAD_2027.md` — Conservador **+S/ 547.80/mes** (30.3%), Realista **+S/ 2,481.60/mes** (54.3%), Optimista **+S/ 4,974.65/mes** (56.1%), Escala 3 mercados **+S/ 11,094.80/mes** (54.3%). Break-even: **12.4 ped/día** (0 puestos pagando) o **1.0 ped/día** (18 puestos @ `S/ 15/sem`).

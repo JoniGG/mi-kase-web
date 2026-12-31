@@ -254,13 +254,25 @@
         </div>
       </div>
 
-      <!-- Barra de Alerta de Retrasos -->
-      <div class="ops-panel border-l-4 border-l-[#10B981] rounded-2xl px-4 py-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse"></span>
-          <span class="font-semibold text-[13px] text-[#F4F5F7]">Pedidos activos con más de 90 min sin entregar</span>
+      <!-- Barra Inteligente de Alertas SLA -->
+      <div id="sla-alert-panel" class="ops-panel border-l-4 border-l-[#10B981] rounded-2xl px-4 py-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="sla-alert-dot" class="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse shrink-0"></span>
+            <div class="min-w-0">
+              <div id="sla-alert-title" class="font-semibold text-[13px] text-[#F4F5F7]">Monitor SLA activo — todos los pedidos en tiempo</div>
+              <div id="sla-alert-sub" class="text-[11px] text-[#9BA1A6]">Reglas: aceptar &lt; 10 min · alistar &lt; 30 min · en ruta &lt; 45 min · total &lt; 90 min</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="btn-sla-sonido" type="button" onclick="alternarSonidoSLA()"
+              class="px-2.5 py-1.5 bg-[#171A1F] hover:bg-[#1E2228] text-[#9BA1A6] border border-[#2A2F38] rounded-lg text-[10px] font-bold transition-colors">
+              Sonido: OFF
+            </button>
+            <span id="kpi-retrasos" class="text-2xl font-extrabold font-mono text-[#10B981] tabular-nums">0</span>
+          </div>
         </div>
-        <span id="kpi-retrasos" class="text-2xl font-extrabold font-mono text-[#10B981] tabular-nums">0</span>
+        <div id="sla-alert-lista" class="hidden space-y-1.5 pt-2 border-t border-[#22262C]"></div>
       </div>
 
       <!-- Punto de Equilibrio y Finanzas Diarias (Fase 1: Mercado Los Laureles) -->
@@ -315,6 +327,77 @@
         </div>
         <div id="lista-liquidacion-puestos" class="space-y-1.5">
           <div class="text-[11px] text-[#6C727A]">Cargando liquidación de hoy...</div>
+        </div>
+      </div>
+
+      <!-- Reposición Inteligente de Pizarra (Productos Agotados + Top Vendidos) -->
+      <div id="panel-reposicion-puestos" class="ops-panel rounded-2xl p-4 space-y-3 text-xs tabular-nums">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-[13px] text-[#F4F5F7]">Reposición inteligente de pizarra</h3>
+            <p class="text-[11px] text-[#9BA1A6] mt-0.5">Productos agotados y los más pedidos de hoy para reabastecer en la apertura del turno.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="copiarListaReposicion()"
+              class="px-3 py-1.5 bg-[#171A1F] hover:bg-[#1E2228] text-[#E5E7EB] border border-[#2A2F38] rounded-lg text-[11px] font-bold transition-colors">
+              Copiar WA reposición
+            </button>
+            <button type="button" onclick="reponerTodosAgotados()"
+              class="px-3 py-1.5 bg-[#064E3B] hover:bg-[#047857] text-[#6EE7B7] border border-[#10B981]/40 rounded-lg text-[11px] font-bold transition-colors">
+              Reponer agotados
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="ops-sub rounded-xl p-3 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider text-[#FCA5A5] font-bold">Agotados ahora en puestos</div>
+            <div id="lista-reposicion-agotados" class="space-y-1 text-[11px] text-[#9BA1A6]">Sin agotados registrados.</div>
+          </div>
+          <div class="ops-sub rounded-xl p-3 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider text-[#6EE7B7] font-bold">Más pedidos hoy (top rotación)</div>
+            <div id="lista-reposicion-top" class="space-y-1 text-[11px] text-[#9BA1A6]">Aún sin ventas registradas hoy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liquidación Diaria de Riders + Anti-Fraude Referidos + Recompra -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="panel-liquidacion-riders" class="ops-panel rounded-2xl p-4 space-y-3 text-xs tabular-nums">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-[13px] text-[#F4F5F7]">Liquidación diaria de Riders (Cierre de caja)</h3>
+              <p class="text-[11px] text-[#9BA1A6] mt-0.5">Efectivo cobrado en calle a rendir y entregas completadas hoy.</p>
+            </div>
+            <button type="button" onclick="copiarCierreRiders()"
+              class="px-3 py-1.5 bg-[#0F766E] hover:bg-[#0B5A54] text-white rounded-lg text-[11px] font-bold transition-colors shrink-0">
+              Copiar cierre WA
+            </button>
+          </div>
+          <div id="lista-liquidacion-riders" class="space-y-1.5">
+            <div class="text-[11px] text-[#6C727A]">Cargando entregas de hoy...</div>
+          </div>
+        </div>
+
+        <div id="panel-referidos-antifraude" class="ops-panel rounded-2xl p-4 space-y-3 text-xs tabular-nums">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-[13px] text-[#F4F5F7]">Referidos anti-fraude &amp; Recompra</h3>
+              <p class="text-[11px] text-[#9BA1A6] mt-0.5">Doble compra entregada ≥ S/ 20 · distinta casa (≥ 30 m) · máx. 5/mes.</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" onclick="copiarPlantillaRecompra()"
+                class="px-2.5 py-1.5 bg-[#171A1F] hover:bg-[#1E2228] text-[#FCD34D] border border-[#2A2F38] rounded-lg text-[10px] font-bold">
+                WA Sábado
+              </button>
+              <button type="button" onclick="copiarPlantillaResena()"
+                class="px-2.5 py-1.5 bg-[#171A1F] hover:bg-[#1E2228] text-[#7DD3FC] border border-[#2A2F38] rounded-lg text-[10px] font-bold">
+                WA Reseña
+              </button>
+            </div>
+          </div>
+          <div id="lista-referidos-auditoria" class="space-y-1.5">
+            <div class="text-[11px] text-[#6C727A]">Aún no hay pedidos con código [REF:9XXXXXXXX].</div>
+          </div>
         </div>
       </div>
 
@@ -1603,6 +1686,7 @@ NOTIFY pgrst, 'reload schema';</pre>
       const retrasados = activos.filter(p => p.creado_at && (ahora - new Date(p.creado_at).getTime()) > 90 * 60000).length;
 
       document.getElementById("kpi-retrasos").textContent = retrasados;
+      renderizarAlertasSLA(activos, ahora);
       document.getElementById("kpi-total-pedidos").textContent = pedidosCache.length;
       document.getElementById("kpi-sin-asignar").textContent = activos.length;
       document.getElementById("kpi-entregados").textContent = entregados.length;
@@ -1650,6 +1734,351 @@ NOTIFY pgrst, 'reload schema';</pre>
       }
 
       renderizarLiquidacionDiaria(hoyValidos, hoyIso);
+      renderizarReposicionInteligente(hoyValidos, hoyIso);
+      renderizarLiquidacionRiders(hoyValidos, hoyIso);
+      renderizarAuditoriaReferidos();
+    }
+
+    let ultimoCierreRidersWA = "";
+
+    function alternarRiderRendido(riderKey, fechaIso) {
+      const k = `mikase_rider_liq_${fechaIso}`;
+      let st = {};
+      try { st = JSON.parse(localStorage.getItem(k) || "{}"); } catch (_) {}
+      st[riderKey] = !st[riderKey];
+      localStorage.setItem(k, JSON.stringify(st));
+      renderizarKPIs();
+    }
+
+    function renderizarLiquidacionRiders(hoyValidos, hoyIso) {
+      const cont = document.getElementById("lista-liquidacion-riders");
+      if (!cont) return;
+      const porRider = new Map();
+      const riderDefault = (ridersCache && ridersCache[0]) ? `${ridersCache[0].nombre} (${ridersCache[0].vehiculo || "Mototaxi"})` : "Flota Principal (Arnold)";
+
+      hoyValidos.forEach(p => {
+        const rid = String(p.rider_id || "default_fleet");
+        const rInfo = (ridersCache || []).find(r => String(r.id) === rid);
+        const nombre = rInfo ? `${rInfo.nombre} (${rInfo.vehiculo || "Mototaxi"})` : riderDefault;
+        const prev = porRider.get(rid) || { key: rid, nombre, entregados: 0, activos: 0, efectivo: 0, delivery: 0 };
+        if (p.estado === "entregado") prev.entregados += 1;
+        else prev.activos += 1;
+        if (p.metodo_pago === "efectivo") prev.efectivo += Number(p.monto_cobrar_efectivo || 0);
+        prev.delivery += Number(p.monto_delivery || 0);
+        porRider.set(rid, prev);
+      });
+
+      const lista = Array.from(porRider.values());
+      if (lista.length === 0) {
+        ultimoCierreRidersWA = `Cierre Riders Mi Kase (${hoyIso}): sin pedidos activos ni entregados hoy.`;
+        cont.innerHTML = `<div class="text-[11px] text-[#6C727A]">Aún no hay pedidos asignados hoy (${escapeHtml(hoyIso)}).</div>`;
+        return;
+      }
+
+      let rendidos = {};
+      try { rendidos = JSON.parse(localStorage.getItem(`mikase_rider_liq_${hoyIso}`) || "{}"); } catch (_) {}
+      ultimoCierreRidersWA = [
+        `🛵 *Cierre de Caja Riders — Mi Kase (${hoyIso})*`,
+        ...lista.map(r => `• ${r.nombre}: ${r.entregados} entreg., ${r.activos} activos · Efectivo a rendir: S/ ${r.efectivo.toFixed(2)} · Delivery generado: S/ ${r.delivery.toFixed(2)} ${rendidos[r.key] ? "✅" : "⏳"}`)
+      ].join("\n");
+
+      cont.innerHTML = lista.map(r => {
+        const ok = Boolean(rendidos[r.key]);
+        return `
+          <div class="ops-sub rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 ${ok ? "opacity-70" : ""}">
+            <div class="min-w-0">
+              <div class="font-bold text-[#F4F5F7] truncate">${escapeHtml(r.nombre)}</div>
+              <div class="text-[11px] text-[#9BA1A6] font-mono">${r.entregados} entreg. · ${r.activos} activos · Deliv. S/ ${r.delivery.toFixed(2)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-right">
+                <div class="text-[9px] uppercase text-[#9BA1A6]">Efectivo a rendir</div>
+                <div class="font-mono font-extrabold text-[#F59E0B]">S/ ${r.efectivo.toFixed(2)}</div>
+              </div>
+              <button type="button" data-rkey="${escapeHtml(r.key)}" data-fecha="${escapeHtml(hoyIso)}"
+                onclick="alternarRiderRendido(this.dataset.rkey, this.dataset.fecha)"
+                class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${ok ? "bg-[#064E3B] border-[#10B981]/40 text-[#6EE7B7]" : "bg-[#22262C] border-[#323842] text-[#E5E7EB]"}">
+                ${ok ? "Rendido ✓" : "Marcar rendido"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function copiarCierreRiders() {
+      const txt = ultimoCierreRidersWA || "Cierre Riders Mi Kase: sin datos.";
+      try { await navigator.clipboard.writeText(txt); alert("Cierre de caja de riders copiado."); }
+      catch (_) { alert("No se pudo copiar automáticamente."); }
+    }
+
+    function renderizarAuditoriaReferidos() {
+      const cont = document.getElementById("lista-referidos-auditoria");
+      if (!cont) return;
+      const conRef = (pedidosCache || []).filter(p => /\[REF:\s*\d{9,11}\s*\]/i.test(String(p.direccion_entrega || "")));
+      if (conRef.length === 0) {
+        cont.innerHTML = `<div class="text-[11px] text-[#6C727A]">Aún no hay pedidos con código <code>[REF:9XXXXXXXX]</code>.</div>`;
+        return;
+      }
+
+      const mesActual = obtenerFechaLocalISO(0).slice(0, 7);
+      const validosPorRefMes = new Map();
+      const invitadasVistas = new Set();
+
+      const rows = conRef.map(p => {
+        const match = String(p.direccion_entrega || "").match(/\[REF:\s*(\d{9,11})\s*\]/i);
+        const refTel9 = (match ? match[1] : "").slice(-9);
+        const invTel9 = String(p.cliente_telefono || "").replace(/\D/g, "").slice(-9);
+        const subItems = (p.pedido_items || []).reduce((s, it) => s + Number(it.subtotal || 0), 0);
+        const pedidosRefEntregados = (pedidosCache || []).filter(x =>
+          String(x.cliente_telefono || "").replace(/\D/g, "").slice(-9) === refTel9 && x.estado === "entregado"
+        );
+        const mismaCasa = pedidosRefEntregados.some(x =>
+          x.lat_entrega && x.lng_entrega && p.lat_entrega && p.lng_entrega &&
+          calcularDistanciaKm(Number(x.lat_entrega), Number(x.lng_entrega), Number(p.lat_entrega), Number(p.lng_entrega)) < 0.03
+        );
+        const mesPed = String(obtenerFechaPedido(p) || "").slice(0, 7);
+        const cuentaMes = validosPorRefMes.get(refTel9) || 0;
+
+        let motivo = "";
+        if (!refTel9 || !invTel9 || refTel9 === invTel9) motivo = "Auto-referido (mismo teléfono)";
+        else if (invitadasVistas.has(invTel9)) motivo = "Ya usó referido antes";
+        else if (pedidosRefEntregados.length === 0) motivo = "Referente sin compra entregada";
+        else if (mismaCasa) motivo = "Misma dirección/GPS (< 30 m)";
+        else if (p.estado !== "entregado") motivo = "Pendiente de entrega";
+        else if (subItems > 0 && subItems < 20) motivo = "Compra menor a S/ 20";
+        else if (mesPed === mesActual && cuentaMes >= 5) motivo = "Tope 5 referidos/mes";
+
+        if (!motivo) {
+          invitadasVistas.add(invTel9);
+          if (mesPed === mesActual) validosPorRefMes.set(refTel9, cuentaMes + 1);
+        }
+        return { p, refTel9, invTel9, ok: !motivo, motivo };
+      });
+
+      cont.innerHTML = rows.slice(0, 8).map(r => `
+        <div class="ops-sub rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="min-w-0">
+            <span class="font-mono font-bold text-[#F4F5F7]">${escapeHtml(r.p.codigo_corto || "#MK")}</span>
+            <span class="text-[#9BA1A6] ml-1">Ref: ${escapeHtml(r.refTel9)} → ${escapeHtml(r.invTel9)}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.ok ? "bg-[#064E3B] text-[#6EE7B7]" : "bg-[#450A0A] text-[#FCA5A5]"}">
+            ${r.ok ? "Apto (+10 c/u)" : escapeHtml(r.motivo)}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    async function copiarPlantillaRecompra() {
+      const txt = "¡Hola vecin@! Soy de Mi Kase (Mercado Los Laureles) 🛒. Hoy sábado salimos en turno de 9–11 a. m. y 11–1 p. m. desde S/ 3.00. ¿Repetimos tu canasta de la semana? Pide aquí: https://jonigg.github.io/mi-kase-web/";
+      try { await navigator.clipboard.writeText(txt); alert("Plantilla de recompra de sábado copiada."); }
+      catch (_) { alert("No se pudo copiar."); }
+    }
+
+    async function copiarPlantillaResena() {
+      const txt = "¡Gracias por pedir en Mi Kase! ¿Nos ayudas calificando tu entrega de 1 a 5 estrellas? Si todo llegó fresco, comparte tu número con una vecina y ambas ganan +10 Puntos Kase al completar su primer pedido ≥ S/ 20.";
+      try { await navigator.clipboard.writeText(txt); alert("Plantilla de reseña y referidos copiada."); }
+      catch (_) { alert("No se pudo copiar."); }
+    }
+
+    let ultimaListaReposicionWA = "";
+
+    function renderizarReposicionInteligente(hoyValidos, hoyIso) {
+      const elAgot = document.getElementById("lista-reposicion-agotados");
+      const elTop = document.getElementById("lista-reposicion-top");
+      if (!elAgot || !elTop) return;
+
+      const agotados = (productosCache || []).filter(p => p.disponible === false);
+      if (agotados.length === 0) {
+        elAgot.innerHTML = `<div class="text-[#10B981] font-semibold">Todo el catálogo está Disponible hoy.</div>`;
+      } else {
+        elAgot.innerHTML = agotados.slice(0, 12).map(p => {
+          const com = comerciosCache.find(c => String(c.id) === String(p.comercio_id));
+          return `
+            <div class="flex items-center justify-between gap-2">
+              <span class="truncate text-[#F4F5F7]">• ${escapeHtml(p.nombre)} <span class="text-[#9BA1A6]">(${escapeHtml(com?.nombre || "Puesto")})</span></span>
+              <button type="button" data-id="${escapeHtml(p.id)}" onclick="alternarDisponibilidadProducto(this.dataset.id, false)"
+                class="px-2 py-0.5 rounded bg-[#064E3B] text-[#6EE7B7] text-[10px] font-bold shrink-0">Activar</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const conteo = new Map();
+      hoyValidos.forEach(ped => {
+        (ped.pedido_items || []).forEach(it => {
+          const key = String(it.descripcion_producto || "").trim();
+          if (!key) return;
+          conteo.set(key, (conteo.get(key) || 0) + 1);
+        });
+      });
+      const top = Array.from(conteo.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      if (top.length === 0) {
+        elTop.innerHTML = `<div class="text-[#6C727A]">Aún no hay pedidos hoy para calcular rotación.</div>`;
+      } else {
+        elTop.innerHTML = top.map(([prod, n]) => `
+          <div class="flex items-center justify-between gap-2">
+            <span class="truncate text-[#F4F5F7]">${escapeHtml(prod)}</span>
+            <span class="font-mono font-bold text-[#10B981] shrink-0">${n} pedido(s)</span>
+          </div>
+        `).join("");
+      }
+
+      const lineas = [
+        `🛒 *Reposición de pizarra Mi Kase (${hoyIso})*`,
+        agotados.length
+          ? `Agotados (${agotados.length}):\n` + agotados.map(p => {
+              const com = comerciosCache.find(c => String(c.id) === String(p.comercio_id));
+              return `• ${p.nombre} (${com?.nombre || "Puesto"})`;
+            }).join("\n")
+          : "Sin agotados registrados.",
+        top.length
+          ? `\nTop pedidos hoy:\n` + top.map(([prod, n]) => `• ${prod} (${n}x)`).join("\n")
+          : ""
+      ];
+      ultimaListaReposicionWA = lineas.filter(Boolean).join("\n");
+    }
+
+    async function reponerTodosAgotados() {
+      const agotados = (productosCache || []).filter(p => p.disponible === false);
+      if (agotados.length === 0) {
+        alert("No hay productos agotados para reponer.");
+        return;
+      }
+      if (!confirm(`¿Marcar los ${agotados.length} producto(s) agotados nuevamente como Disponibles?`)) return;
+      for (const p of agotados) {
+        await fetch(`${SUPABASE_URL}/productos?id=eq.${encodeURIComponent(p.id)}`, {
+          method: "PATCH",
+          headers: HEADERS,
+          body: JSON.stringify({ disponible: true })
+        });
+        p.disponible = true;
+      }
+      renderizarCatalogoTienda();
+      renderizarKPIs();
+      alert("Todos los productos agotados volvieron a Disponible.");
+    }
+
+    async function copiarListaReposicion() {
+      const txt = ultimaListaReposicionWA || "Reposición Mi Kase: sin datos.";
+      try {
+        await navigator.clipboard.writeText(txt);
+        alert("Lista de reposición copiada para WhatsApp.");
+      } catch (_) {
+        alert("No se pudo copiar automáticamente.");
+      }
+    }
+
+    let sonidoSLAActivo = false;
+    let idsAlertasSLAPrevias = new Set();
+
+    function alternarSonidoSLA() {
+      sonidoSLAActivo = !sonidoSLAActivo;
+      const btn = document.getElementById("btn-sla-sonido");
+      if (btn) {
+        btn.textContent = sonidoSLAActivo ? "Sonido: ON" : "Sonido: OFF";
+        btn.className = sonidoSLAActivo
+          ? "px-2.5 py-1.5 bg-[#064E3B] text-[#6EE7B7] border border-[#10B981]/40 rounded-lg text-[10px] font-bold transition-colors"
+          : "px-2.5 py-1.5 bg-[#171A1F] hover:bg-[#1E2228] text-[#9BA1A6] border border-[#2A2F38] rounded-lg text-[10px] font-bold transition-colors";
+      }
+      if (sonidoSLAActivo) reproducirTonoSLA();
+    }
+
+    function reproducirTonoSLA() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = 880;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 180);
+      } catch (_) {}
+    }
+
+    function renderizarAlertasSLA(activos, ahoraMs) {
+      const panel = document.getElementById("sla-alert-panel");
+      const dot = document.getElementById("sla-alert-dot");
+      const title = document.getElementById("sla-alert-title");
+      const listaEl = document.getElementById("sla-alert-lista");
+      const kpiEl = document.getElementById("kpi-retrasos");
+      if (!panel || !listaEl) return;
+
+      const alertas = [];
+      activos.forEach(p => {
+        if (!p.creado_at) return;
+        const minTotal = Math.floor((ahoraMs - new Date(p.creado_at).getTime()) / 60000);
+        const est = String(p.estado || "");
+        let motivo = "";
+        let nivel = "";
+        if (minTotal >= 90) {
+          motivo = `${minTotal} min total (SLA crítico > 90m)`;
+          nivel = "critico";
+        } else if (est === "pendiente" && minTotal >= 10) {
+          motivo = `${minTotal} min sin aceptar (meta < 10m)`;
+          nivel = "alerta";
+        } else if ((est === "aceptado" || est === "preparando" || est === "listo_acopio") && minTotal >= 30) {
+          motivo = `${minTotal} min en puesto (meta < 30m)`;
+          nivel = "alerta";
+        } else if (est === "en_camino" && minTotal >= 45) {
+          motivo = `${minTotal} min en ruta (meta < 45m)`;
+          nivel = "alerta";
+        }
+        if (motivo) alertas.push({ p, minTotal, motivo, nivel });
+      });
+
+      alertas.sort((a, b) => b.minTotal - a.minTotal);
+      const nuevosIds = new Set(alertas.map(a => a.p.id));
+      let hayNueva = false;
+      nuevosIds.forEach(id => { if (!idsAlertasSLAPrevias.has(id)) hayNueva = true; });
+      idsAlertasSLAPrevias = nuevosIds;
+      if (hayNueva && sonidoSLAActivo) reproducirTonoSLA();
+
+      const hayCritico = alertas.some(a => a.nivel === "critico");
+      if (kpiEl) kpiEl.textContent = String(alertas.length);
+
+      if (alertas.length === 0) {
+        panel.className = "ops-panel border-l-4 border-l-[#10B981] rounded-2xl px-4 py-3.5 space-y-2.5";
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse shrink-0";
+        if (title) title.textContent = "Monitor SLA activo — todos los pedidos en tiempo";
+        if (kpiEl) kpiEl.className = "text-2xl font-extrabold font-mono text-[#10B981] tabular-nums";
+        listaEl.classList.add("hidden");
+        listaEl.innerHTML = "";
+        return;
+      }
+
+      panel.className = `ops-panel border-l-4 ${hayCritico ? "border-l-[#EF4444]" : "border-l-[#F59E0B]"} rounded-2xl px-4 py-3.5 space-y-2.5`;
+      if (dot) dot.className = `w-2.5 h-2.5 rounded-full ${hayCritico ? "bg-[#EF4444]" : "bg-[#F59E0B]"} animate-ping shrink-0`;
+      if (title) title.textContent = `${alertas.length} pedido(s) con alerta SLA activa`;
+      if (kpiEl) kpiEl.className = `text-2xl font-extrabold font-mono ${hayCritico ? "text-[#EF4444]" : "text-[#F59E0B]"} tabular-nums`;
+
+      listaEl.classList.remove("hidden");
+      listaEl.innerHTML = alertas.slice(0, 6).map(a => {
+        const tel = String(a.p.cliente_telefono || "").replace(/\D/g, "");
+        const telWa = tel.startsWith("51") ? tel : (tel ? `51${tel}` : "");
+        const msgWa = encodeURIComponent(`Hola ${a.p.cliente_nombre || "vecino"}, te escribimos de Mi Kase. Tu pedido ${a.p.codigo_corto || ""} lleva un pequeño retraso, nuestro equipo ya lo está priorizando. ¡Gracias por tu paciencia!`);
+        return `
+          <div class="ops-sub rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-mono font-bold text-[#F4F5F7]">${escapeHtml(a.p.codigo_corto || "#MK")}</span>
+              <span class="text-[#9BA1A6] ml-1.5">${escapeHtml(a.p.cliente_nombre || "Cliente")}</span>
+              <span class="ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold ${a.nivel === "critico" ? "bg-[#450A0A] text-[#FCA5A5]" : "bg-[#451A03] text-[#FCD34D]"}">${escapeHtml(a.motivo)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-pid="${escapeHtml(a.p.id)}" onclick="abrirDrawerPorId(this.dataset.pid)"
+                class="px-2 py-1 bg-[#171A1F] hover:bg-[#1E2228] border border-[#2A2F38] text-[#E5E7EB] rounded-lg text-[10px] font-bold">
+                Ver
+              </button>
+              ${telWa ? `<a href="https://wa.me/${telWa}?text=${msgWa}" target="_blank" class="px-2 py-1 bg-[#064E3B] hover:bg-[#047857] text-[#6EE7B7] rounded-lg text-[10px] font-bold">Avisar WA</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function obtenerClaveLiquidados(fechaIso) {
@@ -2251,16 +2680,47 @@ NOTIFY pgrst, 'reload schema';</pre>
       const lista = productosCache.filter(p => p.comercio_id === tid);
       document.getElementById("lista-productos-tienda").innerHTML = lista.length === 0
         ? `<p class="text-xs text-[#6C727A] text-center py-4">Aún no hay productos registrados en este puesto.</p>`
-        : lista.map(p => `
-            <div class="ops-sub rounded-xl px-3 py-2.5 flex items-center justify-between text-xs hover:border-[#30363F] transition-colors">
+        : lista.map(p => {
+            const disp = p.disponible !== false;
+            return `
+            <div class="ops-sub rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs hover:border-[#30363F] transition-colors ${disp ? "" : "opacity-65"}">
               <div class="min-w-0 pr-2">
-                <div class="font-semibold text-[#F4F5F7] truncate">${escapeHtml(p.nombre)} <span class="text-[#6C727A] font-normal">(${escapeHtml(p.unidad || "1 kg")})</span></div>
+                <div class="font-semibold text-[#F4F5F7] truncate ${disp ? "" : "line-through"}">${escapeHtml(p.nombre)} <span class="text-[#6C727A] font-normal">(${escapeHtml(p.unidad || "1 kg")})</span></div>
                 ${p.descripcion ? `<div class="text-[11px] text-[#6C727A] truncate">${escapeHtml(p.descripcion)}</div>` : ""}
                 <div class="text-[#10B981] font-mono font-bold mt-0.5 tabular-nums">S/ ${Number(p.precio).toFixed(2)}</div>
               </div>
-              <button data-id="${escapeHtml(p.id)}" onclick="eliminarProductoTienda(this.dataset.id)" class="text-[#6C727A] hover:text-[#EF4444] font-bold px-2 py-1 transition-colors">✕</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-id="${escapeHtml(p.id)}" data-disp="${disp ? "1" : "0"}"
+                  onclick="alternarDisponibilidadProducto(this.dataset.id, this.dataset.disp === '1')"
+                  class="px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors ${disp ? "bg-[#064E3B] border-[#10B981]/40 text-[#6EE7B7]" : "bg-[#450A0A] border-[#EF4444]/40 text-[#FCA5A5]"}">
+                  ${disp ? "Disponible" : "Agotado"}
+                </button>
+                <button data-id="${escapeHtml(p.id)}" onclick="eliminarProductoTienda(this.dataset.id)" class="text-[#6C727A] hover:text-[#EF4444] font-bold px-1.5 py-1 transition-colors" title="Eliminar">✕</button>
+              </div>
             </div>
-          `).join("");
+          `;
+          }).join("");
+    }
+
+    async function alternarDisponibilidadProducto(id, estaDisponible) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/productos?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: HEADERS,
+          body: JSON.stringify({ disponible: !estaDisponible })
+        });
+        if (!res.ok) {
+          const errBody = await res.text().catch(() => "");
+          alert(`No se pudo actualizar el stock (HTTP ${res.status}): ${errBody}`);
+          return;
+        }
+        const prod = productosCache.find(x => String(x.id) === String(id));
+        if (prod) prod.disponible = !estaDisponible;
+        renderizarCatalogoTienda();
+        renderizarKPIs();
+      } catch (e) {
+        alert(`Error de red actualizando disponibilidad: ${e.message}`);
+      }
     }
 
     async function agregarProductoTienda() {
@@ -3427,14 +3887,20 @@ NOTIFY pgrst, 'reload schema';</pre>
       const headers = { "Content-Type": "application/json" };
       if (!cfg.proxyUrl) headers["x-goog-api-key"] = cfg.apiKey;
 
-      const res = await fetch(url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(payload)
-      });
+      let res;
+      for (let intento = 0; intento < 2; intento++) {
+        res = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload)
+        });
+        if (res.ok || (res.status !== 503 && res.status !== 429) || intento === 1) break;
+        await new Promise(r => setTimeout(r, 1500));
+      }
       if (!res.ok) {
         const errTxt = await res.text().catch(() => "");
-        throw new Error(`HTTP ${res.status}: ${errTxt.slice(0, 260)}`);
+        const hint = res.status === 503 ? " (alta demanda temporal en Gemini; reintenta en unos segundos)" : "";
+        throw new Error(`HTTP ${res.status}${hint}: ${errTxt.slice(0, 260)}`);
       }
       return res.json();
     }

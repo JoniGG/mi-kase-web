@@ -307,9 +307,23 @@
             <span>Productos (directo al casero)</span>
             <span id="lbl-subtotal" class="font-semibold text-[#181615]">S/ 0.00</span>
           </div>
-          <div class="flex justify-between text-[#6B635B]">
-            <span>Servicio delivery Mi Kase</span>
+          <div class="flex justify-between text-[#6B635B] items-start">
+            <div>
+              <div>Servicio delivery Mi Kase</div>
+              <div id="lbl-distancia-envio" class="text-[10px] font-semibold text-[#0F766E] tabular-nums">Zona base Mercado Los Laureles</div>
+            </div>
             <span id="lbl-delivery" class="font-semibold text-[#181615]">S/ 3.00</span>
+          </div>
+          <label id="box-canje-kase-checkout" class="hidden flex items-center justify-between gap-2 bg-[#E6F4F2] border border-[#0F766E]/30 rounded-xl px-3 py-2 cursor-pointer">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-[#0F766E]">Usar 100 Puntos Kase (−S/ 3.00)</div>
+              <div id="lbl-kase-disp-chk" class="text-[10px] text-[#0F766E]/80">Delivery base gratis en este pedido</div>
+            </div>
+            <input id="chk-canje-kase" type="checkbox" onchange="actualizarTotales()" class="w-4 h-4 accent-[#0F766E] shrink-0" />
+          </label>
+          <div id="row-desc-kase" class="hidden flex justify-between text-[#0F766E] font-bold text-[12px]">
+            <span>Descuento Puntos Kase</span>
+            <span id="lbl-desc-kase">−S/ 3.00</span>
           </div>
           <div class="flex justify-between items-baseline text-[16px] font-extrabold text-[#181615] pt-2 border-t border-[#EFEAE4]">
             <span>Total estimado</span>
@@ -364,6 +378,13 @@
             <input id="inp-referencia" type="text"
               placeholder="Referencia / Piso / Portón (Ej. Piso 4, frente a bodega)"
               class="mk-input w-full rounded-xl px-3 py-2 text-xs bg-[#FAF9F7]" />
+
+            <div class="bg-[#FAF9F7] border border-[#E7E2DC] rounded-xl p-2.5 space-y-1">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#6B635B]">¿Te recomendó una vecina? (opcional · +10 pts)</label>
+              <input id="inp-referido-tel" type="tel" maxlength="9" placeholder="Celular 9 dígitos de quien te invitó"
+                class="mk-input w-full rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums" />
+              <p class="text-[10px] text-[#857C72] leading-snug">Anti-fraude: ambas ganan +10 Puntos Kase solo cuando ambas tengan al menos 1 compra entregada ≥ S/ 20 en distinta dirección (máx. 5/mes).</p>
+            </div>
 
             <!-- Mapa Google Maps Nativo -->
             <div class="rounded-xl overflow-hidden border border-[#E7E2DC] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
@@ -443,6 +464,17 @@
       </div>
 
       <div id="panel-tracking" class="hidden space-y-3">
+        <div id="trk-rating-box" class="hidden mk-card rounded-2xl p-4 space-y-2 text-center">
+          <div class="text-xs font-extrabold text-[#181615]">¿Qué tal llegó tu pedido?</div>
+          <div id="trk-rating-stars" class="flex justify-center gap-2 text-2xl">
+            <button type="button" onclick="guardarCalificacionPedido(1)" class="opacity-40 hover:opacity-100 transition-opacity">★</button>
+            <button type="button" onclick="guardarCalificacionPedido(2)" class="opacity-40 hover:opacity-100 transition-opacity">★</button>
+            <button type="button" onclick="guardarCalificacionPedido(3)" class="opacity-40 hover:opacity-100 transition-opacity">★</button>
+            <button type="button" onclick="guardarCalificacionPedido(4)" class="opacity-40 hover:opacity-100 transition-opacity">★</button>
+            <button type="button" onclick="guardarCalificacionPedido(5)" class="opacity-40 hover:opacity-100 transition-opacity">★</button>
+          </div>
+          <div id="trk-rating-msg" class="text-[11px] font-semibold text-[#0F766E]"></div>
+        </div>
         <div class="mk-card rounded-2xl p-4 space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -989,7 +1021,7 @@
         : "DEFAULT";
       const genericos = CATALOGO_RESPALDO_POR_RUBRO[clave] || CATALOGO_RESPALDO_POR_RUBRO["DEFAULT"];
       if (reales.length === 0) return genericos;
-      if (reales.length >= 8) return reales;
+      if (reales.length >= 4) return reales;
 
       const existentes = reales.map(r => normTxtProd(r.nombre));
       const extras = genericos.filter(g => {
@@ -1080,6 +1112,42 @@
       actualizarTotales();
     }
 
+    function calcularDistanciaKmHaversine(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function calcularEnvioConDistancia(baseEnvio) {
+      const hub = hubsData[0] || { lat: -12.1895, lng: -76.9285 };
+      const dist = calcularDistanciaKmHaversine(Number(hub.lat), Number(hub.lng), Number(latCliente), Number(lngCliente));
+      const recargo = dist <= 1.5 ? 0 : (dist <= 2.5 ? 0.5 : 1.0);
+      const etiqueta = dist <= 1.5
+        ? `${dist.toFixed(1)} km · tarifa base`
+        : (dist <= 2.5 ? `${dist.toFixed(1)} km · +S/ 0.50 distancia` : (dist <= 4.0 ? `${dist.toFixed(1)} km · +S/ 1.00 zona extendida` : `${dist.toFixed(1)} km · fuera de zona estándar (4 km)`));
+      const elDist = document.getElementById("lbl-distancia-envio");
+      if (elDist) {
+        elDist.textContent = etiqueta;
+        elDist.className = recargo > 0 ? "text-[10px] font-semibold text-[#D97706] tabular-nums" : "text-[10px] font-semibold text-[#0F766E] tabular-nums";
+      }
+
+      const saldoBruto = Number(localStorage.getItem("mikase_puntos_kase_saldo") || 0);
+      const canjeadosPrev = Number(localStorage.getItem("mikase_puntos_canjeados_local") || 0);
+      const ptsDisp = Math.max(0, saldoBruto - canjeadosPrev);
+      const boxCanje = document.getElementById("box-canje-kase-checkout");
+      const chkCanje = document.getElementById("chk-canje-kase");
+      const rowDesc = document.getElementById("row-desc-kase");
+      if (boxCanje) boxCanje.classList.toggle("hidden", ptsDisp < 100);
+      const lblDisp = document.getElementById("lbl-kase-disp-chk");
+      if (lblDisp) lblDisp.textContent = `Tienes ${ptsDisp} pts disponibles`;
+      const desc = (ptsDisp >= 100 && chkCanje && chkCanje.checked) ? 3.00 : 0.00;
+      if (rowDesc) rowDesc.classList.toggle("hidden", desc <= 0);
+      return { envioBruto: baseEnvio + recargo, desc, envioFinal: Math.max(0, baseEnvio + recargo - desc), dist, recargo };
+    }
+
     function actualizarTotales() {
       const resumenEl = document.getElementById("resumen-items");
       const yapesEl = document.getElementById("lista-yapes-caseros");
@@ -1132,11 +1200,13 @@
 
       const bloque = document.getElementById("inp-bloque").value;
       const nPuestos = puestosUnicos.size;
-      const envio = bloque === "express" ? 5.00 : (nPuestos <= 2 ? 3.00 : (nPuestos <= 4 ? 3.50 : 3.50 + (nPuestos - 4) * 0.50));
+      const envioBase = bloque === "express" ? 5.00 : (nPuestos <= 2 ? 3.00 : (nPuestos <= 4 ? 3.50 : 3.50 + (nPuestos - 4) * 0.50));
+      const calcEnv = calcularEnvioConDistancia(envioBase);
+      const envio = calcEnv.envioFinal;
       const total = subtotal + envio;
 
       document.getElementById("lbl-subtotal").textContent = `S/ ${subtotal.toFixed(2)}`;
-      document.getElementById("lbl-delivery").textContent = `S/ ${envio.toFixed(2)}`;
+      document.getElementById("lbl-delivery").textContent = `S/ ${calcEnv.envioBruto.toFixed(2)}`;
       document.getElementById("lbl-total").textContent = `S/ ${total.toFixed(2)}`;
       document.getElementById("yape-envio-monto").textContent = `S/ ${total.toFixed(2)}`;
       if (btnEnv && !btnEnv.disabled) {
@@ -1193,8 +1263,11 @@
 
       const puestosUnicos = new Set(carrito.map(i => i.comercioId));
       const nPuestosEnv = puestosUnicos.size;
-      const envio = modalidadActual === "acopio_mercado" ? 2.50 : (bloque === "express" ? 5.00 : (nPuestosEnv <= 2 ? 3.00 : (nPuestosEnv <= 4 ? 3.50 : 3.50 + (nPuestosEnv - 4) * 0.50)));
+      const envioBaseEnv = modalidadActual === "acopio_mercado" ? 2.50 : (bloque === "express" ? 5.00 : (nPuestosEnv <= 2 ? 3.00 : (nPuestosEnv <= 4 ? 3.50 : 3.50 + (nPuestosEnv - 4) * 0.50)));
+      const calcEnvSend = calcularEnvioConDistancia(envioBaseEnv);
+      const envio = calcEnvSend.envioFinal;
       const total = subtotal + envio;
+      const direccionFinalEnv = calcEnvSend.desc > 0 ? `${direccionCompleta} [CANJE 100 PTS KASE -S/3.00]` : direccionCompleta;
       if (metodoPago === "efectivo" && total > 80.00) {
         msgErr.textContent = "El pago en efectivo contraentrega tiene un máximo de S/ 80.00 (incluyendo envío). Elige Yape Único.";
         msgErr.classList.remove("hidden");
@@ -1206,6 +1279,14 @@
         msgErr.classList.remove("hidden");
         return;
       }
+      const refRaw = (document.getElementById("inp-referido-tel")?.value || "").replace(/\D/g, "").slice(-9);
+      const miTel9 = telDigits.slice(-9);
+      if (refRaw && refRaw.length === 9 && refRaw === miTel9) {
+        msgErr.textContent = "No puedes usar tu propio número como referido (control anti-fraude).";
+        msgErr.classList.remove("hidden");
+        return;
+      }
+      const tagRef = (refRaw && refRaw.length === 9 && refRaw !== miTel9) ? ` [REF:${refRaw}]` : "";
       const efectivoCobrar = metodoPago === "efectivo" ? total : 0.00;
       const codigoCorto = `#MK-${Math.floor(100 + Math.random() * 900)}`;
 
@@ -1223,7 +1304,7 @@
             bloque_horario: bloque,
             cliente_nombre: nombre,
             cliente_telefono: telDigits.startsWith("51") ? telDigits : `51${telDigits}`,
-            direccion_entrega: direccionCompleta,
+            direccion_entrega: direccionFinalEnv + tagRef,
             lat_entrega: latCliente,
             lng_entrega: lngCliente,
             metodo_pago: metodoPago,
@@ -1281,6 +1362,12 @@
           }
         }
 
+        if (calcEnvSend.desc > 0) {
+          const prevCanj = Number(localStorage.getItem("mikase_puntos_canjeados_local") || 0);
+          localStorage.setItem("mikase_puntos_canjeados_local", String(prevCanj + 100));
+          const chkEl = document.getElementById("chk-canje-kase");
+          if (chkEl) chkEl.checked = false;
+        }
         carrito = [];
         localStorage.setItem("mikase_cliente_tel", telDigits.startsWith("51") ? telDigits.slice(2) : telDigits);
         actualizarTotales();
@@ -1362,6 +1449,14 @@
         document.getElementById("trk-cliente").textContent = `${ped.cliente_nombre} • Bloque ${ped.bloque_horario || "Express"}`;
         document.getElementById("trk-direccion").textContent = `Destino: ${ped.direccion_entrega}`;
         document.getElementById("trk-jaba").textContent = `Jaba #${ped.numero_jaba || 1}`;
+        const panelTrkEl = document.getElementById("panel-tracking");
+        if (panelTrkEl) panelTrkEl.dataset.codigo = ped.codigo_corto || "";
+        const rateBoxEl = document.getElementById("trk-rating-box");
+        if (rateBoxEl) {
+          const esEntTrk = ped.estado === "entregado";
+          rateBoxEl.classList.toggle("hidden", !esEntTrk);
+          if (esEntTrk) pintarEstrellasGuardadas(ped.codigo_corto || "");
+        }
 
         const mapEstados = {
           "pendiente": { paso: 1, texto: "Recibido" },
@@ -1731,6 +1826,7 @@
 
     function renderizarPuntosKase(entregadosCount, nota = "") {
       const pts = Math.max(0, Number(entregadosCount) || 0) * 10;
+      localStorage.setItem("mikase_puntos_kase_saldo", String(pts));
       const pct = Math.min(100, pts);
       const faltan = Math.max(0, 100 - pts);
       const nivel = obtenerNivelPuntosKase(pts);
@@ -1837,6 +1933,23 @@
         : "Listo para confirmar";
       msgEl.className = `text-[10px] font-semibold ${falta > 0 ? "text-[#FCD34D]" : "text-[#6EE7B7]"}`;
       bar.classList.remove("hidden");
+    }
+
+    function pintarEstrellasGuardadas(codigo) {
+      const saved = Number(localStorage.getItem(`mikase_rating_${codigo}`) || 0);
+      document.querySelectorAll("#trk-rating-stars button").forEach((b, i) => {
+        b.style.color = (i + 1) <= saved ? "#F59E0B" : "#9C9389";
+        b.style.opacity = (i + 1) <= saved ? "1" : "0.4";
+      });
+      const msg = document.getElementById("trk-rating-msg");
+      if (msg) msg.textContent = saved > 0 ? `¡Gracias por calificar con ${saved}/5 estrellas!` : "Toca una estrella para calificar tu entrega";
+    }
+
+    function guardarCalificacionPedido(estrellas) {
+      const codigo = document.getElementById("panel-tracking")?.dataset?.codigo || document.getElementById("trk-codigo")?.textContent || "";
+      if (!codigo) return;
+      localStorage.setItem(`mikase_rating_${codigo}`, String(estrellas));
+      pintarEstrellasGuardadas(codigo);
     }
 
     function irAResumenEntrega() {
